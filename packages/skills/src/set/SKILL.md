@@ -42,7 +42,7 @@ If a request names a mode the project doesn't have, stay in an installed mode an
 
 The `$description` confirms the intent: read it before using a token whose name sounds right. Use a token of the right kind for each property: never a horizontal spacing token for vertical space, for example.
 
-Canvas and WebGL can't read custom properties, so read tokens with `@monospaced/set-core`'s `resolveSetColor`, `resolveSetTime`, `resolveSetLength`, `resolveSetEasing` and `resolveSetString`.
+Canvas and WebGL can't read custom properties, so read tokens with `@monospaced/set-core`'s `resolveSet*` helpers.
 
 ### CSS architecture
 
