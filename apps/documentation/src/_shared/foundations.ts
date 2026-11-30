@@ -7,6 +7,7 @@
 import {
   renderSetBox,
   renderSetContainer,
+  renderSetDivider,
   renderSetGrid,
   renderSetGridItem,
   renderSetHeading,
@@ -172,14 +173,17 @@ export interface FoundationsShellOptions {
 
 /**
  * A 16:9 poster drawn in canvas or WebGL by the page's script: one image to
- * assistive tech, with its label, and removed without scripting rather than
- * left as an empty frame.
+ * assistive tech, with its label. Without scripting, a divider stands in
+ * rather than an empty frame.
  */
 const renderGraphic = (graphic: FoundationsGraphic): string =>
   `<div class="docs-graphic" data-graphic="${graphic}" role="img" aria-label="${escapeHtml(GRAPHIC_LABELS[graphic])}">
     <canvas></canvas>
   </div>
-  <noscript><style>.docs-graphic { display: none; }</style></noscript>`;
+  <noscript>
+    <style>.docs-graphic { display: none; }</style>
+    ${renderSetDivider({ tone: "brand" })}
+  </noscript>`;
 
 const GRAPHIC_SCRIPT = `<script type="module" src="/assets/scripts/graphics.js"></script>`;
 
