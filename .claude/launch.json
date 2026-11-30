@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "documentation",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@monospaced/set-documentation",
+        "run",
+        "dev",
+        "--port=8137"
+      ],
+      "port": 8137
+    }
+  ]
+}
