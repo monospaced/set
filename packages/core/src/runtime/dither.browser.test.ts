@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { INK, mountRoot, nextFrames } from "../testing/runtime";
+import { INK, mountRoot, nextFrames } from "../test/runtime";
 import {
   createSetDitherPattern,
   fillSetDither,

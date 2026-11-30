@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cdp } from "vitest/browser";
 
-import { nextFrames } from "../testing/runtime";
+import { nextFrames } from "../test/runtime";
 import { sizeSetCanvas } from "./canvas";
 
 const setDensity = async (deviceScaleFactor: number): Promise<void> => {

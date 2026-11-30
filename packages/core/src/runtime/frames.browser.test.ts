@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { emulateMedia, nextFrames } from "../testing/runtime";
+import { emulateMedia, nextFrames } from "../test/runtime";
 import { runSetFrames } from "./frames";
 
 const wait = (milliseconds: number): Promise<void> =>

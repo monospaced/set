@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { emulateMedia, INK, mountRoot, nextFrames } from "../testing/runtime";
+import { emulateMedia, INK, mountRoot, nextFrames } from "../test/runtime";
 import {
   resolveSetColor,
   resolveSetLength,
