@@ -42,7 +42,7 @@ If a request names a mode the project doesn't have, stay in an installed mode an
 
 The `$description` confirms the intent: read it before using a token whose name sounds right. Use a token of the right kind for each property: never a horizontal spacing token for vertical space, for example.
 
-Canvas and WebGL can't read custom properties. Resolve tokens at the element you draw in with `@monospaced/set-core`'s runtime helpers, `resolveSetColor`, `resolveSetTime`, `resolveSetLength` and `resolveSetString`, so the brand, theme and surface there all count.
+Canvas and WebGL can't read custom properties, so read tokens with `@monospaced/set-core`'s `resolveSetColor`, `resolveSetTime`, `resolveSetLength` and `resolveSetString`.
 
 ### CSS architecture
 
@@ -100,7 +100,7 @@ All UI meets [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/).
 
 ### Motion
 
-- **Under `prefers-reduced-motion`, nothing moves.** Where the motion carries meaning, a non-moving change, such as a fade, can stand in. Canvas and WebGL don't get this for free: render the designed still. `runSetFrames` holds a stepped graphic on its still under reduced motion.
+- **Under `prefers-reduced-motion`, nothing moves.** Where the motion carries meaning, a non-moving change, such as a fade, can stand in. Canvas and WebGL don't get this for free: render a designed still. `runSetFrames` holds a stepped graphic on its still under reduced motion.
 
 ### Imagery
 
