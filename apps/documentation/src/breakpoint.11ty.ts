@@ -67,6 +67,7 @@ export default class Breakpoint {
   render(data: PageData): string {
     return renderFoundationsPage({
       docsClass: "docs-breakpoint",
+      graphic: "breakpoint",
       groups,
       strapline: data.breakpoint.strapline,
       title: data.breakpoint.title,

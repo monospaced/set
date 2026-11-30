@@ -18,13 +18,9 @@ Everything we could attempt given sufficient time and resources.
 
 Haven't checked this in a while it may have regressed.
 
-### Canvas and WebGL access to resolved tokens that follow the theme
+### GLSL dither
 
-Canvas 2D and WebGL can't read CSS custom properties, and a token's value depends on the theme, the surface, a locked content theme and the OS scheme, so a static export can't keep a drawing in sync. Add small core helpers that resolve a token as it applies at an element, through computed style so the cascade does the work: `resolveSetColor` (sRGB floats), `resolveSetTime` (ms), `resolveSetLength` (px) and `resolveSetString` (for keywords such as `effect.blend.overprint`), plus `watchSetTokens(el, onChange)` that fires, batched per frame, on `data-set-theme`, `data-set-surface`, `data-set-content-theme` and `data-set-brand` changes on any ancestor and on `prefers-color-scheme` and `forced-colors`. A `useSetToken` hook for React. Settled: share Lightswitch's theme and matchMedia logic rather than duplicate it; normalise colours by assigning to a canvas `fillStyle` and reading back, which clamps to sRGB with no parser; no caching across calls, consumers resolve once per change. Open before starting: the hook needs a home the React generator won't overwrite, and the tests (theme switch, ancestor surface change, OS scheme with no theme, locked content theme inside the opposite theme) need the Vitest browser runner, not jsdom. First consumer: Screen, which should also take its 5000ms swap timer from the duration token.
-
-### Dither helper for canvas and WebGL
-
-The third layer of ordered dither, after the Dither component and the dither tokens: `bayer(n)` for 2, 4 and 8 as normalised thresholds, a `dither(ctx, tone, options)` that draws a tone field at whole cells with device pixel ratio handled and `image-rendering: pixelated` set, and the same thresholds as a GLSL function. Inks resolve through the runtime token helpers and redraw on their watcher; stepping a phase once per `motion.frame` period gives a dissolve, and reduced motion draws one composed frame. Waits on the runtime token access item in Now. Screen has the 8×8 matrix and the dissolve to lift from. Acceptance: a known tone field produces a known bitmap, and a canvas example redraws on a theme change.
+Add the Bayer thresholds to core's dither helpers as a GLSL function.
 
 ### Sibling surface deltas
 

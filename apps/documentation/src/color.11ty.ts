@@ -133,6 +133,7 @@ export default class Color {
   render(data: PageData): string {
     return renderFoundationsPage({
       docsClass: "docs-color",
+      graphic: "color",
       groups,
       strapline: data.color.strapline,
       title: data.color.title,

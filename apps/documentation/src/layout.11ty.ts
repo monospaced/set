@@ -225,6 +225,7 @@ export default class Layout {
   render(data: PageData): string {
     return renderFoundationsPage({
       docsClass: "docs-layout",
+      graphic: "layout",
       groups,
       strapline: data.layoutPage.strapline,
       title: data.layoutPage.title,

@@ -75,6 +75,7 @@ export default class Radius {
   render(data: PageData): string {
     return renderFoundationsPage({
       docsClass: "docs-radius",
+      graphic: "radius",
       groups,
       strapline: data.radius.strapline,
       title: data.radius.title,

@@ -9,7 +9,10 @@ packages/icons/dist
 packages/markdown/dist
 packages/react/dist
 storybook-static
+# Browser test failure screenshots.
+.vitest
 .claude/settings.local.json
+.claude/.cc-writes
 
 # Secrets
 .env

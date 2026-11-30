@@ -3,7 +3,7 @@
  */
 export default {
   strapline:
-    "Set's motion tokens set the durations and easing curves for transitions and animation. Use these tokens so motion stays consistent across the system.",
+    "Set's motion tokens set the durations and easing curves for transitions, and the frame rates for stepped animation. Use them so motion stays consistent.",
   title: "Motion",
 } as const;
 

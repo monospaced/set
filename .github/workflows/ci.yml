@@ -258,6 +258,10 @@ jobs:
       - name: Typecheck core
         run: pnpm run core:typecheck
 
+      # The runtime helpers' tests run in Chromium.
+      - name: Install Playwright Chromium
+        run: pnpm --filter @monospaced/set-core exec playwright install chromium
+
       - name: Test core
         run: pnpm run core:test
 

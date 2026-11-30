@@ -3,7 +3,7 @@
  */
 export default {
   strapline:
-    "Set's branded image treatment is a two-level ordered-dither bitmap on a cyan, magenta, yellow or neutral palette axis. Process imagery with [Screen](https://screen.monospaced.com).",
+    "Set's images are drawn graphics made from the system's own materials, and photographs given the brand treatment made with [Screen](https://screen.monospaced.com).",
   title: "Imagery",
 } as const;
 

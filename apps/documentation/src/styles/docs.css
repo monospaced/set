@@ -83,6 +83,11 @@ html {
       }
     }
 
+    .media {
+      margin-block-start: var(--set-spacing-vertical-600);
+      max-inline-size: var(--set-layout-container-max-width-default);
+    }
+
     .title {
       font: var(--set-typography-text-body-sm-font);
       font-weight: var(--set-typography-font-weight-bold);
@@ -98,6 +103,20 @@ html {
       color: var(--set-color-foreground-muted-text);
       font: var(--set-typography-text-body-sm-font);
       font-style: italic;
+    }
+  }
+
+  /* The background holds the frame until the first draw. */
+  .docs-graphic {
+    aspect-ratio: 16 / 9;
+    background-color: var(--set-color-background-subtle);
+    forced-color-adjust: none;
+    max-inline-size: var(--set-layout-container-max-width-default);
+
+    canvas {
+      block-size: 100%;
+      display: block;
+      inline-size: 100%;
     }
   }
 
