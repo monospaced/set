@@ -1,9 +1,9 @@
-import { serializeSetNode, type SetNode } from "../../helpers/node";
-import { resolveSystemTheme } from "../../helpers/scheme";
-import { normalizeOptionalHtmlId } from "../../helpers/string";
-import type { SetComponentSpec } from "../../spec";
-import { buildSetIcon, type SetIconName } from "../icon/icon";
-import type { SetTheme } from "../root/root";
+import { serializeSetNode, type SetNode } from "../../helpers/node.js";
+import { resolveSystemTheme } from "../../helpers/scheme.js";
+import { normalizeOptionalHtmlId } from "../../helpers/string.js";
+import type { SetComponentSpec } from "../../spec.js";
+import { buildSetIcon, type SetIconName } from "../icon/icon.js";
+import type { SetTheme } from "../root/root.js";
 
 export const SET_LIGHTSWITCH_TAG_NAME = "set-lightswitch";
 export const SET_LIGHTSWITCH_EVENT_CHANGE = "set-lightswitch-change";

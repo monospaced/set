@@ -9,7 +9,7 @@ import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
-import * as adapter from "../index";
+import * as adapter from "../index.js";
 
 // -----------------------------------------------------------------------------
 // SSR-parity sweep.

@@ -1,14 +1,14 @@
 import { fireEvent, getByLabelText, getByText } from "@testing-library/dom";
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
+import { describeSpecConsistency } from "../../test/spec.js";
 import {
   defineSetRange,
   renderSetRange,
   SET_RANGE_SPEC,
   SET_RANGE_TAG_NAME,
   type SetRangeProps,
-} from "./range";
+} from "./range.js";
 
 function mountRange(html: string): HTMLElement {
   document.body.innerHTML = `<div class="set">${html}</div>`;

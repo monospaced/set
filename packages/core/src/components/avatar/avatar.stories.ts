@@ -1,10 +1,10 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
-import { renderSetInline } from "../inline/inline";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
+import { renderSetInline } from "../inline/inline.js";
 import {
   renderSetAvatar,
   SET_AVATAR_SPEC,
   type SetAvatarProps,
-} from "./avatar";
+} from "./avatar.js";
 
 const baseArgTypes = specToArgTypes(SET_AVATAR_SPEC);
 

@@ -19,7 +19,7 @@ import {
   type NativeAttrsFor,
   pickNativeExtras,
   reactify,
-} from "../../reactify";
+} from "../../reactify.js";
 
 function assignRef<T>(ref: Ref<T> | undefined, value: T | null): void {
   if (typeof ref === "function") ref(value);

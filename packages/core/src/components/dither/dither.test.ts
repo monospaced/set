@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
+import { describeSpecConsistency } from "../../test/spec.js";
 import {
   ditherLevel,
   renderSetDither,
   SET_DITHER_SPEC,
   type SetDitherProps,
-} from "./dither";
+} from "./dither.js";
 
 function mountDither(html: string): HTMLElement {
   document.body.innerHTML = `<div class="set">${html}</div>`;

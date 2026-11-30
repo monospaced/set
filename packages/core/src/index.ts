@@ -1,14 +1,12 @@
-import "./styles.css";
-
-import { defineSetAlert } from "./components/alert/alert";
-import { defineSetBanner } from "./components/banner/banner";
-import { defineSetImage } from "./components/image/image";
-import { defineSetLightswitch } from "./components/lightswitch/lightswitch";
-import { defineSetMenu } from "./components/menu/menu";
-import { defineSetNav } from "./components/nav/nav";
-import { defineSetRange } from "./components/range/range";
-import { defineSetSidebar } from "./components/sidebar/sidebar";
-import { defineSetVideo } from "./components/video/video";
+import { defineSetAlert } from "./components/alert/alert.js";
+import { defineSetBanner } from "./components/banner/banner.js";
+import { defineSetImage } from "./components/image/image.js";
+import { defineSetLightswitch } from "./components/lightswitch/lightswitch.js";
+import { defineSetMenu } from "./components/menu/menu.js";
+import { defineSetNav } from "./components/nav/nav.js";
+import { defineSetRange } from "./components/range/range.js";
+import { defineSetSidebar } from "./components/sidebar/sidebar.js";
+import { defineSetVideo } from "./components/video/video.js";
 
 /**
  * Defines all available Set runtime custom elements.
@@ -39,7 +37,7 @@ export {
   type SetAlertProps,
   type SetAlertSize,
   type SetAlertTone,
-} from "./components/alert/alert";
+} from "./components/alert/alert.js";
 export {
   buildSetAvatar,
   getSetInitials,
@@ -49,7 +47,7 @@ export {
   type SetAvatarEntity,
   type SetAvatarProps,
   type SetAvatarSize,
-} from "./components/avatar/avatar";
+} from "./components/avatar/avatar.js";
 export {
   buildSetBadge,
   renderSetBadge,
@@ -57,7 +55,7 @@ export {
   type SetBadgeProps,
   type SetBadgeSize,
   type SetBadgeTone,
-} from "./components/badge/badge";
+} from "./components/badge/badge.js";
 export {
   buildSetBanner,
   defineSetBanner,
@@ -68,14 +66,14 @@ export {
   SET_BANNER_TAG_NAME,
   type SetBannerProps,
   type SetBannerTone,
-} from "./components/banner/banner";
+} from "./components/banner/banner.js";
 export {
   buildSetBlockquote,
   renderSetBlockquote,
   SET_BLOCKQUOTE_SPEC,
   type SetBlockquoteProps,
   type SetBlockquoteSize,
-} from "./components/blockquote/blockquote";
+} from "./components/blockquote/blockquote.js";
 export {
   buildSetBox,
   renderSetBox,
@@ -84,7 +82,7 @@ export {
   type SetBoxPadding,
   type SetBoxProps,
   type SetBoxRadius,
-} from "./components/box/box";
+} from "./components/box/box.js";
 export {
   applySetButtonActivity,
   buildSetButton,
@@ -99,19 +97,19 @@ export {
   type SetButtonSize,
   type SetButtonTone,
   type SetButtonType,
-} from "./components/button/button";
+} from "./components/button/button.js";
 export {
   buildSetCard,
   renderSetCard,
   SET_CARD_SPEC,
   type SetCardProps,
-} from "./components/card/card";
+} from "./components/card/card.js";
 export {
   buildSetCheckbox,
   renderSetCheckbox,
   SET_CHECKBOX_SPEC,
   type SetCheckboxProps,
-} from "./components/checkbox/checkbox";
+} from "./components/checkbox/checkbox.js";
 export {
   buildSetContainer,
   renderSetContainer,
@@ -119,13 +117,13 @@ export {
   type SetContainerGutter,
   type SetContainerMaxInlineSize,
   type SetContainerProps,
-} from "./components/container/container";
+} from "./components/container/container.js";
 export {
   buildSetDetails,
   renderSetDetails,
   SET_DETAILS_SPEC,
   type SetDetailsProps,
-} from "./components/details/details";
+} from "./components/details/details.js";
 export {
   buildSetDither,
   ditherLevel,
@@ -135,7 +133,7 @@ export {
   type SetDitherDirection,
   type SetDitherProps,
   type SetDitherTone,
-} from "./components/dither/dither";
+} from "./components/dither/dither.js";
 export {
   buildSetDivider,
   renderSetDivider,
@@ -143,26 +141,26 @@ export {
   type SetDividerOrientation,
   type SetDividerProps,
   type SetDividerTone,
-} from "./components/divider/divider";
+} from "./components/divider/divider.js";
 export {
   buildSetExpander,
   renderSetExpander,
   SET_EXPANDER_SPEC,
   type SetExpanderProps,
   type SetExpanderSize,
-} from "./components/expander/expander";
+} from "./components/expander/expander.js";
 export {
   buildSetFieldset,
   renderSetFieldset,
   SET_FIELDSET_SPEC,
   type SetFieldsetProps,
-} from "./components/fieldset/fieldset";
+} from "./components/fieldset/fieldset.js";
 export {
   buildSetFigure,
   renderSetFigure,
   SET_FIGURE_SPEC,
   type SetFigureProps,
-} from "./components/figure/figure";
+} from "./components/figure/figure.js";
 export {
   buildSetGrid,
   buildSetGridItem,
@@ -175,14 +173,14 @@ export {
   type SetGridProps,
   type SetGridResponsiveRowGap,
   type SetGridTrack,
-} from "./components/grid/grid";
+} from "./components/grid/grid.js";
 export {
   buildSetHeading,
   renderSetHeading,
   SET_HEADING_SPEC,
   type SetHeadingProps,
   type SetHeadingSize,
-} from "./components/heading/heading";
+} from "./components/heading/heading.js";
 export {
   buildSetIcon,
   renderSetIcon,
@@ -192,7 +190,7 @@ export {
   type SetIconName,
   type SetIconProps,
   type SetIconSize,
-} from "./components/icon/icon";
+} from "./components/icon/icon.js";
 export {
   buildSetImage,
   defineSetImage,
@@ -205,7 +203,7 @@ export {
   type SetImageProps,
   type SetImageScheme,
   type SetImageSource,
-} from "./components/image/image";
+} from "./components/image/image.js";
 export {
   buildSetInline,
   renderSetInline,
@@ -215,14 +213,14 @@ export {
   type SetInlineGap,
   type SetInlineJustify,
   type SetInlineProps,
-} from "./components/inline/inline";
+} from "./components/inline/inline.js";
 export {
   buildSetInput,
   renderSetInput,
   SET_INPUT_SPEC,
   type SetInputProps,
   type SetInputType,
-} from "./components/input/input";
+} from "./components/input/input.js";
 export {
   buildSetLightswitch,
   defineSetLightswitch,
@@ -234,7 +232,7 @@ export {
   type SetLightswitchAppearance,
   type SetLightswitchProps,
   type SetLightswitchSize,
-} from "./components/lightswitch/lightswitch";
+} from "./components/lightswitch/lightswitch.js";
 export {
   buildSetLink,
   renderSetLink,
@@ -247,7 +245,7 @@ export {
   type SetLinkSize,
   type SetLinkTarget,
   type SetLinkTone,
-} from "./components/link/link";
+} from "./components/link/link.js";
 export {
   buildSetLogo,
   renderSetLogo,
@@ -256,7 +254,7 @@ export {
   type SetLogoSize,
   type SetLogoTone,
   type SetLogoVariant,
-} from "./components/logo/logo";
+} from "./components/logo/logo.js";
 export {
   buildSetMenu,
   defineSetMenu,
@@ -267,7 +265,7 @@ export {
   type SetMenuAlign,
   type SetMenuItem,
   type SetMenuProps,
-} from "./components/menu/menu";
+} from "./components/menu/menu.js";
 export {
   buildSetNav,
   defineSetNav,
@@ -280,7 +278,7 @@ export {
   type SetNavItem,
   type SetNavProps,
   type SetNavSize,
-} from "./components/nav/nav";
+} from "./components/nav/nav.js";
 export {
   buildSetPage,
   renderSetPage,
@@ -290,7 +288,7 @@ export {
   type SetPageHeaderSize,
   type SetPageHeaderSticky,
   type SetPageProps,
-} from "./components/page/page";
+} from "./components/page/page.js";
 export {
   buildSetPattern,
   renderSetPattern,
@@ -299,7 +297,7 @@ export {
   type SetPatternProps,
   type SetPatternTone,
   type SetPatternVariant,
-} from "./components/pattern/pattern";
+} from "./components/pattern/pattern.js";
 export {
   buildSetPoster,
   renderSetPoster,
@@ -310,14 +308,14 @@ export {
   type SetPosterMedia,
   type SetPosterProps,
   type SetPosterSurface,
-} from "./components/poster/poster";
+} from "./components/poster/poster.js";
 export {
   buildSetProse,
   renderSetProse,
   SET_PROSE_SPEC,
   type SetProseHangingPunctuation,
   type SetProseProps,
-} from "./components/prose/prose";
+} from "./components/prose/prose.js";
 export {
   buildSetRadios,
   renderSetRadios,
@@ -325,7 +323,7 @@ export {
   type SetRadioItem,
   type SetRadiosOrientation,
   type SetRadiosProps,
-} from "./components/radios/radios";
+} from "./components/radios/radios.js";
 export {
   buildSetRange,
   defineSetRange,
@@ -333,7 +331,7 @@ export {
   SET_RANGE_SPEC,
   SET_RANGE_TAG_NAME,
   type SetRangeProps,
-} from "./components/range/range";
+} from "./components/range/range.js";
 export {
   buildSetRoot,
   renderSetRoot,
@@ -343,7 +341,7 @@ export {
   type SetDirection,
   type SetRootProps,
   type SetTheme,
-} from "./components/root/root";
+} from "./components/root/root.js";
 export {
   buildSetSidebar,
   defineSetSidebar,
@@ -352,7 +350,7 @@ export {
   SET_SIDEBAR_TAG_NAME,
   type SetSidebarAboveNotebook,
   type SetSidebarProps,
-} from "./components/sidebar/sidebar";
+} from "./components/sidebar/sidebar.js";
 export {
   buildSetSpinner,
   renderSetSpinner,
@@ -360,7 +358,7 @@ export {
   type SetSpinnerProps,
   type SetSpinnerSize,
   type SetSpinnerTone,
-} from "./components/spinner/spinner";
+} from "./components/spinner/spinner.js";
 export {
   buildSetStack,
   renderSetStack,
@@ -369,7 +367,7 @@ export {
   type SetStackAs,
   type SetStackGap,
   type SetStackProps,
-} from "./components/stack/stack";
+} from "./components/stack/stack.js";
 export {
   buildSetSurface,
   renderSetSurface,
@@ -377,13 +375,13 @@ export {
   type SetPanelSurfaceVariant,
   type SetSurfaceProps,
   type SetSurfaceVariant,
-} from "./components/surface/surface";
+} from "./components/surface/surface.js";
 export {
   buildSetSwitch,
   renderSetSwitch,
   SET_SWITCH_SPEC,
   type SetSwitchProps,
-} from "./components/switch/switch";
+} from "./components/switch/switch.js";
 export {
   buildSetText,
   renderSetText,
@@ -392,14 +390,14 @@ export {
   type SetTextProps,
   type SetTextSize,
   type SetTextTone,
-} from "./components/text/text";
+} from "./components/text/text.js";
 export {
   buildSetTextarea,
   renderSetTextarea,
   SET_TEXTAREA_SPEC,
   type SetTextareaProps,
   type SetTextareaResize,
-} from "./components/textarea/textarea";
+} from "./components/textarea/textarea.js";
 export {
   buildSetVideo,
   defineSetVideo,
@@ -409,13 +407,13 @@ export {
   type SetVideoFit,
   type SetVideoPreload,
   type SetVideoProps,
-} from "./components/video/video";
-export { escapeHtml, serializeSetNode, type SetNode } from "./helpers/node";
+} from "./components/video/video.js";
+export { escapeHtml, serializeSetNode, type SetNode } from "./helpers/node.js";
 export {
   type SetCanvasSize,
   type SetCanvasSizeOptions,
   sizeSetCanvas,
-} from "./runtime/canvas";
+} from "./runtime/canvas.js";
 export {
   createSetDitherPattern,
   fillSetDither,
@@ -424,9 +422,9 @@ export {
   type SetBayerSize,
   type SetDitherContext,
   type SetDitherOptions,
-} from "./runtime/dither";
-export type { SetEasing } from "./runtime/easing";
-export { runSetFrames, type SetFramesOptions } from "./runtime/frames";
+} from "./runtime/dither.js";
+export type { SetEasing } from "./runtime/easing.js";
+export { runSetFrames, type SetFramesOptions } from "./runtime/frames.js";
 export {
   resolveSetColor,
   resolveSetEasing,
@@ -436,7 +434,7 @@ export {
   type SetLengthUnit,
   type SetResolvedColor,
   watchSetTokens,
-} from "./runtime/tokens";
+} from "./runtime/tokens.js";
 export type {
   SetComponentCategory,
   SetComponentSpec,
@@ -450,12 +448,12 @@ export type {
   SetSpecPropType,
   SetSpecTarget,
   SetSpecValue,
-} from "./spec";
-export { SET_COMPONENT_CATEGORIES, specToStoryTitle } from "./spec";
+} from "./spec.js";
+export { SET_COMPONENT_CATEGORIES, specToStoryTitle } from "./spec.js";
 export type {
   SetAlign,
   SetAspectRatio,
   SetControlSize,
   SetHeadingLevel,
   SetInlineSize,
-} from "./types";
+} from "./types.js";

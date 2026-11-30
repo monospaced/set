@@ -2,7 +2,7 @@ import {
   specToArgTypes,
   specToComponentDescription,
   specToPropsTable,
-} from "../../spec";
+} from "../../spec.js";
 import {
   renderSetGrid,
   renderSetGridItem,
@@ -10,7 +10,7 @@ import {
   SET_GRID_SPEC,
   type SetGridItemProps,
   type SetGridProps,
-} from "./grid";
+} from "./grid.js";
 
 const gridArgTypes = specToArgTypes(SET_GRID_SPEC);
 const gridItemArgTypes = specToArgTypes(SET_GRID_ITEM_SPEC);

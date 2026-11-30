@@ -7,7 +7,7 @@ import {
   type NativeAttrsFor,
   pickNativeExtras,
   reactify,
-} from "../../reactify";
+} from "../../reactify.js";
 
 const SLOT_PAGE_BANNER = "__SET_SLOT_PAGE_BANNER__";
 const SLOT_PAGE_HEADER = "__SET_SLOT_PAGE_HEADER__";

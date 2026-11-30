@@ -1,8 +1,8 @@
 import { getByRole } from "@testing-library/dom";
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
-import { renderSetLink, SET_LINK_SPEC, type SetLinkProps } from "./link";
+import { describeSpecConsistency } from "../../test/spec.js";
+import { renderSetLink, SET_LINK_SPEC, type SetLinkProps } from "./link.js";
 
 function mount(html: string): void {
   document.body.innerHTML = `<div class="set">${html}</div>`;

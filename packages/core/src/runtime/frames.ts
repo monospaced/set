@@ -2,7 +2,7 @@
  * The clock for a graphic that moves in steps: one frame per period, such as
  * a `--set-motion-frame-*` token, counted from a designed still at frame 0.
  */
-import { matchSetMedia } from "../helpers/scheme";
+import { matchSetMedia } from "../helpers/scheme.js";
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 

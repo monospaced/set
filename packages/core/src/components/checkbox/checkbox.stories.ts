@@ -1,9 +1,9 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
 import {
   renderSetCheckbox,
   SET_CHECKBOX_SPEC,
   type SetCheckboxProps,
-} from "./checkbox";
+} from "./checkbox.js";
 
 const baseArgTypes = specToArgTypes(SET_CHECKBOX_SPEC);
 

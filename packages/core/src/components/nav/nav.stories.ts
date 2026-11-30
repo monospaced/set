@@ -1,11 +1,11 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
 import {
   defineSetNav,
   renderSetNav,
   SET_NAV_SPEC,
   type SetNavItem,
   type SetNavProps,
-} from "./nav";
+} from "./nav.js";
 
 defineSetNav();
 

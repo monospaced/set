@@ -1,7 +1,7 @@
-import { serializeSetNode, type SetNode } from "../../helpers/node";
-import { normalizeOptionalHtmlId } from "../../helpers/string";
-import type { SetComponentSpec } from "../../spec";
-import type { SetTheme } from "../root/root";
+import { serializeSetNode, type SetNode } from "../../helpers/node.js";
+import { normalizeOptionalHtmlId } from "../../helpers/string.js";
+import type { SetComponentSpec } from "../../spec.js";
+import type { SetTheme } from "../root/root.js";
 
 export type SetSurfaceVariant =
   "default" | "brandSubtle" | "brand" | "brandSecondary" | "brandTertiary";

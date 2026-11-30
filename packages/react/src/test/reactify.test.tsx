@@ -2,7 +2,7 @@ import { act, createRef, type Ref } from "react";
 import { createRoot } from "react-dom/client";
 import { describe, expect, it } from "vitest";
 
-import { Checkbox, Input, Range, Switch, Textarea } from "../index";
+import { Checkbox, Input, Range, Switch, Textarea } from "../index.js";
 
 function mount(node: React.ReactNode): {
   container: HTMLElement;

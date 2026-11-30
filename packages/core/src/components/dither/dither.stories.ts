@@ -1,12 +1,12 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
-import { renderSetBox } from "../box/box";
-import { renderSetHeading } from "../heading/heading";
-import { renderSetText } from "../text/text";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
+import { renderSetBox } from "../box/box.js";
+import { renderSetHeading } from "../heading/heading.js";
+import { renderSetText } from "../text/text.js";
 import {
   renderSetDither,
   SET_DITHER_SPEC,
   type SetDitherProps,
-} from "./dither";
+} from "./dither.js";
 
 const baseArgTypes = specToArgTypes(SET_DITHER_SPEC);
 

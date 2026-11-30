@@ -1,10 +1,10 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
 import {
   defineSetVideo,
   renderSetVideo,
   SET_VIDEO_SPEC,
   type SetVideoProps,
-} from "./video";
+} from "./video.js";
 
 defineSetVideo();
 

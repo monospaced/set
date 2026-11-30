@@ -1,7 +1,7 @@
 import { processMarkdownInline } from "@monospaced/set-markdown";
 
-import { specToArgTypes, specToComponentDescription } from "../../spec";
-import { renderSetText, SET_TEXT_SPEC, type SetTextProps } from "./text";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
+import { renderSetText, SET_TEXT_SPEC, type SetTextProps } from "./text.js";
 
 const baseArgTypes = specToArgTypes(SET_TEXT_SPEC);
 

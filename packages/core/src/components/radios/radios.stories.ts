@@ -1,9 +1,9 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
 import {
   renderSetRadios,
   SET_RADIOS_SPEC,
   type SetRadiosProps,
-} from "./radios";
+} from "./radios.js";
 
 const baseArgTypes = specToArgTypes(SET_RADIOS_SPEC);
 

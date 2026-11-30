@@ -1,8 +1,8 @@
-import { serializeSetNode, type SetNode } from "../../helpers/node";
-import { isValidHtmlId } from "../../helpers/string";
-import type { SetComponentSpec } from "../../spec";
-import type { SetControlSize } from "../../types";
-import { buildSetFieldset } from "../fieldset/fieldset";
+import { serializeSetNode, type SetNode } from "../../helpers/node.js";
+import { isValidHtmlId } from "../../helpers/string.js";
+import type { SetComponentSpec } from "../../spec.js";
+import type { SetControlSize } from "../../types.js";
+import { buildSetFieldset } from "../fieldset/fieldset.js";
 
 export type SetRadiosOrientation = "vertical" | "horizontal";
 

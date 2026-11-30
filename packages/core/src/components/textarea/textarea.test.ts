@@ -1,12 +1,12 @@
 import { getByLabelText, getByText, queryByText } from "@testing-library/dom";
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
+import { describeSpecConsistency } from "../../test/spec.js";
 import {
   renderSetTextarea,
   SET_TEXTAREA_SPEC,
   type SetTextareaProps,
-} from "./textarea";
+} from "./textarea.js";
 
 function mountTextarea(html: string): HTMLElement {
   document.body.innerHTML = `<div class="set">${html}</div>`;

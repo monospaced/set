@@ -1,7 +1,7 @@
-import { serializeSetNode, type SetNode } from "../../helpers/node";
-import { isValidHtmlId } from "../../helpers/string";
-import type { SetComponentSpec } from "../../spec";
-import type { SetControlSize, SetInlineSize } from "../../types";
+import { serializeSetNode, type SetNode } from "../../helpers/node.js";
+import { isValidHtmlId } from "../../helpers/string.js";
+import type { SetComponentSpec } from "../../spec.js";
+import type { SetControlSize, SetInlineSize } from "../../types.js";
 
 export type SetInputType =
   "text" | "email" | "password" | "tel" | "url" | "numeric";

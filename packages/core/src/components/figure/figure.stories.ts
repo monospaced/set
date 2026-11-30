@@ -1,11 +1,11 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
-import { renderSetImage } from "../image/image";
-import { renderSetProse } from "../prose/prose";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
+import { renderSetImage } from "../image/image.js";
+import { renderSetProse } from "../prose/prose.js";
 import {
   renderSetFigure,
   SET_FIGURE_SPEC,
   type SetFigureProps,
-} from "./figure";
+} from "./figure.js";
 
 const baseArgTypes = specToArgTypes(SET_FIGURE_SPEC);
 

@@ -1,7 +1,10 @@
-import { serializeSetNode, type SetNode } from "../../helpers/node";
-import { isValidHtmlId, normalizeOptionalHtmlId } from "../../helpers/string";
-import type { SetComponentSpec } from "../../spec";
-import { renderSetExpander } from "../expander/expander";
+import { serializeSetNode, type SetNode } from "../../helpers/node.js";
+import {
+  isValidHtmlId,
+  normalizeOptionalHtmlId,
+} from "../../helpers/string.js";
+import type { SetComponentSpec } from "../../spec.js";
+import { renderSetExpander } from "../expander/expander.js";
 
 export const SET_NAV_TAG_NAME = "set-nav";
 export type SetNavCollapsible = "always" | "belowTablet";

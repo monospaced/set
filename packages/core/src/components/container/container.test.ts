@@ -1,12 +1,12 @@
 import { getByText } from "@testing-library/dom";
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
+import { describeSpecConsistency } from "../../test/spec.js";
 import {
   renderSetContainer,
   SET_CONTAINER_SPEC,
   type SetContainerProps,
-} from "./container";
+} from "./container.js";
 
 function mountContainer(html: string): HTMLElement {
   document.body.innerHTML = `<div class="set">${html}</div>`;

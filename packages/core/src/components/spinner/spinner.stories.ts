@@ -1,9 +1,9 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
 import {
   renderSetSpinner,
   SET_SPINNER_SPEC,
   type SetSpinnerProps,
-} from "./spinner";
+} from "./spinner.js";
 
 const meta = {
   argTypes: specToArgTypes(SET_SPINNER_SPEC),

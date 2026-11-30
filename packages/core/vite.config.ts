@@ -8,7 +8,7 @@ export default defineConfig({
     target,
     lib: {
       cssFileName: "core",
-      entry: path.resolve(__dirname, "src/index.ts"),
+      entry: path.resolve(__dirname, "src/build.ts"),
       fileName: (format) => (format === "es" ? "index.js" : "index.cjs"),
       formats: ["es", "cjs"],
     },

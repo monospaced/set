@@ -2,14 +2,14 @@ import { getAllByRole, getByRole } from "@testing-library/dom";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
+import { describeSpecConsistency } from "../../test/spec.js";
 import {
   defineSetNav,
   renderSetNav,
   SET_NAV_SPEC,
   type SetNavItem,
   type SetNavProps,
-} from "./nav";
+} from "./nav.js";
 
 function mountNav(html: string): HTMLElement {
   document.body.innerHTML = `<div class="set">${html}</div>`;

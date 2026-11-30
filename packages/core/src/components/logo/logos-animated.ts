@@ -1,4 +1,4 @@
-import type { SetNode } from "../../helpers/node";
+import type { SetNode } from "../../helpers/node.js";
 
 // The boot animation needs the mark decomposed into addressable cells —
 // structure the single-path shape tokens cannot carry. Keep the artwork in

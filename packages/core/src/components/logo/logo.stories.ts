@@ -1,5 +1,5 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
-import { renderSetLogo, SET_LOGO_SPEC, type SetLogoProps } from "./logo";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
+import { renderSetLogo, SET_LOGO_SPEC, type SetLogoProps } from "./logo.js";
 
 const meta = {
   argTypes: specToArgTypes(SET_LOGO_SPEC),

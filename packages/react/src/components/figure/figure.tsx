@@ -7,7 +7,7 @@ import {
   type NativeAttrsFor,
   pickNativeExtras,
   reactify,
-} from "../../reactify";
+} from "../../reactify.js";
 
 const SLOT_FIGURE_CHILDREN = "__SET_SLOT_FIGURE_CHILDREN__";
 const SLOT_FIGURE_CAPTION = "__SET_SLOT_FIGURE_CAPTION__";

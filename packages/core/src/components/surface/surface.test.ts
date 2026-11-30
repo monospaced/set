@@ -1,12 +1,12 @@
 import { getByText } from "@testing-library/dom";
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
+import { describeSpecConsistency } from "../../test/spec.js";
 import {
   renderSetSurface,
   SET_SURFACE_SPEC,
   type SetSurfaceProps,
-} from "./surface";
+} from "./surface.js";
 
 function mountSurface(html: string): HTMLElement {
   document.body.innerHTML = `<div class="set">${html}</div>`;

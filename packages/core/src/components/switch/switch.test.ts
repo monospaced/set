@@ -1,12 +1,12 @@
 import { getByRole, getByText } from "@testing-library/dom";
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
+import { describeSpecConsistency } from "../../test/spec.js";
 import {
   renderSetSwitch,
   SET_SWITCH_SPEC,
   type SetSwitchProps,
-} from "./switch";
+} from "./switch.js";
 
 function mountSwitch(html: string): HTMLElement {
   document.body.innerHTML = `<div class="set">${html}</div>`;

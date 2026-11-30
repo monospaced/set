@@ -1,8 +1,8 @@
 import { getByText } from "@testing-library/dom";
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
-import { renderSetRoot, SET_ROOT_SPEC, type SetRootProps } from "./root";
+import { describeSpecConsistency } from "../../test/spec.js";
+import { renderSetRoot, SET_ROOT_SPEC, type SetRootProps } from "./root.js";
 
 function mountRoot(html: string): HTMLElement {
   document.body.innerHTML = html;

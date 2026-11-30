@@ -11,7 +11,7 @@ import {
   type NativeAttrsFor,
   pickNativeExtras,
   reactify,
-} from "../../reactify";
+} from "../../reactify.js";
 
 export type ImageProps = SetImageProps & NativeAttrsFor<HTMLElement>;
 

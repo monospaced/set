@@ -2,7 +2,7 @@ import { getByRole, getByText } from "@testing-library/dom";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
+import { describeSpecConsistency } from "../../test/spec.js";
 import {
   defineSetSidebar,
   renderSetSidebar,
@@ -10,7 +10,7 @@ import {
   SET_SIDEBAR_TAG_NAME,
   type SetSidebarAboveNotebook,
   type SetSidebarProps,
-} from "./sidebar";
+} from "./sidebar.js";
 
 let mediaQueryChange:
   ((event: { matches: boolean; media: string }) => void) | undefined;

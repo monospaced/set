@@ -1,8 +1,8 @@
-import { serializeSetNode, type SetNode } from "../../helpers/node";
-import { normalizeOptionalHtmlId } from "../../helpers/string";
-import type { SetComponentSpec } from "../../spec";
-import { renderSetButton } from "../button/button";
-import { buildSetLink } from "../link/link";
+import { serializeSetNode, type SetNode } from "../../helpers/node.js";
+import { normalizeOptionalHtmlId } from "../../helpers/string.js";
+import type { SetComponentSpec } from "../../spec.js";
+import { renderSetButton } from "../button/button.js";
+import { buildSetLink } from "../link/link.js";
 
 export const SET_BANNER_TAG_NAME = "set-banner";
 

@@ -1,5 +1,5 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
-import { renderSetInput, SET_INPUT_SPEC, type SetInputProps } from "./input";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
+import { renderSetInput, SET_INPUT_SPEC, type SetInputProps } from "./input.js";
 
 const baseArgTypes = specToArgTypes(SET_INPUT_SPEC);
 

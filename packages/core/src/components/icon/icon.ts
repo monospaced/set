@@ -5,9 +5,9 @@ import {
   type IconNode,
 } from "@monospaced/set-icons";
 
-import { serializeSetNode, type SetNode } from "../../helpers/node";
-import { normalizeOptionalHtmlId } from "../../helpers/string";
-import type { SetComponentSpec } from "../../spec";
+import { serializeSetNode, type SetNode } from "../../helpers/node.js";
+import { normalizeOptionalHtmlId } from "../../helpers/string.js";
+import type { SetComponentSpec } from "../../spec.js";
 
 export type SetIconMirrorMode = "always" | "rtl";
 /** Shipped icon names. The registry lives in `@monospaced/set-icons`. */

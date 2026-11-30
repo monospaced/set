@@ -1,12 +1,12 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
-import { renderSetBox } from "../box/box";
-import { renderSetHeading } from "../heading/heading";
-import { renderSetText } from "../text/text";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
+import { renderSetBox } from "../box/box.js";
+import { renderSetHeading } from "../heading/heading.js";
+import { renderSetText } from "../text/text.js";
 import {
   renderSetPattern,
   SET_PATTERN_SPEC,
   type SetPatternProps,
-} from "./pattern";
+} from "./pattern.js";
 
 const baseArgTypes = specToArgTypes(SET_PATTERN_SPEC);
 

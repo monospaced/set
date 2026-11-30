@@ -1,7 +1,7 @@
 import { getByText } from "@testing-library/dom";
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
+import { describeSpecConsistency } from "../../test/spec.js";
 import {
   renderSetGrid,
   renderSetGridItem,
@@ -9,7 +9,7 @@ import {
   SET_GRID_SPEC,
   type SetGridItemProps,
   type SetGridProps,
-} from "./grid";
+} from "./grid.js";
 
 function mountGrid(html: string): HTMLElement {
   document.body.innerHTML = `<div class="set">${html}</div>`;

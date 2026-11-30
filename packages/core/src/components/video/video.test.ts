@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
+import { describeSpecConsistency } from "../../test/spec.js";
 import {
   defineSetVideo,
   renderSetVideo,
   SET_VIDEO_SPEC,
   type SetVideoProps,
-} from "./video";
+} from "./video.js";
 
 function mountVideo(html: string): HTMLElement {
   document.body.innerHTML = `<div class="set">${html}</div>`;

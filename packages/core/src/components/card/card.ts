@@ -1,9 +1,9 @@
-import { serializeSetNode, type SetNode } from "../../helpers/node";
-import { normalizeOptionalHtmlId } from "../../helpers/string";
-import type { SetComponentSpec } from "../../spec";
-import type { SetHeadingLevel } from "../../types";
-import { buildSetIcon } from "../icon/icon";
-import type { SetPanelSurfaceVariant } from "../surface/surface";
+import { serializeSetNode, type SetNode } from "../../helpers/node.js";
+import { normalizeOptionalHtmlId } from "../../helpers/string.js";
+import type { SetComponentSpec } from "../../spec.js";
+import type { SetHeadingLevel } from "../../types.js";
+import { buildSetIcon } from "../icon/icon.js";
+import type { SetPanelSurfaceVariant } from "../surface/surface.js";
 
 export interface SetCardProps {
   /** Description HTML content. Caller sanitizes untrusted content. */

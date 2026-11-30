@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
+import { describeSpecConsistency } from "../../test/spec.js";
 import {
   defineSetImage,
   renderSetImage,
   SET_IMAGE_SPEC,
   SET_IMAGE_TAG_NAME,
   type SetImageProps,
-} from "./image";
+} from "./image.js";
 
 function mountImage(html: string): HTMLElement {
   document.body.innerHTML = `<div class="set">${html}</div>`;

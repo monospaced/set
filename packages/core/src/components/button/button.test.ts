@@ -1,13 +1,13 @@
 import { getByRole } from "@testing-library/dom";
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
+import { describeSpecConsistency } from "../../test/spec.js";
 import {
   applySetButtonActivity,
   renderSetButton,
   SET_BUTTON_SPEC,
   type SetButtonProps,
-} from "./button";
+} from "./button.js";
 
 function mount(html: string): void {
   document.body.innerHTML = `<div class="set">${html}</div>`;

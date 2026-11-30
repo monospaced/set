@@ -1,8 +1,8 @@
-import { serializeSetNode, type SetNode } from "../../helpers/node";
-import { normalizeOptionalHtmlId } from "../../helpers/string";
-import type { SetComponentSpec } from "../../spec";
-import type { SetTheme } from "../root/root";
-import type { SetSurfaceVariant } from "../surface/surface";
+import { serializeSetNode, type SetNode } from "../../helpers/node.js";
+import { normalizeOptionalHtmlId } from "../../helpers/string.js";
+import type { SetComponentSpec } from "../../spec.js";
+import type { SetTheme } from "../root/root.js";
+import type { SetSurfaceVariant } from "../surface/surface.js";
 
 export type SetPageHeaderBackground = "default" | "panel" | "transparent";
 export type SetPageHeaderBorder = "always" | "scroll";

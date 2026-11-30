@@ -1,10 +1,10 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
 import {
   renderSetGrid,
   renderSetGridItem,
   type SetGridProps,
-} from "../grid/grid";
-import { renderSetCard, SET_CARD_SPEC, type SetCardProps } from "./card";
+} from "../grid/grid.js";
+import { renderSetCard, SET_CARD_SPEC, type SetCardProps } from "./card.js";
 
 const meta = {
   argTypes: specToArgTypes(SET_CARD_SPEC),

@@ -10,7 +10,7 @@ import {
   type NativeAttrsFor,
   pickNativeExtras,
   reactify,
-} from "../../reactify";
+} from "../../reactify.js";
 
 const SLOT_BLOCKQUOTE_QUOTE = "__SET_SLOT_BLOCKQUOTE_QUOTE__";
 const SLOT_BLOCKQUOTE_ATTRIBUTION = "__SET_SLOT_BLOCKQUOTE_ATTRIBUTION__";

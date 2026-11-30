@@ -1,10 +1,10 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
 import {
   defineSetLightswitch,
   renderSetLightswitch,
   SET_LIGHTSWITCH_SPEC,
   type SetLightswitchProps,
-} from "./lightswitch";
+} from "./lightswitch.js";
 
 defineSetLightswitch();
 

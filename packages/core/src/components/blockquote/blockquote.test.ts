@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
+import { describeSpecConsistency } from "../../test/spec.js";
 import {
   renderSetBlockquote,
   SET_BLOCKQUOTE_SPEC,
   type SetBlockquoteProps,
-} from "./blockquote";
+} from "./blockquote.js";
 
 function mountBlockquote(html: string): HTMLElement {
   document.body.innerHTML = `<div class="set">${html}</div>`;

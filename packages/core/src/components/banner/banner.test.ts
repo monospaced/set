@@ -2,7 +2,7 @@ import { getByRole, queryByRole } from "@testing-library/dom";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
+import { describeSpecConsistency } from "../../test/spec.js";
 import {
   defineSetBanner,
   renderSetBanner,
@@ -11,7 +11,7 @@ import {
   SET_BANNER_SPEC,
   SET_BANNER_TAG_NAME,
   type SetBannerProps,
-} from "./banner";
+} from "./banner.js";
 
 function mountBanner(html: string): HTMLElement {
   document.body.innerHTML = `<div class="set">${html}</div>`;

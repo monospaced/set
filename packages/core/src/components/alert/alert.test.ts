@@ -2,7 +2,7 @@ import { getByRole, queryByRole } from "@testing-library/dom";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
+import { describeSpecConsistency } from "../../test/spec.js";
 import {
   defineSetAlert,
   renderSetAlert,
@@ -11,7 +11,7 @@ import {
   SET_ALERT_SPEC,
   SET_ALERT_TAG_NAME,
   type SetAlertProps,
-} from "./alert";
+} from "./alert.js";
 
 function mountAlert(html: string): HTMLElement {
   document.body.innerHTML = `<div class="set">${html}</div>`;

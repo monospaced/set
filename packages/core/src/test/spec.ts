@@ -11,7 +11,7 @@ import {
   type SetSpecAttributeRule,
   type SetSpecPropType,
   specToStoryTitle,
-} from "../spec";
+} from "../spec.js";
 
 // Storybook needs string-literal titles, so a story can't call
 // specToStoryTitle itself. Loaded lazily, so a component's suite imports only

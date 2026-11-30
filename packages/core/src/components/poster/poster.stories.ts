@@ -1,19 +1,19 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
-import { renderSetBox } from "../box/box";
-import { renderSetButton } from "../button/button";
-import { renderSetContainer } from "../container/container";
-import { renderSetGrid, renderSetGridItem } from "../grid/grid";
-import { renderSetHeading } from "../heading/heading";
-import { SET_IMAGE_SPEC } from "../image/image";
-import { renderSetStack } from "../stack/stack";
-import { renderSetText } from "../text/text";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
+import { renderSetBox } from "../box/box.js";
+import { renderSetButton } from "../button/button.js";
+import { renderSetContainer } from "../container/container.js";
+import { renderSetGrid, renderSetGridItem } from "../grid/grid.js";
+import { renderSetHeading } from "../heading/heading.js";
+import { SET_IMAGE_SPEC } from "../image/image.js";
+import { renderSetStack } from "../stack/stack.js";
+import { renderSetText } from "../text/text.js";
 import {
   renderSetPoster,
   renderSetPosterImage,
   SET_POSTER_SPEC,
   type SetPosterImageProps,
   type SetPosterProps,
-} from "./poster";
+} from "./poster.js";
 
 type StoryArgs = Omit<SetPosterProps, "media"> & SetPosterImageProps;
 

@@ -1,8 +1,8 @@
-import { serializeSetNode, type SetNode } from "../../helpers/node";
-import { normalizeOptionalHtmlId } from "../../helpers/string";
-import type { SetComponentSpec } from "../../spec";
-import type { SetAlign } from "../../types";
-import { buildSetText } from "../text/text";
+import { serializeSetNode, type SetNode } from "../../helpers/node.js";
+import { normalizeOptionalHtmlId } from "../../helpers/string.js";
+import type { SetComponentSpec } from "../../spec.js";
+import type { SetAlign } from "../../types.js";
+import { buildSetText } from "../text/text.js";
 
 export type SetBlockquoteSize = "md" | "lg";
 

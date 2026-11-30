@@ -1,9 +1,9 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
 import {
   renderSetDivider,
   SET_DIVIDER_SPEC,
   type SetDividerProps,
-} from "./divider";
+} from "./divider.js";
 
 const meta = {
   argTypes: specToArgTypes(SET_DIVIDER_SPEC),
