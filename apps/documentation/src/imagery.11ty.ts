@@ -17,16 +17,16 @@ const exampleImage = renderSetImage({
   height: 360,
   sources: [
     {
-      height: 720,
-      media: "(min-width: 96em)",
-      srcSet: `${IMAGE}--mid.png`,
-      width: 1280,
+      height: 1440,
+      media: "(min-width: 120em)",
+      srcSet: `${IMAGE}--2560--mid.png`,
+      width: 2560,
     },
     {
-      height: 540,
+      height: 720,
       media: "(min-width: 42em)",
-      srcSet: `${IMAGE}--960--mid.png`,
-      width: 960,
+      srcSet: `${IMAGE}--mid.png`,
+      width: 1280,
     },
   ],
   src: `${IMAGE}--640--mid.png`,
