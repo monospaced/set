@@ -21,18 +21,24 @@ afterEach(async () => {
 });
 
 describe("runSetFrames", () => {
-  it("steps through frames from the still, once per period", async () => {
+  it("steps forward from the still, once per period", async () => {
     const onFrame = vi.fn();
+    const start = performance.now();
     const stop = runSetFrames(mountGraphic(), { onFrame, period: 40 });
 
     await wait(300);
     stop();
+    const elapsed = performance.now() - start;
 
+    // A late animation frame skips to the current frame, so frames only
+    // ever rise, and never run ahead of the time passed.
     const frames = onFrame.mock.calls.map(([frame]) => frame as number);
-    expect(frames[0]).toBe(1);
-    expect(frames).toEqual(frames.map((_, index) => index + 1));
-    expect(frames.length).toBeGreaterThanOrEqual(4);
-    expect(frames.length).toBeLessThanOrEqual(8);
+    expect(frames[0]).toBeGreaterThanOrEqual(1);
+    for (const [index, frame] of frames.slice(1).entries()) {
+      expect(frame).toBeGreaterThan(frames[index] ?? 0);
+    }
+    expect(frames.at(-1)).toBeGreaterThanOrEqual(3);
+    expect(frames.at(-1)).toBeLessThanOrEqual(Math.floor(elapsed / 40));
   });
 
   it("holds still while the element is off screen", async () => {

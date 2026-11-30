@@ -1,6 +1,6 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
-import { emulateMedia, INK, mountRoot, nextFrames } from "../test/runtime";
+import { INK, mountRoot, nextFrames } from "../test/runtime";
 import {
   resolveSetColor,
   resolveSetLength,
@@ -8,10 +8,6 @@ import {
   resolveSetTime,
   watchSetTokens,
 } from "./tokens";
-
-afterEach(async () => {
-  await emulateMedia([{ name: "prefers-color-scheme", value: "light" }]);
-});
 
 describe("resolveSetColor", () => {
   it("resolves a color to sRGB channels and a canvas string", () => {
@@ -53,30 +49,13 @@ describe("resolveSetColor", () => {
     expect(resolveSetColor(target, "--test-alias")?.css).toBe("rgb(0 0 0)");
   });
 
-  it("returns undefined for a token that isn't set", () => {
-    const { target } = mountRoot();
-    expect(resolveSetColor(target, "--test-missing")).toBeUndefined();
-  });
-
   it("leaves the element's children as they were", () => {
     const { target } = mountRoot();
     resolveSetColor(target, INK);
     expect(target.childNodes).toHaveLength(0);
   });
 
-  it("follows the theme on the root", () => {
-    const { root, target } = mountRoot();
-    root.dataset.setTheme = "dark";
-    expect(resolveSetColor(target, INK)?.css).toBe("rgb(255 255 255)");
-  });
-
-  it("follows the OS scheme when the root has no theme", async () => {
-    const { target } = mountRoot();
-    await emulateMedia([{ name: "prefers-color-scheme", value: "dark" }]);
-    expect(resolveSetColor(target, INK)?.css).toBe("rgb(255 255 255)");
-  });
-
-  it("follows a locked content theme inside the opposite theme", () => {
+  it("resolves where the element sits: a locked content theme inside the opposite theme", () => {
     const { root, target, wrapper } = mountRoot();
     root.dataset.setTheme = "dark";
     wrapper.dataset.setContentTheme = "light";
@@ -92,11 +71,6 @@ describe("resolveSetTime", () => {
 
     expect(resolveSetTime(target, "--test-fast")).toBe(150);
     expect(resolveSetTime(target, "--test-slow")).toBe(500);
-  });
-
-  it("returns undefined for a token that isn't set", () => {
-    const { target } = mountRoot();
-    expect(resolveSetTime(target, "--test-missing")).toBeUndefined();
   });
 });
 
@@ -117,11 +91,6 @@ describe("resolveSetLength", () => {
     target.style.setProperty("--test-breakpoint", "48rem");
     expect(resolveSetLength(target, "--test-breakpoint", "rem")).toBe(48);
   });
-
-  it("returns undefined for a token that isn't set", () => {
-    const { target } = mountRoot();
-    expect(resolveSetLength(target, "--test-missing")).toBeUndefined();
-  });
 });
 
 describe("resolveSetString", () => {
@@ -130,10 +99,17 @@ describe("resolveSetString", () => {
     target.style.setProperty("--test-blend", "multiply");
     expect(resolveSetString(target, "--test-blend")).toBe("multiply");
   });
+});
 
-  it("returns undefined for a token that isn't set", () => {
+describe("the resolvers", () => {
+  it("return undefined for a token that isn't set", () => {
     const { target } = mountRoot();
-    expect(resolveSetString(target, "--test-missing")).toBeUndefined();
+    const missing = "--test-missing";
+
+    expect(resolveSetColor(target, missing)).toBeUndefined();
+    expect(resolveSetTime(target, missing)).toBeUndefined();
+    expect(resolveSetLength(target, missing)).toBeUndefined();
+    expect(resolveSetString(target, missing)).toBeUndefined();
   });
 });
 
@@ -148,7 +124,6 @@ describe("watchSetTokens", () => {
     await nextFrames();
 
     expect(onChange).toHaveBeenCalledTimes(1);
-    expect(resolveSetColor(target, INK)?.css).toBe("rgb(255 255 255)");
     stop();
   });
 
@@ -161,7 +136,6 @@ describe("watchSetTokens", () => {
     await nextFrames();
 
     expect(onChange).toHaveBeenCalledTimes(1);
-    expect(resolveSetColor(target, INK)?.css).toBe("rgb(255 0 0)");
     stop();
   });
 

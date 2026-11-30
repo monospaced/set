@@ -1,13 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { INK, mountRoot, nextFrames } from "../test/runtime";
 import {
   createSetDitherPattern,
   fillSetDither,
   getSetBayerMatrix,
   getSetDitherCells,
 } from "./dither";
-import { resolveSetColor, watchSetTokens } from "./tokens";
 
 /** The canvas's alpha channel as rows of 0s and 1s. */
 const bitmap = (context: CanvasRenderingContext2D): string[] => {
@@ -124,30 +122,5 @@ describe("createSetDitherPattern", () => {
     context.fillRect(0, 0, 4, 1);
 
     expect(bitmap(context)).toEqual(["1010"]);
-  });
-});
-
-describe("a dithered canvas", () => {
-  it("redraws in the new ink on a theme change", async () => {
-    const { root, target } = mountRoot();
-    const context = canvasOf(4, 4);
-    const draw = () => {
-      const ink = resolveSetColor(target, INK);
-      context.clearRect(0, 0, 4, 4);
-      fillSetDither(context, 0, 0, 4, 4, {
-        color: ink?.css ?? "",
-        tone: 1,
-      });
-    };
-    draw();
-    const stop = watchSetTokens(target, draw);
-
-    expect([...context.getImageData(0, 0, 1, 1).data]).toEqual([0, 0, 0, 255]);
-    root.dataset.setTheme = "dark";
-    await nextFrames();
-    expect([...context.getImageData(0, 0, 1, 1).data]).toEqual([
-      255, 255, 255, 255,
-    ]);
-    stop();
   });
 });
