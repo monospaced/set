@@ -83,6 +83,14 @@ html {
       }
     }
 
+    /* A treated photo in a section: spaced from its heading like a row, and
+       no wider than the standard content width, the size of its largest
+       export. */
+    .media {
+      margin-block-start: var(--set-spacing-vertical-600);
+      max-inline-size: var(--set-layout-container-max-width-default);
+    }
+
     .title {
       font: var(--set-typography-text-body-sm-font);
       font-weight: var(--set-typography-font-weight-bold);
@@ -115,12 +123,6 @@ html {
       display: block;
       inline-size: 100%;
     }
-  }
-
-  /* Foundation media, such as a treated photo: no wider than the standard
-     content width, the size of its largest export. */
-  .docs-media {
-    max-inline-size: var(--set-layout-container-max-width-default);
   }
 
   .docs-color {

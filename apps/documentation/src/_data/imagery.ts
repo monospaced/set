@@ -3,7 +3,7 @@
  */
 export default {
   strapline:
-    "Set's images are photographs given a brand treatment with [Screen](https://screen.monospaced.com), and drawn graphics made from the system's own materials.",
+    "Set's images are drawn graphics made from the system's own materials, and photographs given the brand treatment made with [Screen](https://screen.monospaced.com).",
   title: "Imagery",
 } as const;
 

@@ -7,7 +7,6 @@
 import {
   renderSetBox,
   renderSetContainer,
-  renderSetDivider,
   renderSetGrid,
   renderSetGridItem,
   renderSetHeading,
@@ -84,17 +83,39 @@ export type FoundationsGraphic =
   | "breakpoint"
   | "color"
   | "effect"
+  | "imagery"
   | "layout"
   | "motion"
   | "radius"
   | "spacing"
   | "typography";
 
+/**
+ * Each graphic as assistive tech reads it: one sentence on what's in the
+ * picture. The drawing's own comment says how it's made.
+ */
+const GRAPHIC_LABELS: Record<FoundationsGraphic, string> = {
+  breakpoint:
+    "A phone, a tablet and a laptop in a row, under a ruler marked at Set's breakpoints.",
+  color:
+    "Three dithered spheres in cyan, magenta and yellow, receding like planets.",
+  effect: "A grid of squares lifted off the page, their shadows dithered.",
+  imagery: "A sun setting over water, drawn in a two-level dither.",
+  layout: "Planes of ink and dithered tone on a twelve-column grid.",
+  motion:
+    "Blocks stepping back and forth across a grid of dots on an ease-in-out curve.",
+  radius: "Two vast rounded squares, one corner of each in view.",
+  spacing:
+    "One square repeated on a grid, the gaps growing through Set's spacing scale toward the centre.",
+  typography:
+    'A giant "Aa" made of small letter a\'s, heavy inside and thin outside.',
+};
+
 export interface FoundationsPageOptions {
   /** Wrapper class alongside `docs-foundations`, e.g. "docs-color". */
   docsClass: string;
   /** Drawn graphic below the strapline. */
-  graphic?: FoundationsGraphic;
+  graphic: FoundationsGraphic;
   groups: FoundationsGroup[];
   strapline: string;
   title: string;
@@ -143,35 +164,29 @@ export interface FoundationsShellOptions {
   /** Pre-rendered page content below the header. */
   children?: string;
   /** Drawn graphic below the strapline. */
-  graphic?: FoundationsGraphic;
-  /** Pre-rendered media below the strapline, in place of a graphic. */
-  media?: string;
+  graphic: FoundationsGraphic;
   /** Supports inline markdown (links, code, emphasis). */
   strapline: string;
   title: string;
 }
 
 /**
- * A 16:9 poster drawn in canvas or WebGL by the page's script. Purely
- * decorative, so hidden from assistive tech, and removed without scripting
- * rather than left as an empty frame.
+ * A 16:9 poster drawn in canvas or WebGL by the page's script: one image to
+ * assistive tech, with its label, and removed without scripting rather than
+ * left as an empty frame.
  */
 const renderGraphic = (graphic: FoundationsGraphic): string =>
-  `<div class="docs-graphic" data-graphic="${graphic}" aria-hidden="true">
+  `<div class="docs-graphic" data-graphic="${graphic}" role="img" aria-label="${escapeHtml(GRAPHIC_LABELS[graphic])}">
     <canvas></canvas>
   </div>
   <noscript><style>.docs-graphic { display: none; }</style></noscript>`;
 
 const GRAPHIC_SCRIPT = `<script type="module" src="/assets/scripts/graphics.js"></script>`;
 
-/**
- * Renders the foundations page shell: title, strapline, a graphic or media
- * (or a divider without either), content.
- */
+/** Renders the foundations page shell: title, strapline, graphic, content. */
 export const renderFoundationsShell = ({
   children = "",
   graphic,
-  media = "",
   strapline,
   title,
 }: FoundationsShellOptions): string =>
@@ -200,17 +215,14 @@ export const renderFoundationsShell = ({
                 responsive: true,
                 size: "lg",
               }),
-              graphic
-                ? renderGraphic(graphic)
-                : media && `<div class="docs-media">${media}</div>`,
-              graphic || media ? "" : renderSetDivider({ tone: "brand" }),
+              renderGraphic(graphic),
               children,
             ].join(""),
           }),
         }),
       }),
     }),
-  }) + (graphic ? GRAPHIC_SCRIPT : "");
+  }) + GRAPHIC_SCRIPT;
 
 /** Renders the full foundations page body (shell + sections + rows). */
 export const renderFoundationsPage = ({

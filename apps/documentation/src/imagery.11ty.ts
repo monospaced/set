@@ -1,4 +1,4 @@
-import { renderSetImage } from "@monospaced/set-core";
+import { renderSetHeading, renderSetImage } from "@monospaced/set-core";
 
 import type { ImageryData } from "./_data/imagery";
 import imageryData from "./_data/imagery";
@@ -49,7 +49,19 @@ export default class Imagery {
 
   render(data: PageData): string {
     return renderFoundationsShell({
-      media: exampleImage,
+      children: `<div class="docs-foundations docs-imagery">
+          <div class="section">
+            ${renderSetHeading({
+              children: "Photography",
+              id: "photography",
+              level: 2,
+              responsive: true,
+              size: "lg",
+            })}
+            <div class="media">${exampleImage}</div>
+          </div>
+        </div>`,
+      graphic: "imagery",
       strapline: data.imagery.strapline,
       title: data.imagery.title,
     });
