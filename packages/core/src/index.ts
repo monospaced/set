@@ -411,6 +411,30 @@ export {
   type SetVideoProps,
 } from "./components/video/video";
 export { escapeHtml, serializeSetNode, type SetNode } from "./helpers/node";
+export {
+  type SetCanvasSize,
+  type SetCanvasSizeOptions,
+  sizeSetCanvas,
+} from "./runtime/canvas";
+export {
+  createSetDitherPattern,
+  fillSetDither,
+  getSetBayerMatrix,
+  getSetDitherCells,
+  type SetBayerSize,
+  type SetDitherContext,
+  type SetDitherOptions,
+} from "./runtime/dither";
+export { runSetFrames, type SetFramesOptions } from "./runtime/frames";
+export {
+  resolveSetColor,
+  resolveSetLength,
+  resolveSetString,
+  resolveSetTime,
+  type SetLengthUnit,
+  type SetResolvedColor,
+  watchSetTokens,
+} from "./runtime/tokens";
 export type {
   SetComponentCategory,
   SetComponentSpec,

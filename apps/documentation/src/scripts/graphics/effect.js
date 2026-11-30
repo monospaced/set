@@ -8,7 +8,9 @@
  * read apart in either theme. One light, from the top left, so every shadow
  * falls the same way.
  */
-import { ditherPattern, hash } from "./shared.js";
+import { createSetDitherPattern } from "/assets/set-core.js";
+
+import { hash } from "./shared.js";
 
 const COLUMNS = 16;
 const ROWS = 9;
@@ -91,7 +93,11 @@ export default {
         }
       }
 
-      context.fillStyle = ditherPattern(context, level, cell, colors.muted);
+      context.fillStyle = createSetDitherPattern(context, {
+        cell,
+        color: colors.muted,
+        tone: level / 16,
+      });
       context.fill();
     }
 

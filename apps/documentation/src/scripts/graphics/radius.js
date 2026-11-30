@@ -7,6 +7,7 @@
  * right, showing its top left corner; the other from the top left, showing
  * its bottom right. A band of open paper runs between them.
  */
+import { resolveSetString } from "/assets/set-core.js";
 
 // The corners' radius, as a share of the frame's height.
 const RADIUS = 0.46;
@@ -18,9 +19,12 @@ const UPPER = [0.28, 0.46];
 export default {
   type: "2d",
 
-  init({ token }) {
+  init({ canvas }) {
     return {
-      ratio: Number.parseFloat(token("--set-radius-ratio-default")) || 0.074,
+      ratio:
+        Number.parseFloat(
+          resolveSetString(canvas, "--set-radius-ratio-default") ?? "",
+        ) || 0.074,
     };
   },
 

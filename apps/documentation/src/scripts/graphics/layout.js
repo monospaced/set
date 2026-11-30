@@ -7,7 +7,7 @@
  * ink. The planes left open let the cells show through, and every gutter
  * between planes is open paper.
  */
-import { ditherCells, ditherPattern } from "./shared.js";
+import { createSetDitherPattern, getSetDitherCells } from "/assets/set-core.js";
 
 const COLUMNS = 12;
 const ROWS = 8;
@@ -116,13 +116,18 @@ export default {
         // How many dots each of the tile's columns and rows holds.
         const columns = [0, 0, 0, 0];
         const rows = [0, 0, 0, 0];
-        for (const [across, down] of ditherCells(level)) {
+        const tone = level / 16;
+        for (const [across, down] of getSetDitherCells(tone)) {
           columns[across] += 1;
           rows[down] += 1;
         }
         patterns.set(level, {
           columns,
-          pattern: ditherPattern(context, level, cell, colors.ink),
+          pattern: createSetDitherPattern(context, {
+            cell,
+            color: colors.ink,
+            tone,
+          }),
           rows,
         });
       }

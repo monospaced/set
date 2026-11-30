@@ -9,6 +9,7 @@
  * light falls, the darker in shadow, and every step between them made of
  * the two. One light, from the top left, in either theme.
  */
+import { getSetBayerMatrix } from "/assets/set-core.js";
 
 const COLUMNS = 192;
 const ROWS = 108;
@@ -28,7 +29,7 @@ const LIGHT = (() => {
 })();
 
 // 4 × 4 ordered-dither thresholds, the order in which cells are dealt.
-const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+const BAYER = getSetBayerMatrix(4);
 
 const luminance = ([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
 
@@ -77,7 +78,7 @@ export default {
           const z = Math.sqrt(Math.max(0, 1 - inside));
           const light = x * LIGHT[0] + y * LIGHT[1] + z * LIGHT[2];
           const tone = Math.min(1, Math.max(0, light * 1.15 - 0.1));
-          const threshold = (BAYER[(row % 4) * 4 + (column % 4)] + 0.5) / 16;
+          const threshold = BAYER[(row % 4) * 4 + (column % 4)];
           const color = tone > threshold ? lit : shade;
           image.data.set([...color, 255], (row * COLUMNS + column) * 4);
         }

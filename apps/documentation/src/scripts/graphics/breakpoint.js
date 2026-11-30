@@ -8,7 +8,7 @@
  * Every screen shows the same page, reflowed: one column on the phone, then
  * two, then three.
  */
-import { ditherPattern } from "./shared.js";
+import { createSetDitherPattern, resolveSetLength } from "/assets/set-core.js";
 
 // Left to right. Each with its breakpoint, the screen's height for its
 // width, the page's columns, and how far its body reaches over the one to
@@ -83,7 +83,10 @@ const paint = (pen, colors, art) => {
   const tones = new Map();
   const tone = (level) => {
     if (!tones.has(level)) {
-      tones.set(level, ditherPattern(pen, level, 1, colors.muted));
+      tones.set(
+        level,
+        createSetDitherPattern(pen, { color: colors.muted, tone: level / 16 }),
+      );
     }
     return tones.get(level);
   };
@@ -196,12 +199,15 @@ const rule = (context, colors, art, width) => {
 export default {
   type: "2d",
 
-  init({ token }) {
+  init({ canvas }) {
+    // Breakpoints in rem, the art's unit: one rem is one pixel of the art.
+    const token = (name, fallback) =>
+      resolveSetLength(canvas, name, "rem") || fallback;
     const devices = [];
     let left = 0;
 
     for (const device of DEVICES) {
-      const rem = Number.parseFloat(token(device.token)) || device.fallback;
+      const rem = token(device.token, device.fallback);
       const width = Math.round(rem);
       const height = Math.round(width * device.aspect);
       const frame = body(device.kind, height);
@@ -225,8 +231,8 @@ export default {
     );
     const width = reach - (reach % GRADUATION);
     devices.at(-1).left -= reach - width;
-    const breakpoints = BREAKPOINTS.map(
-      ([name, fallback]) => Number.parseFloat(token(name)) || fallback,
+    const breakpoints = BREAKPOINTS.map(([name, fallback]) =>
+      token(name, fallback),
     ).filter((rem) => rem < width && rem % GRADUATION === 0);
 
     return {

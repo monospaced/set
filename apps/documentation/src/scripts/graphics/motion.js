@@ -8,6 +8,8 @@
  * slow and open where it leaps. Each row runs behind the one above, so the
  * leading blocks draw the curve itself down the frame.
  */
+import { resolveSetString, resolveSetTime } from "/assets/set-core.js";
+
 import { cubicBezier } from "./shared.js";
 
 const COLUMNS = 32;
@@ -23,22 +25,21 @@ const BLOCK = 1 / 52;
 // How much of a cell the resting dot spans.
 const DOT = 0.14;
 
-const seconds = (value) =>
-  Number.parseFloat(value) * (value.trim().endsWith("ms") ? 0.001 : 1);
-
 export default {
   type: "2d",
 
-  init({ token }) {
-    const curve = token("--set-motion-easing-ease-in-out")
-      .match(/-?[\d.]+/g)
+  init({ canvas }) {
+    const curve = resolveSetString(canvas, "--set-motion-easing-ease-in-out")
+      ?.match(/-?[\d.]+/g)
       ?.map(Number);
-    const period = seconds(token("--set-motion-frame-slow")) || 1 / 6;
+    const period =
+      resolveSetTime(canvas, "--set-motion-frame-slow") || 1000 / 6;
     // One way across, in frames.
     const crossing = Math.max(
       2,
       Math.round(
-        (CROSSING * (seconds(token("--set-motion-duration-5000")) || 5)) /
+        (CROSSING *
+          (resolveSetTime(canvas, "--set-motion-duration-5000") || 5000)) /
           period,
       ),
     );

@@ -1,33 +1,7 @@
-/** Helpers the foundation drawings share. */
-
-// 4 × 4 ordered-dither matrix: the order in which a tile's cells switch on.
-const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-
 /**
- * A repeating dither tile as a canvas pattern: `level` of its 16 cells
- * filled, each cell `cell` device pixels square. Levels nest, so a denser
- * level drawn over a sparser one adds cells and never moves any.
+ * Helpers the foundation drawings share, beyond Set's runtime helpers: the
+ * dither, sizing, clock and token access come from core.
  */
-export const ditherPattern = (context, level, cell, color) => {
-  const tile = document.createElement("canvas");
-  tile.width = cell * 4;
-  tile.height = cell * 4;
-  const tileContext = tile.getContext("2d");
-  tileContext.fillStyle = color;
-
-  for (let index = 0; index < 16; index += 1) {
-    if (BAYER[index] >= level) continue;
-    tileContext.fillRect((index % 4) * cell, (index >> 2) * cell, cell, cell);
-  }
-
-  return context.createPattern(tile, "repeat");
-};
-
-/** The cells of a dither tile that `level` fills, as [column, row] pairs. */
-export const ditherCells = (level) =>
-  BAYER.flatMap((order, index) =>
-    order < level ? [[index % 4, index >> 2]] : [],
-  );
 
 /** Repeatable noise in [0, 1) for a pair of whole numbers. */
 export const hash = (x, y, seed = 0) => {

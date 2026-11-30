@@ -8,6 +8,7 @@
  * between rows, the largest step straddling the centre. The outermost
  * squares sit on the frame's edge.
  */
+import { resolveSetLength } from "/assets/set-core.js";
 
 // The steps of each scale, smallest first.
 const COLUMNS = [
@@ -20,9 +21,11 @@ const ROWS = [
 const SQUARE = 1 / 52;
 
 /** A scale's steps in rem, read from the tokens, skipping any not there. */
-const read = (token, axis, steps) =>
+const read = (canvas, axis, steps) =>
   steps
-    .map((step) => Number.parseFloat(token(`--set-spacing-${axis}-${step}`)))
+    .map((step) =>
+      resolveSetLength(canvas, `--set-spacing-${axis}-${step}`, "rem"),
+    )
     .filter((size) => size > 0);
 
 /**
@@ -68,10 +71,10 @@ const starts = (gaps, size) => {
 export default {
   type: "2d",
 
-  init({ token }) {
+  init({ canvas }) {
     return {
-      columns: read(token, "horizontal", COLUMNS),
-      rows: read(token, "vertical", ROWS),
+      columns: read(canvas, "horizontal", COLUMNS),
+      rows: read(canvas, "vertical", ROWS),
     };
   },
 

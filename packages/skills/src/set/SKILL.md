@@ -42,6 +42,8 @@ If a request names a mode the project doesn't have, stay in an installed mode an
 
 The `$description` confirms the intent: read it before using a token whose name sounds right. Use a token of the right kind for each property: never a horizontal spacing token for vertical space, for example.
 
+Canvas and WebGL can't read custom properties. Resolve tokens at the element you draw in with `@monospaced/set-core`'s runtime helpers, `resolveSetColor`, `resolveSetTime`, `resolveSetLength` and `resolveSetString`, so the brand, theme and surface there all count.
+
 ### CSS architecture
 
 Custom CSS sits alongside Set's own:
@@ -92,13 +94,13 @@ All UI meets [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/).
 ### Color and theme
 
 - **Color comes from surfaces and Set's color tokens, each used for its described role.**
-- **Everything works in light and dark themes.** In CSS, color tokens handle this. Graphics drawn in canvas or WebGL read the tokens again and redraw when the theme changes.
+- **Everything works in light and dark themes.** In CSS, color tokens handle this. Graphics drawn in canvas or WebGL read the tokens again and redraw when `watchSetTokens` reports a change.
 - **Theme follows the user's preference (`prefers-color-scheme`) by default.** To offer a theme switch on the page, use Set's `Lightswitch`, but only when it can be kept permanently in view, such as in a fixed or sticky header.
 - **Theme changes color, never layout.** Nothing moves or resizes between light and dark.
 
 ### Motion
 
-- **Under `prefers-reduced-motion`, nothing moves.** Where the motion carries meaning, a non-moving change, such as a fade, can stand in. Canvas and WebGL don't get this for free: check the preference and render the designed still.
+- **Under `prefers-reduced-motion`, nothing moves.** Where the motion carries meaning, a non-moving change, such as a fade, can stand in. Canvas and WebGL don't get this for free: render the designed still. `runSetFrames` holds a stepped graphic on its still under reduced motion.
 
 ### Imagery
 
@@ -106,7 +108,8 @@ All UI meets [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/).
 - **Text over a treated photograph:** use `Poster`. An adaptive image follows the theme by itself. Otherwise, lock the content to the image with `contentTheme`: `dark` for a dark image, `light` for a light one. A mid-tone image has no contrast guarantee for text.
 - **Screen exports scale smoothly.** Never apply `image-rendering: pixelated` to them: on a fluid image it causes moiré. One export is fine. Several, served through `Image` as width-keyed sources, can keep the dot size between about 0.75 and 2.25 CSS px as the image grows.
 - **Dithered type or shapes:** mask the element with a `--set-shape-dither-*-image` token and the matching `--set-shape-dither-tile-*` size, keeping the real text in the DOM. The smaller the type, the smaller the cell, so it still reads. It suits short text read at a glance, never running text.
-- **Graphics performance:** keep the work per frame low, pause when off-screen or hidden, and redraw only when something changes. Draw crisp pixel graphics at device resolution, with cells a whole number of device pixels, redrawing on resize.
+- **Graphics performance:** keep the work per frame low, pause when off-screen or hidden, and redraw only when something changes. `runSetFrames` steps a moving graphic at a frame period and pauses it for you.
+- **Crisp pixel graphics:** draw at device resolution, with cells a whole number of device pixels, redrawing on resize. `sizeSetCanvas` keeps a canvas at its device pixels, and `fillSetDither` and `createSetDitherPattern` draw ordered dither in whole cells. Never apply `image-rendering: pixelated` to a canvas: at a fractional pixel ratio it leaves cells uneven.
 
 ## Checks
 

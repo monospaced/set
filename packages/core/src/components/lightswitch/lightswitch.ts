@@ -1,4 +1,5 @@
 import { serializeSetNode, type SetNode } from "../../helpers/node";
+import { resolveSystemTheme } from "../../helpers/scheme";
 import { normalizeOptionalHtmlId } from "../../helpers/string";
 import type { SetComponentSpec } from "../../spec";
 import { buildSetIcon, type SetIconName } from "../icon/icon";
@@ -215,13 +216,7 @@ export function defineSetLightswitch(): void {
     }
 
     #systemTheme(): SetTheme {
-      const windowRef = this.ownerDocument.defaultView;
-      if (!windowRef || typeof windowRef.matchMedia !== "function") {
-        return "light";
-      }
-      return windowRef.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
+      return resolveSystemTheme(this);
     }
 
     #root(): Element | null {
