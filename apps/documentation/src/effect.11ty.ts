@@ -164,6 +164,7 @@ export default class Effect {
   render(data: PageData): string {
     return renderFoundationsPage({
       docsClass: "docs-effect",
+      graphic: "effect",
       groups,
       strapline: data.effect.strapline,
       title: data.effect.title,

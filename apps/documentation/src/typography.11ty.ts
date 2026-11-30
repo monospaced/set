@@ -295,6 +295,7 @@ export default class Typography {
   render(data: PageData): string {
     return renderFoundationsPage({
       docsClass: "docs-typography",
+      graphic: "typography",
       groups,
       strapline: data.typography.strapline,
       title: data.typography.title,

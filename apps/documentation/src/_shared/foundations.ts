@@ -79,9 +79,22 @@ export interface FoundationsGroup {
   rows: FoundationsRow[];
 }
 
+/** The drawn graphics, one per foundation: `src/scripts/graphics/<name>.js`. */
+export type FoundationsGraphic =
+  | "breakpoint"
+  | "color"
+  | "effect"
+  | "layout"
+  | "motion"
+  | "radius"
+  | "spacing"
+  | "typography";
+
 export interface FoundationsPageOptions {
   /** Wrapper class alongside `docs-foundations`, e.g. "docs-color". */
   docsClass: string;
+  /** Drawn graphic below the strapline. */
+  graphic?: FoundationsGraphic;
   groups: FoundationsGroup[];
   strapline: string;
   title: string;
@@ -127,16 +140,38 @@ const renderGroup = (group: FoundationsGroup): string =>
   </div>`;
 
 export interface FoundationsShellOptions {
-  /** Pre-rendered page content below the divider. */
-  children: string;
+  /** Pre-rendered page content below the header. */
+  children?: string;
+  /** Drawn graphic below the strapline. */
+  graphic?: FoundationsGraphic;
+  /** Pre-rendered media below the strapline, in place of a graphic. */
+  media?: string;
   /** Supports inline markdown (links, code, emphasis). */
   strapline: string;
   title: string;
 }
 
-/** Renders the foundations page shell: title, strapline, divider, content. */
+/**
+ * A 16:9 poster drawn in canvas or WebGL by the page's script. Purely
+ * decorative, so hidden from assistive tech, and removed without scripting
+ * rather than left as an empty frame.
+ */
+const renderGraphic = (graphic: FoundationsGraphic): string =>
+  `<div class="docs-graphic" data-graphic="${graphic}" aria-hidden="true">
+    <canvas></canvas>
+  </div>
+  <noscript><style>.docs-graphic { display: none; }</style></noscript>`;
+
+const GRAPHIC_SCRIPT = `<script type="module" src="/assets/scripts/graphics.js"></script>`;
+
+/**
+ * Renders the foundations page shell: title, strapline, a graphic or media
+ * (or a divider without either), content.
+ */
 export const renderFoundationsShell = ({
-  children,
+  children = "",
+  graphic,
+  media = "",
   strapline,
   title,
 }: FoundationsShellOptions): string =>
@@ -165,18 +200,24 @@ export const renderFoundationsShell = ({
                 responsive: true,
                 size: "lg",
               }),
-              renderSetDivider({ tone: "brand" }),
+              graphic
+                ? renderGraphic(graphic)
+                : media && `<div class="docs-media">${media}</div>`,
+              // A graphic or media already parts the header from the
+              // content, so the divider stands in only without one.
+              graphic || media ? "" : renderSetDivider({ tone: "brand" }),
               children,
             ].join(""),
           }),
         }),
       }),
     }),
-  });
+  }) + (graphic ? GRAPHIC_SCRIPT : "");
 
 /** Renders the full foundations page body (shell + sections + rows). */
 export const renderFoundationsPage = ({
   docsClass,
+  graphic,
   groups,
   strapline,
   title,
@@ -185,6 +226,7 @@ export const renderFoundationsPage = ({
     children: `<div class="docs-foundations ${docsClass}">
         ${groups.map(renderGroup).join("")}
       </div>`,
+    graphic,
     strapline,
     title,
   });

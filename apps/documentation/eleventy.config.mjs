@@ -22,6 +22,7 @@ export default function (eleventyConfig) {
     // The one-shot pages are complete documents of their own.
     "src/built-with-set": "built-with-set",
     "src/images": "images",
+    "src/scripts": "assets/scripts",
     "src/styles": "assets/styles",
     "src/_headers": "_headers",
   });

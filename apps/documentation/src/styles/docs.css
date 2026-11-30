@@ -101,6 +101,28 @@ html {
     }
   }
 
+  /* Foundation graphic: a 16:9 poster drawn by script at device resolution,
+     no wider than the standard content width, like the media beside it.
+     The background holds the frame until the first draw. */
+  .docs-graphic {
+    aspect-ratio: 16 / 9;
+    background-color: var(--set-color-background-subtle);
+    forced-color-adjust: none;
+    max-inline-size: var(--set-layout-container-max-width-default);
+
+    canvas {
+      block-size: 100%;
+      display: block;
+      inline-size: 100%;
+    }
+  }
+
+  /* Foundation media, such as a treated photo: no wider than the standard
+     content width, the size of its largest export. */
+  .docs-media {
+    max-inline-size: var(--set-layout-container-max-width-default);
+  }
+
   .docs-color {
     /* One swatch per surface, on fixed-width tracks: a 4.5rem square plus
        0.75rem padding each side (6rem), with a 0.75rem gap, so three need

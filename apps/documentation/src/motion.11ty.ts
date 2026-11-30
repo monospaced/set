@@ -200,6 +200,7 @@ export default class Motion {
     return (
       renderFoundationsPage({
         docsClass: "docs-motion",
+        graphic: "motion",
         groups,
         strapline: data.motion.strapline,
         title: data.motion.title,

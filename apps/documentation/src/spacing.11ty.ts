@@ -140,6 +140,7 @@ export default class Spacing {
   render(data: PageData): string {
     return renderFoundationsPage({
       docsClass: "docs-spacing",
+      graphic: "spacing",
       groups,
       strapline: data.spacing.strapline,
       title: data.spacing.title,
