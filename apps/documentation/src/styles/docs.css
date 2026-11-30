@@ -83,9 +83,6 @@ html {
       }
     }
 
-    /* A treated photo in a section: spaced from its heading like a row, and
-       no wider than the standard content width, the size of its largest
-       export. */
     .media {
       margin-block-start: var(--set-spacing-vertical-600);
       max-inline-size: var(--set-layout-container-max-width-default);
@@ -109,9 +106,7 @@ html {
     }
   }
 
-  /* Foundation graphic: a 16:9 poster drawn by script at device resolution,
-     no wider than the standard content width, like the media beside it.
-     The background holds the frame until the first draw. */
+  /* The background holds the frame until the first draw. */
   .docs-graphic {
     aspect-ratio: 16 / 9;
     background-color: var(--set-color-background-subtle);
