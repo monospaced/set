@@ -28,7 +28,6 @@ const LIGHT = (() => {
   return [x / length, y / length, z / length];
 })();
 
-// 4 × 4 ordered-dither thresholds, the order in which cells are dealt.
 const BAYER = getSetBayerMatrix(4);
 
 const luminance = ([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
@@ -37,7 +36,6 @@ export default {
   type: "2d",
 
   init() {
-    // One layer of cells per sphere.
     return {
       layers: SPHERES.map(() => {
         const layer = document.createElement("canvas");

@@ -203,8 +203,6 @@ export const renderFoundationsShell = ({
               graphic
                 ? renderGraphic(graphic)
                 : media && `<div class="docs-media">${media}</div>`,
-              // A graphic or media already parts the header from the
-              // content, so the divider stands in only without one.
               graphic || media ? "" : renderSetDivider({ tone: "brand" }),
               children,
             ].join(""),
