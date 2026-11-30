@@ -18,9 +18,9 @@ Everything we could attempt given sufficient time and resources.
 
 Haven't checked this in a while it may have regressed.
 
-### Runtime helpers: GLSL dither and Screen
+### GLSL dither
 
-Core's runtime helpers are in: token access and its watcher, the ordered dither, canvas sizing at device pixels and the frame clock, with the docs foundation graphics as their first consumer. Left: the Bayer thresholds as a GLSL function, once a WebGL drawing needs them, and Screen moving onto the helpers, taking its 8×8 matrix from `getSetBayerMatrix(8)`, its dissolve's stepping from `runSetFrames` and its 5000ms swap timer from the duration token. Settled: no React hook. The helpers are plain functions of an element, so a React consumer calls them from an effect on a ref.
+Add the Bayer thresholds to core's dither helpers as a GLSL function.
 
 ### Sibling surface deltas
 
