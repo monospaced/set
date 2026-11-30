@@ -8,9 +8,7 @@
  * slow and open where it leaps. Each row runs behind the one above, so the
  * leading blocks draw the curve itself down the frame.
  */
-import { resolveSetString, resolveSetTime } from "/assets/set-core.js";
-
-import { cubicBezier } from "./shared.js";
+import { resolveSetEasing, resolveSetTime } from "/assets/set-core.js";
 
 const COLUMNS = 32;
 const ROWS = 18;
@@ -29,9 +27,6 @@ export default {
   type: "2d",
 
   init({ canvas }) {
-    const curve = resolveSetString(canvas, "--set-motion-easing-ease-in-out")
-      ?.match(/-?[\d.]+/g)
-      ?.map(Number);
     const period =
       resolveSetTime(canvas, "--set-motion-frame-slow") || 1000 / 6;
     // One way across, in frames.
@@ -46,7 +41,9 @@ export default {
 
     return {
       crossing,
-      ease: curve?.length === 4 ? cubicBezier(...curve) : (time) => time,
+      ease:
+        resolveSetEasing(canvas, "--set-motion-easing-ease-in-out") ??
+        ((time) => time),
       // The still: the middle row halfway across, so the curve is whole.
       offset: Math.round(crossing / 2 + ((ROWS - 1) / 2) * LAG),
       period,

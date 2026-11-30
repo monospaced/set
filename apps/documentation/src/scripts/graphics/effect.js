@@ -10,8 +10,6 @@
  */
 import { createSetDitherPattern } from "/assets/set-core.js";
 
-import { hash } from "./shared.js";
-
 const COLUMNS = 16;
 const ROWS = 9;
 // The square's side as a share of the height: twice Spacing's square.
@@ -26,6 +24,16 @@ const BANDS = [
   [0.68, 8],
   [0.36, 12],
 ];
+
+/** Repeatable noise in [0, 1) for a pair of whole numbers. */
+const hash = (x, y, seed = 0) => {
+  let h =
+    Math.imul(x, 374761393) ^
+    Math.imul(y, 668265263) ^
+    Math.imul(seed, 1274126177);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+};
 
 /** Height of a square, 0 to 5: a ridge across the field, roughened. */
 const lift = (column, row) => {

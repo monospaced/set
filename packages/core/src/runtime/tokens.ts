@@ -9,6 +9,7 @@
  * change may have moved a value.
  */
 import { matchSetMedia, SET_DARK_SCHEME_QUERY } from "../helpers/scheme";
+import { easingFrom, type SetEasing } from "./easing";
 
 /** A color resolved to sRGB: channels from 0 to 1, and a canvas-ready string. */
 export interface SetResolvedColor {
@@ -116,6 +117,27 @@ export function resolveSetColor(
     g: g / 255,
     r: r / 255,
   };
+}
+
+/**
+ * Resolves an easing token at the element to a progress function, for
+ * animating in canvas or WebGL on Set's curves.
+ *
+ * It follows `cubic-bezier()`, `steps()` and the CSS keywords, such as
+ * `ease-in-out` and `linear`.
+ *
+ * @param element - Where the token is resolved.
+ * @param token - The custom property, e.g. `--set-motion-easing-ease-in-out`.
+ * @returns Progress for a time, both from 0 to 1, or undefined if the token
+ *   isn't set at the element or isn't a timing function it can follow.
+ */
+export function resolveSetEasing(
+  element: Element,
+  token: string,
+): SetEasing | undefined {
+  // Computed timing functions come back normalised, keywords included.
+  const value = probe(element, token, "transition-timing-function");
+  return value ? easingFrom(value) : undefined;
 }
 
 /**

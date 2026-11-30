@@ -425,9 +425,11 @@ export {
   type SetDitherContext,
   type SetDitherOptions,
 } from "./runtime/dither";
+export type { SetEasing } from "./runtime/easing";
 export { runSetFrames, type SetFramesOptions } from "./runtime/frames";
 export {
   resolveSetColor,
+  resolveSetEasing,
   resolveSetLength,
   resolveSetString,
   resolveSetTime,

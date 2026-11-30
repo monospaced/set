@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { INK, mountRoot, nextFrames } from "../test/runtime";
 import {
   resolveSetColor,
+  resolveSetEasing,
   resolveSetLength,
   resolveSetString,
   resolveSetTime,
@@ -93,6 +94,44 @@ describe("resolveSetLength", () => {
   });
 });
 
+describe("resolveSetEasing", () => {
+  it("follows a cubic Bézier, keywords included", () => {
+    const { target } = mountRoot();
+    target.style.setProperty("--test-curve", "cubic-bezier(0.25, 0, 0.75, 1)");
+    target.style.setProperty("--test-keyword", "ease-in");
+    target.style.setProperty("--test-linear", "linear");
+    const curve = resolveSetEasing(target, "--test-curve");
+    const keyword = resolveSetEasing(target, "--test-keyword");
+    const linear = resolveSetEasing(target, "--test-linear");
+
+    expect([curve?.(0), curve?.(1)]).toEqual([0, 1]);
+    expect(curve?.(0.5)).toBeCloseTo(0.5, 6);
+    expect(curve?.(0.25)).toBeCloseTo(0.182, 3);
+    expect(keyword?.(0.5)).toBeCloseTo(0.315, 3);
+    expect(linear?.(0.3)).toBe(0.3);
+  });
+
+  it("follows steps, at each jump position", () => {
+    const { target } = mountRoot();
+    const at = (value: string, time: number) => {
+      target.style.setProperty("--test-steps", value);
+      return resolveSetEasing(target, "--test-steps")?.(time);
+    };
+
+    expect(at("steps(4)", 0.3)).toBe(0.25);
+    expect(at("steps(4, start)", 0.3)).toBe(0.5);
+    expect(at("steps(3, jump-none)", 0.5)).toBe(0.5);
+    expect(at("steps(3, jump-both)", 0)).toBe(0.25);
+    expect(at("step-end", 0.9)).toBe(0);
+  });
+
+  it("returns undefined for a timing function it can't follow", () => {
+    const { target } = mountRoot();
+    target.style.setProperty("--test-stops", "linear(0, 0.8 50%, 1)");
+    expect(resolveSetEasing(target, "--test-stops")).toBeUndefined();
+  });
+});
+
 describe("resolveSetString", () => {
   it("resolves a keyword", () => {
     const { target } = mountRoot();
@@ -107,6 +146,7 @@ describe("the resolvers", () => {
     const missing = "--test-missing";
 
     expect(resolveSetColor(target, missing)).toBeUndefined();
+    expect(resolveSetEasing(target, missing)).toBeUndefined();
     expect(resolveSetTime(target, missing)).toBeUndefined();
     expect(resolveSetLength(target, missing)).toBeUndefined();
     expect(resolveSetString(target, missing)).toBeUndefined();
