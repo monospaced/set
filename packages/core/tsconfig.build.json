@@ -6,5 +6,10 @@
     "outDir": "dist"
   },
   "include": ["src"],
-  "exclude": ["src/**/*.test.ts", "src/**/*.stories.ts", "src/test"]
+  "exclude": [
+    "src/**/*.test.ts",
+    "src/**/*.stories.ts",
+    "src/build.ts",
+    "src/test"
+  ]
 }

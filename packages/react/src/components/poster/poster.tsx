@@ -7,7 +7,7 @@ import {
   type NativeAttrsFor,
   pickNativeExtras,
   reactify,
-} from "../../reactify";
+} from "../../reactify.js";
 
 const SLOT_POSTER_MEDIA = "__SET_SLOT_POSTER_MEDIA__";
 const SLOT_POSTER_CHILDREN = "__SET_SLOT_POSTER_CHILDREN__";

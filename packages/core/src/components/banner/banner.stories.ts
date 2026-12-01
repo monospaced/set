@@ -1,11 +1,11 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
-import { renderSetStack } from "../stack/stack";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
+import { renderSetStack } from "../stack/stack.js";
 import {
   defineSetBanner,
   renderSetBanner,
   SET_BANNER_SPEC,
   type SetBannerProps,
-} from "./banner";
+} from "./banner.js";
 
 defineSetBanner();
 

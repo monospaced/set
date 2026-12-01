@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
+import { describeSpecConsistency } from "../../test/spec.js";
 import {
   renderSetDetails,
   SET_DETAILS_SPEC,
   type SetDetailsProps,
-} from "./details";
+} from "./details.js";
 
 function mountDetails(html: string): HTMLElement {
   document.body.innerHTML = `<div class="set">${html}</div>`;

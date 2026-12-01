@@ -2,7 +2,7 @@
  * The OS color-scheme preference, shared by the Lightswitch and the runtime
  * token watcher so both read it the same way.
  */
-import type { SetTheme } from "../components/root/root";
+import type { SetTheme } from "../components/root/root.js";
 
 export const SET_DARK_SCHEME_QUERY = "(prefers-color-scheme: dark)";
 

@@ -1,9 +1,9 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
 import {
   renderSetBlockquote,
   SET_BLOCKQUOTE_SPEC,
   type SetBlockquoteProps,
-} from "./blockquote";
+} from "./blockquote.js";
 
 const baseArgTypes = specToArgTypes(SET_BLOCKQUOTE_SPEC);
 

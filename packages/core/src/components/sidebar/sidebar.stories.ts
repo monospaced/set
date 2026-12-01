@@ -1,11 +1,11 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
-import { renderSetBox } from "../box/box";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
+import { renderSetBox } from "../box/box.js";
 import {
   defineSetSidebar,
   renderSetSidebar,
   SET_SIDEBAR_SPEC,
   type SetSidebarProps,
-} from "./sidebar";
+} from "./sidebar.js";
 
 defineSetSidebar();
 

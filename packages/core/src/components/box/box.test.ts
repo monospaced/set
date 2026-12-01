@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
-import { renderSetBox, SET_BOX_SPEC, type SetBoxProps } from "./box";
+import { describeSpecConsistency } from "../../test/spec.js";
+import { renderSetBox, SET_BOX_SPEC, type SetBoxProps } from "./box.js";
 
 function mountBox(html: string): HTMLElement {
   document.body.innerHTML = `<div class="set">${html}</div>`;

@@ -7,7 +7,7 @@ import {
   type NativeAttrsFor,
   pickNativeExtras,
   reactify,
-} from "../../reactify";
+} from "../../reactify.js";
 
 const SLOT_HEADING_CHILDREN = "__SET_SLOT_HEADING_CHILDREN__";
 

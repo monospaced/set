@@ -1,9 +1,9 @@
-import { serializeSetNode, type SetNode } from "../../helpers/node";
-import { normalizeOptionalHtmlId } from "../../helpers/string";
-import type { SetComponentSpec } from "../../spec";
-import type { SetInlineSize } from "../../types";
-import { renderSetButton } from "../button/button";
-import { buildSetIcon, type SetIconName } from "../icon/icon";
+import { serializeSetNode, type SetNode } from "../../helpers/node.js";
+import { normalizeOptionalHtmlId } from "../../helpers/string.js";
+import type { SetComponentSpec } from "../../spec.js";
+import type { SetInlineSize } from "../../types.js";
+import { renderSetButton } from "../button/button.js";
+import { buildSetIcon, type SetIconName } from "../icon/icon.js";
 
 export const SET_ALERT_TAG_NAME = "set-alert";
 export const SET_ALERT_EVENT_BEFORE_DISMISS = "set-alert-before-dismiss";

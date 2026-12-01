@@ -1,11 +1,11 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
-import { SET_ICON_NAMES } from "../icon/icon";
-import { renderSetInline } from "../inline/inline";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
+import { SET_ICON_NAMES } from "../icon/icon.js";
+import { renderSetInline } from "../inline/inline.js";
 import {
   renderSetButton,
   SET_BUTTON_SPEC,
   type SetButtonProps,
-} from "./button";
+} from "./button.js";
 
 const baseArgTypes = specToArgTypes(SET_BUTTON_SPEC);
 

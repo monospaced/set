@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { INK, mountRoot, nextFrames } from "../test/runtime";
+import { INK, mountRoot, nextFrames } from "../test/runtime.js";
 import {
   resolveSetColor,
   resolveSetEasing,
@@ -8,7 +8,7 @@ import {
   resolveSetString,
   resolveSetTime,
   watchSetTokens,
-} from "./tokens";
+} from "./tokens.js";
 
 describe("resolveSetColor", () => {
   it("resolves a color to sRGB channels and a canvas string", () => {

@@ -7,7 +7,7 @@ import {
   type NativeAttrsFor,
   pickNativeExtras,
   reactify,
-} from "../../reactify";
+} from "../../reactify.js";
 
 const SLOT_CARD_DESCRIPTION = "__SET_SLOT_CARD_DESCRIPTION__";
 const SLOT_CARD_NOTE = "__SET_SLOT_CARD_NOTE__";

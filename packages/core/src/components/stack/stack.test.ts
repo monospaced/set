@@ -1,8 +1,8 @@
 import { getByText } from "@testing-library/dom";
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
-import { renderSetStack, SET_STACK_SPEC, type SetStackProps } from "./stack";
+import { describeSpecConsistency } from "../../test/spec.js";
+import { renderSetStack, SET_STACK_SPEC, type SetStackProps } from "./stack.js";
 
 function mountStack(html: string): HTMLElement {
   document.body.innerHTML = `<div class="set">${html}</div>`;

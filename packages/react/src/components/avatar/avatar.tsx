@@ -6,7 +6,7 @@ import {
   type NativeAttrsFor,
   pickNativeExtras,
   reactify,
-} from "../../reactify";
+} from "../../reactify.js";
 
 export type AvatarProps = SetAvatarProps & NativeAttrsFor<HTMLSpanElement>;
 

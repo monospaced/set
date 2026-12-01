@@ -8,6 +8,9 @@
     "directory": "packages/react"
   },
   "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
   "files": [
     "dist",
     "README.md"
@@ -15,8 +18,7 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "default": "./dist/index.js"
     }
   },
   "scripts": {

@@ -1,7 +1,7 @@
 import { processMarkdown } from "@monospaced/set-markdown";
 
-import { specToArgTypes, specToComponentDescription } from "../../spec";
-import { renderSetProse, SET_PROSE_SPEC, type SetProseProps } from "./prose";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
+import { renderSetProse, SET_PROSE_SPEC, type SetProseProps } from "./prose.js";
 
 const baseArgTypes = specToArgTypes(SET_PROSE_SPEC);
 

@@ -1,12 +1,12 @@
 import { getByRole, getByText, queryByText } from "@testing-library/dom";
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
+import { describeSpecConsistency } from "../../test/spec.js";
 import {
   renderSetRadios,
   SET_RADIOS_SPEC,
   type SetRadiosProps,
-} from "./radios";
+} from "./radios.js";
 
 function mountRadios(html: string): HTMLElement {
   document.body.innerHTML = `<div class="set">${html}</div>`;

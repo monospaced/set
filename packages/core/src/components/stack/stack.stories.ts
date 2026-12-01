@@ -1,5 +1,5 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
-import { renderSetStack, SET_STACK_SPEC, type SetStackProps } from "./stack";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
+import { renderSetStack, SET_STACK_SPEC, type SetStackProps } from "./stack.js";
 
 const baseArgTypes = specToArgTypes(SET_STACK_SPEC);
 

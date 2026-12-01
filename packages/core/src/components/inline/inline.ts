@@ -1,7 +1,7 @@
-import { serializeSetNode, type SetNode } from "../../helpers/node";
-import { normalizeOptionalHtmlId } from "../../helpers/string";
-import type { SetComponentSpec } from "../../spec";
-import type { SetAlign } from "../../types";
+import { serializeSetNode, type SetNode } from "../../helpers/node.js";
+import { normalizeOptionalHtmlId } from "../../helpers/string.js";
+import type { SetComponentSpec } from "../../spec.js";
+import type { SetAlign } from "../../types.js";
 
 export type SetInlineAlign = SetAlign | "baseline";
 export type SetInlineAs = "div" | "ul";

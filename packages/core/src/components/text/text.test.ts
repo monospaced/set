@@ -1,8 +1,8 @@
 import { getByText } from "@testing-library/dom";
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
-import { renderSetText, SET_TEXT_SPEC, type SetTextProps } from "./text";
+import { describeSpecConsistency } from "../../test/spec.js";
+import { renderSetText, SET_TEXT_SPEC, type SetTextProps } from "./text.js";
 
 function mountText(html: string): HTMLElement {
   document.body.innerHTML = `<div class="set">${html}</div>`;

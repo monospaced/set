@@ -1,11 +1,11 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
-import { renderSetStack } from "../stack/stack";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
+import { renderSetStack } from "../stack/stack.js";
 import {
   defineSetAlert,
   renderSetAlert,
   SET_ALERT_SPEC,
   type SetAlertProps,
-} from "./alert";
+} from "./alert.js";
 
 defineSetAlert();
 

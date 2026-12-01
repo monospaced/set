@@ -5,68 +5,83 @@ export {
   type AlertBeforeDismissHandler,
   type AlertDismissHandler,
   type AlertProps,
-} from "./components/alert/alert";
-export { Avatar, type AvatarProps } from "./components/avatar/avatar";
-export { Badge, type BadgeProps } from "./components/badge/badge";
+} from "./components/alert/alert.js";
+export { Avatar, type AvatarProps } from "./components/avatar/avatar.js";
+export { Badge, type BadgeProps } from "./components/badge/badge.js";
 export {
   Banner,
   type BannerBeforeDismissHandler,
   type BannerDismissHandler,
   type BannerProps,
-} from "./components/banner/banner";
+} from "./components/banner/banner.js";
 export {
   Blockquote,
   type BlockquoteProps,
-} from "./components/blockquote/blockquote";
-export { Box, type BoxProps } from "./components/box/box";
-export { Button, type ButtonProps } from "./components/button/button";
-export { Card, type CardProps } from "./components/card/card";
-export { Checkbox, type CheckboxProps } from "./components/checkbox/checkbox";
+} from "./components/blockquote/blockquote.js";
+export { Box, type BoxProps } from "./components/box/box.js";
+export { Button, type ButtonProps } from "./components/button/button.js";
+export { Card, type CardProps } from "./components/card/card.js";
+export {
+  Checkbox,
+  type CheckboxProps,
+} from "./components/checkbox/checkbox.js";
 export {
   Container,
   type ContainerProps,
-} from "./components/container/container";
-export { Details, type DetailsProps } from "./components/details/details";
-export { Dither, type DitherProps } from "./components/dither/dither";
-export { Divider, type DividerProps } from "./components/divider/divider";
-export { Expander, type ExpanderProps } from "./components/expander/expander";
-export { Fieldset, type FieldsetProps } from "./components/fieldset/fieldset";
-export { Figure, type FigureProps } from "./components/figure/figure";
-export { Grid, type GridProps } from "./components/grid/grid";
-export { GridItem, type GridItemProps } from "./components/grid-item/grid-item";
-export { Heading, type HeadingProps } from "./components/heading/heading";
-export { Icon, type IconProps } from "./components/icon/icon";
-export { Image, type ImageProps } from "./components/image/image";
-export { Inline, type InlineProps } from "./components/inline/inline";
-export { Input, type InputProps } from "./components/input/input";
+} from "./components/container/container.js";
+export { Details, type DetailsProps } from "./components/details/details.js";
+export { Dither, type DitherProps } from "./components/dither/dither.js";
+export { Divider, type DividerProps } from "./components/divider/divider.js";
+export {
+  Expander,
+  type ExpanderProps,
+} from "./components/expander/expander.js";
+export {
+  Fieldset,
+  type FieldsetProps,
+} from "./components/fieldset/fieldset.js";
+export { Figure, type FigureProps } from "./components/figure/figure.js";
+export { Grid, type GridProps } from "./components/grid/grid.js";
+export {
+  GridItem,
+  type GridItemProps,
+} from "./components/grid-item/grid-item.js";
+export { Heading, type HeadingProps } from "./components/heading/heading.js";
+export { Icon, type IconProps } from "./components/icon/icon.js";
+export { Image, type ImageProps } from "./components/image/image.js";
+export { Inline, type InlineProps } from "./components/inline/inline.js";
+export { Input, type InputProps } from "./components/input/input.js";
 export {
   Lightswitch,
   type LightswitchChangeHandler,
   type LightswitchProps,
-} from "./components/lightswitch/lightswitch";
-export { Link, type LinkProps } from "./components/link/link";
-export { Logo, type LogoProps } from "./components/logo/logo";
+} from "./components/lightswitch/lightswitch.js";
+export { Link, type LinkProps } from "./components/link/link.js";
+export { Logo, type LogoProps } from "./components/logo/logo.js";
 export {
   Menu,
   type MenuChooseDetail,
   type MenuChooseEvent,
   type MenuChooseHandler,
   type MenuProps,
-} from "./components/menu/menu";
-export { Nav, type NavProps } from "./components/nav/nav";
-export { Page, type PageProps } from "./components/page/page";
-export { Pattern, type PatternProps } from "./components/pattern/pattern";
-export { Poster, type PosterProps } from "./components/poster/poster";
-export { Prose, type ProseProps } from "./components/prose/prose";
-export { Radios, type RadiosProps } from "./components/radios/radios";
-export { Range, type RangeProps } from "./components/range/range";
-export { Root, type RootProps } from "./components/root/root";
-export { Sidebar, type SidebarProps } from "./components/sidebar/sidebar";
-export { Spinner, type SpinnerProps } from "./components/spinner/spinner";
-export { Stack, type StackProps } from "./components/stack/stack";
-export { Surface, type SurfaceProps } from "./components/surface/surface";
-export { Switch, type SwitchProps } from "./components/switch/switch";
-export { Text, type TextProps } from "./components/text/text";
-export { Textarea, type TextareaProps } from "./components/textarea/textarea";
-export { Video, type VideoProps } from "./components/video/video";
+} from "./components/menu/menu.js";
+export { Nav, type NavProps } from "./components/nav/nav.js";
+export { Page, type PageProps } from "./components/page/page.js";
+export { Pattern, type PatternProps } from "./components/pattern/pattern.js";
+export { Poster, type PosterProps } from "./components/poster/poster.js";
+export { Prose, type ProseProps } from "./components/prose/prose.js";
+export { Radios, type RadiosProps } from "./components/radios/radios.js";
+export { Range, type RangeProps } from "./components/range/range.js";
+export { Root, type RootProps } from "./components/root/root.js";
+export { Sidebar, type SidebarProps } from "./components/sidebar/sidebar.js";
+export { Spinner, type SpinnerProps } from "./components/spinner/spinner.js";
+export { Stack, type StackProps } from "./components/stack/stack.js";
+export { Surface, type SurfaceProps } from "./components/surface/surface.js";
+export { Switch, type SwitchProps } from "./components/switch/switch.js";
+export { Text, type TextProps } from "./components/text/text.js";
+export {
+  Textarea,
+  type TextareaProps,
+} from "./components/textarea/textarea.js";
+export { Video, type VideoProps } from "./components/video/video.js";
 export { defineSetComponents as defineSetAll } from "@monospaced/set-core";

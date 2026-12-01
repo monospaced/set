@@ -1,9 +1,9 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
 import {
   renderSetTextarea,
   SET_TEXTAREA_SPEC,
   type SetTextareaProps,
-} from "./textarea";
+} from "./textarea.js";
 
 const baseArgTypes = specToArgTypes(SET_TEXTAREA_SPEC);
 

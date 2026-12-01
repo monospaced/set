@@ -1,10 +1,10 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
 import {
   defineSetRange,
   renderSetRange,
   SET_RANGE_SPEC,
   type SetRangeProps,
-} from "./range";
+} from "./range.js";
 
 defineSetRange();
 

@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
+import { describeSpecConsistency } from "../../test/spec.js";
 import {
   renderSetFigure,
   SET_FIGURE_SPEC,
   type SetFigureProps,
-} from "./figure";
+} from "./figure.js";
 
 function mountFigure(html: string): HTMLElement {
   document.body.innerHTML = `<div class="set">${html}</div>`;

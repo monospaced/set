@@ -1,11 +1,11 @@
-import { serializeSetNode, type SetNode } from "../../helpers/node";
-import type { SetComponentSpec } from "../../spec";
+import { serializeSetNode, type SetNode } from "../../helpers/node.js";
+import type { SetComponentSpec } from "../../spec.js";
 import {
   renderSetIcon,
   type SetIconMirrorMode,
   type SetIconName,
-} from "../icon/icon";
-import { renderSetSpinner, type SetSpinnerSize } from "../spinner/spinner";
+} from "../icon/icon.js";
+import { renderSetSpinner, type SetSpinnerSize } from "../spinner/spinner.js";
 
 export type SetButtonActivity = "idle" | "busy";
 export type SetButtonAppearance = "outline" | "solid" | "text";

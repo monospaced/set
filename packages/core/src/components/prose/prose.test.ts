@@ -1,8 +1,8 @@
 import { getByText } from "@testing-library/dom";
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
-import { renderSetProse, SET_PROSE_SPEC, type SetProseProps } from "./prose";
+import { describeSpecConsistency } from "../../test/spec.js";
+import { renderSetProse, SET_PROSE_SPEC, type SetProseProps } from "./prose.js";
 
 function mountProse(html: string): HTMLElement {
   document.body.innerHTML = `<div class="set">${html}</div>`;

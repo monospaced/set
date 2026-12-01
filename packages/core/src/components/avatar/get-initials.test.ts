@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { getSetInitials } from "./get-initials";
+import { getSetInitials } from "./get-initials.js";
 
 describe("getSetInitials", () => {
   it("covers the general matrix (up to 3 initials)", () => {

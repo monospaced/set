@@ -1,12 +1,12 @@
-import { serializeSetNode, type SetNode } from "../../helpers/node";
-import { isValidHtmlId } from "../../helpers/string";
-import type { SetComponentSpec } from "../../spec";
+import { serializeSetNode, type SetNode } from "../../helpers/node.js";
+import { isValidHtmlId } from "../../helpers/string.js";
+import type { SetComponentSpec } from "../../spec.js";
 import {
   buildSetButton,
   renderSetButton,
   type SetButtonSize,
-} from "../button/button";
-import type { SetPanelSurfaceVariant } from "../surface/surface";
+} from "../button/button.js";
+import type { SetPanelSurfaceVariant } from "../surface/surface.js";
 
 export const SET_SIDEBAR_TAG_NAME = "set-sidebar";
 export type SetSidebarAboveNotebook = "persistent" | "collapsible" | "overlay";

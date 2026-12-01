@@ -8,8 +8,8 @@
  * cached: resolve once per change, and use `watchSetTokens` to learn when a
  * change may have moved a value.
  */
-import { matchSetMedia, SET_DARK_SCHEME_QUERY } from "../helpers/scheme";
-import { easingFrom, type SetEasing } from "./easing";
+import { matchSetMedia, SET_DARK_SCHEME_QUERY } from "../helpers/scheme.js";
+import { easingFrom, type SetEasing } from "./easing.js";
 
 /** A color resolved to sRGB: channels from 0 to 1, and a canvas-ready string. */
 export interface SetResolvedColor {

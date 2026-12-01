@@ -1,5 +1,5 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
-import { renderSetBox, SET_BOX_SPEC, type SetBoxProps } from "./box";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
+import { renderSetBox, SET_BOX_SPEC, type SetBoxProps } from "./box.js";
 
 const baseArgTypes = specToArgTypes(SET_BOX_SPEC);
 

@@ -1,9 +1,9 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
 import {
   renderSetContainer,
   SET_CONTAINER_SPEC,
   type SetContainerProps,
-} from "./container";
+} from "./container.js";
 
 const baseArgTypes = specToArgTypes(SET_CONTAINER_SPEC);
 

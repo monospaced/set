@@ -1,10 +1,10 @@
-import { serializeSetNode, type SetNode } from "../../helpers/node";
-import { normalizeOptionalHtmlId } from "../../helpers/string";
-import type { SetComponentSpec } from "../../spec";
+import { serializeSetNode, type SetNode } from "../../helpers/node.js";
+import { normalizeOptionalHtmlId } from "../../helpers/string.js";
+import type { SetComponentSpec } from "../../spec.js";
 import {
   buildSetLogoAnimatedGraphic,
   buildSetLogoAnimatedPrimary,
-} from "./logos-animated";
+} from "./logos-animated.js";
 
 export type SetLogoTone = "default" | "neutral";
 export type SetLogoSize = "sm" | "md" | "lg" | "xl" | "fill";

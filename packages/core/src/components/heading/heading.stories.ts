@@ -1,11 +1,11 @@
 import { processMarkdownInline } from "@monospaced/set-markdown";
 
-import { specToArgTypes, specToComponentDescription } from "../../spec";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
 import {
   renderSetHeading,
   SET_HEADING_SPEC,
   type SetHeadingProps,
-} from "./heading";
+} from "./heading.js";
 
 const baseArgTypes = specToArgTypes(SET_HEADING_SPEC);
 

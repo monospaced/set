@@ -1,5 +1,5 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
-import { renderSetRoot, SET_ROOT_SPEC, SetRootProps } from "./root";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
+import { renderSetRoot, SET_ROOT_SPEC, SetRootProps } from "./root.js";
 
 const baseArgTypes = specToArgTypes(SET_ROOT_SPEC);
 

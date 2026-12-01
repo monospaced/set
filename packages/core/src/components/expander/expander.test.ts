@@ -1,12 +1,12 @@
 import { getByRole } from "@testing-library/dom";
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
+import { describeSpecConsistency } from "../../test/spec.js";
 import {
   renderSetExpander,
   SET_EXPANDER_SPEC,
   type SetExpanderProps,
-} from "./expander";
+} from "./expander.js";
 
 function mount(html: string): void {
   document.body.innerHTML = `<div class="set">${html}</div>`;

@@ -11,7 +11,7 @@ import {
   type NativeAttrsFor,
   pickNativeExtras,
   reactify,
-} from "../../reactify";
+} from "../../reactify.js";
 
 const SLOT_SIDEBAR_HEADER = "__SET_SLOT_SIDEBAR_HEADER__";
 const SLOT_SIDEBAR_CHILDREN = "__SET_SLOT_SIDEBAR_CHILDREN__";

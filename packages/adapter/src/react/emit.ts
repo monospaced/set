@@ -12,7 +12,9 @@ import { classify, pascalCase, screamingSnake } from "../shared/spec.ts";
 // place to keep the coupling explicit.
 // -----------------------------------------------------------------------------
 
-const REACTIFY_IMPORT_PATH = "../../reactify";
+// With its extension: the published types are ES modules, and a relative
+// import there needs one under node16 and nodenext resolution.
+const REACTIFY_IMPORT_PATH = "../../reactify.js";
 const REACTIFY_VALUE_IMPORTS = ["pickNativeExtras", "reactify"] as const;
 const REACTIFY_TYPE_IMPORTS = ["NativeAttrsFor"] as const;
 
@@ -189,7 +191,7 @@ export function emitIndexSource(
       a.replace(/^type /, "").localeCompare(b.replace(/^type /, "")),
     );
     blocks.push(
-      `export {\n${names.map((n) => `  ${n},`).join("\n")}\n} from "./components/${spec.name}/${spec.name}";`,
+      `export {\n${names.map((n) => `  ${n},`).join("\n")}\n} from "./components/${spec.name}/${spec.name}.js";`,
     );
   }
   blocks.push(

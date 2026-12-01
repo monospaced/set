@@ -8,6 +8,9 @@
     "directory": "packages/core"
   },
   "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
   "style": "./dist/core.css",
   "files": [
     "dist",
@@ -16,8 +19,7 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "default": "./dist/index.js"
     },
     "./styles.css": "./dist/core.css",
     "./styles/mnsp.css": "./dist/core-mnsp.css",

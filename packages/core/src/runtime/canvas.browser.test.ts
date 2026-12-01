@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cdp } from "vitest/browser";
 
-import { nextFrames } from "../test/runtime";
-import { sizeSetCanvas } from "./canvas";
+import { nextFrames } from "../test/runtime.js";
+import { sizeSetCanvas } from "./canvas.js";
 
 const setDensity = async (deviceScaleFactor: number): Promise<void> => {
   await cdp().send("Emulation.setDeviceMetricsOverride", {

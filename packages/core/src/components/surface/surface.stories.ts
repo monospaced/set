@@ -1,9 +1,9 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
 import {
   renderSetSurface,
   SET_SURFACE_SPEC,
   type SetSurfaceProps,
-} from "./surface";
+} from "./surface.js";
 
 const baseArgTypes = specToArgTypes(SET_SURFACE_SPEC);
 

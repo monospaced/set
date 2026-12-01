@@ -1,11 +1,11 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
 import {
   defineSetImage,
   renderSetImage,
   SET_IMAGE_SPEC,
   type SetImageProps,
   type SetImageSource,
-} from "./image";
+} from "./image.js";
 
 defineSetImage();
 

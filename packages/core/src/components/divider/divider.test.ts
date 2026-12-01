@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
+import { describeSpecConsistency } from "../../test/spec.js";
 import {
   renderSetDivider,
   SET_DIVIDER_SPEC,
   type SetDividerProps,
-} from "./divider";
+} from "./divider.js";
 
 function mountDivider(html: string): HTMLElement {
   document.body.innerHTML = `<div class="set">${html}</div>`;

@@ -1,8 +1,8 @@
 import { getByRole } from "@testing-library/dom";
-import userEvent from "@testing-library/user-event";
+import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
+import { describeSpecConsistency } from "../../test/spec.js";
 import {
   defineSetMenu,
   renderSetMenu,
@@ -10,7 +10,7 @@ import {
   SET_MENU_SPEC,
   SET_MENU_TAG_NAME,
   type SetMenuProps,
-} from "./menu";
+} from "./menu.js";
 
 function mount(html: string): void {
   document.body.innerHTML = `<div class="set">${html}</div>`;

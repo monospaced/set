@@ -1,9 +1,9 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
 import {
   renderSetSwitch,
   SET_SWITCH_SPEC,
   type SetSwitchProps,
-} from "./switch";
+} from "./switch.js";
 
 const baseArgTypes = specToArgTypes(SET_SWITCH_SPEC);
 

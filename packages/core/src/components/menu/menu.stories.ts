@@ -1,11 +1,11 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
-import { SET_ICON_NAMES } from "../icon/icon";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
+import { SET_ICON_NAMES } from "../icon/icon.js";
 import {
   defineSetMenu,
   renderSetMenu,
   SET_MENU_SPEC,
   type SetMenuProps,
-} from "./menu";
+} from "./menu.js";
 
 defineSetMenu();
 

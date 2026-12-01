@@ -1,9 +1,9 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
 import {
   renderSetFieldset,
   SET_FIELDSET_SPEC,
   type SetFieldsetProps,
-} from "./fieldset";
+} from "./fieldset.js";
 
 const baseArgTypes = specToArgTypes(SET_FIELDSET_SPEC);
 

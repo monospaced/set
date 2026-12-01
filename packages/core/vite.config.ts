@@ -8,14 +8,9 @@ export default defineConfig({
     target,
     lib: {
       cssFileName: "core",
-      entry: path.resolve(__dirname, "src/index.ts"),
-      fileName: (format) => (format === "es" ? "index.js" : "index.cjs"),
-      formats: ["es", "cjs"],
-    },
-    rollupOptions: {
-      output: {
-        exports: "named",
-      },
+      entry: path.resolve(__dirname, "src/build.ts"),
+      fileName: () => "index.js",
+      formats: ["es"],
     },
     sourcemap: true,
   },

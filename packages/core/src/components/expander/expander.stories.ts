@@ -1,9 +1,9 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
 import {
   renderSetExpander,
   SET_EXPANDER_SPEC,
   type SetExpanderProps,
-} from "./expander";
+} from "./expander.js";
 
 const meta = {
   argTypes: specToArgTypes(SET_EXPANDER_SPEC),

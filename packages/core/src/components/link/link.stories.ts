@@ -1,6 +1,6 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
-import { renderSetIcon } from "../icon/icon";
-import { renderSetLink, SET_LINK_SPEC, type SetLinkProps } from "./link";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
+import { renderSetIcon } from "../icon/icon.js";
+import { renderSetLink, SET_LINK_SPEC, type SetLinkProps } from "./link.js";
 
 const baseArgTypes = specToArgTypes(SET_LINK_SPEC);
 

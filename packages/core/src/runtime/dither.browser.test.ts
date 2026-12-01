@@ -5,7 +5,7 @@ import {
   fillSetDither,
   getSetBayerMatrix,
   getSetDitherCells,
-} from "./dither";
+} from "./dither.js";
 
 /** The canvas's alpha channel as rows of 0s and 1s. */
 const bitmap = (context: CanvasRenderingContext2D): string[] => {

@@ -1,9 +1,9 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
 import {
   renderSetInline,
   SET_INLINE_SPEC,
   type SetInlineProps,
-} from "./inline";
+} from "./inline.js";
 
 const baseArgTypes = specToArgTypes(SET_INLINE_SPEC);
 

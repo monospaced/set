@@ -1,15 +1,15 @@
-import { serializeSetNode, type SetNode } from "../../helpers/node";
-import { isValidHtmlId } from "../../helpers/string";
-import type { SetComponentSpec } from "../../spec";
-import type { SetControlSize } from "../../types";
+import { serializeSetNode, type SetNode } from "../../helpers/node.js";
+import { isValidHtmlId } from "../../helpers/string.js";
+import type { SetComponentSpec } from "../../spec.js";
+import type { SetControlSize } from "../../types.js";
 import {
   applySetButtonActivity,
   buildSetButton,
   type SetButtonActivity,
   type SetButtonLabelVisibility,
   type SetButtonPlacement,
-} from "../button/button";
-import type { SetIconMirrorMode, SetIconName } from "../icon/icon";
+} from "../button/button.js";
+import type { SetIconMirrorMode, SetIconName } from "../icon/icon.js";
 
 export const SET_MENU_TAG_NAME = "set-menu";
 export const SET_MENU_EVENT_CHOOSE = "set-menu-choose";

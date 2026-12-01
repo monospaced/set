@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
-import { renderSetIcon, type SetIconName } from "../icon/icon";
+import { describeSpecConsistency } from "../../test/spec.js";
+import { renderSetIcon, type SetIconName } from "../icon/icon.js";
 import {
   defineSetLightswitch,
   renderSetLightswitch,
@@ -9,7 +9,7 @@ import {
   SET_LIGHTSWITCH_SPEC,
   SET_LIGHTSWITCH_STORAGE_KEY,
   type SetLightswitchProps,
-} from "./lightswitch";
+} from "./lightswitch.js";
 
 function mountLightswitch(html: string, rootAttributes = ""): HTMLElement {
   document.body.innerHTML = `<div class="set"${rootAttributes ? ` ${rootAttributes}` : ""}>${html}</div>`;

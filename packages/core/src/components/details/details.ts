@@ -1,8 +1,8 @@
-import { serializeSetNode, type SetNode } from "../../helpers/node";
-import { normalizeOptionalHtmlId } from "../../helpers/string";
-import type { SetComponentSpec } from "../../spec";
-import type { SetInlineSize } from "../../types";
-import { buildSetIcon } from "../icon/icon";
+import { serializeSetNode, type SetNode } from "../../helpers/node.js";
+import { normalizeOptionalHtmlId } from "../../helpers/string.js";
+import type { SetComponentSpec } from "../../spec.js";
+import type { SetInlineSize } from "../../types.js";
+import { buildSetIcon } from "../icon/icon.js";
 
 export interface SetDetailsProps {
   /** Content markup inside the details panel. Caller sanitizes untrusted content. */

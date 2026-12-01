@@ -1,8 +1,8 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
-import { renderSetAvatar } from "../avatar/avatar";
-import { renderSetInline } from "../inline/inline";
-import { renderSetStack } from "../stack/stack";
-import { renderSetBadge, SET_BADGE_SPEC, type SetBadgeProps } from "./badge";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
+import { renderSetAvatar } from "../avatar/avatar.js";
+import { renderSetInline } from "../inline/inline.js";
+import { renderSetStack } from "../stack/stack.js";
+import { renderSetBadge, SET_BADGE_SPEC, type SetBadgeProps } from "./badge.js";
 
 const baseArgTypes = specToArgTypes(SET_BADGE_SPEC);
 

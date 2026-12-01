@@ -1,4 +1,4 @@
-import { collapseWhitespace } from "../../helpers/string";
+import { collapseWhitespace } from "../../helpers/string.js";
 
 function isLatinChar(char: string | undefined): boolean {
   if (!char) return false;

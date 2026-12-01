@@ -3,8 +3,8 @@ import { resolve } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
-import { renderSetLogo, SET_LOGO_SPEC, type SetLogoProps } from "./logo";
+import { describeSpecConsistency } from "../../test/spec.js";
+import { renderSetLogo, SET_LOGO_SPEC, type SetLogoProps } from "./logo.js";
 
 function mountLogo(html: string): HTMLElement {
   document.body.innerHTML = `<div class="set">${html}</div>`;

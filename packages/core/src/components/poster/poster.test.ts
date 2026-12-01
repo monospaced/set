@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
+import { describeSpecConsistency } from "../../test/spec.js";
 import {
   renderSetPoster,
   renderSetPosterImage,
   SET_POSTER_SPEC,
   type SetPosterProps,
-} from "./poster";
+} from "./poster.js";
 
 function mountPoster(html: string): HTMLElement {
   document.body.innerHTML = `<div class="set">${html}</div>`;

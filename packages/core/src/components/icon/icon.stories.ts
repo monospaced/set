@@ -1,10 +1,10 @@
-import { specToArgTypes, specToComponentDescription } from "../../spec";
+import { specToArgTypes, specToComponentDescription } from "../../spec.js";
 import {
   renderSetIcon,
   SET_ICON_NAMES,
   SET_ICON_SPEC,
   type SetIconProps,
-} from "./icon";
+} from "./icon.js";
 
 const baseArgTypes = specToArgTypes(SET_ICON_SPEC);
 

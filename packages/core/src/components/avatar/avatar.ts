@@ -1,11 +1,11 @@
-import { serializeSetNode, type SetNode } from "../../helpers/node";
+import { serializeSetNode, type SetNode } from "../../helpers/node.js";
 import {
   collapseWhitespace,
   normalizeOptionalHtmlId,
-} from "../../helpers/string";
-import type { SetComponentSpec } from "../../spec";
-import { buildSetIcon, type SetIconName } from "../icon/icon";
-import { getSetInitials } from "./get-initials";
+} from "../../helpers/string.js";
+import type { SetComponentSpec } from "../../spec.js";
+import { buildSetIcon, type SetIconName } from "../icon/icon.js";
+import { getSetInitials } from "./get-initials.js";
 
 export type SetAvatarColor =
   "neutral" | "01" | "02" | "03" | "04" | "05" | "06" | "07" | "08" | "09";
@@ -324,4 +324,4 @@ export const SET_AVATAR_SPEC: SetComponentSpec = {
   },
 };
 
-export { getSetInitials } from "./get-initials";
+export { getSetInitials } from "./get-initials.js";

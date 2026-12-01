@@ -1,12 +1,12 @@
 import { getByText } from "@testing-library/dom";
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
+import { describeSpecConsistency } from "../../test/spec.js";
 import {
   renderSetInline,
   SET_INLINE_SPEC,
   type SetInlineProps,
-} from "./inline";
+} from "./inline.js";
 
 function mountInline(html: string): HTMLElement {
   document.body.innerHTML = `<div class="set">${html}</div>`;

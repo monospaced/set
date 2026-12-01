@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { describeSpecConsistency } from "../../test/spec";
-import { renderSetIcon, SET_ICON_SPEC, type SetIconProps } from "./icon";
+import { describeSpecConsistency } from "../../test/spec.js";
+import { renderSetIcon, SET_ICON_SPEC, type SetIconProps } from "./icon.js";
 
 function mountIcon(html: string): HTMLElement {
   document.body.innerHTML = `<div class="set">${html}</div>`;
