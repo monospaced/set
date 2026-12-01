@@ -5,9 +5,12 @@
  * its shortest side times the default radius ratio. Both are so large that
  * only one corner of each fits in the frame. One comes in from the bottom
  * right, showing its top left corner; the other from the top left, showing
- * its bottom right. A band of open paper runs between them.
+ * its bottom right. A band of open ground runs between them, Set's subtle
+ * background.
  */
 import { resolveSetString } from "/assets/set-core.js";
+
+import { ground } from "./frame.js";
 
 // The corners' radius, as a share of the frame's height.
 const RADIUS = 0.46;
@@ -34,8 +37,7 @@ export default {
     // than the frame, so their other corners are never seen.
     const side = radius / state.ratio;
 
-    context.fillStyle = colors.paper;
-    context.fillRect(0, 0, width, height);
+    ground(context, colors, width, height);
 
     context.fillStyle = colors.ink;
     context.beginPath();

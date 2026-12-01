@@ -6,9 +6,12 @@
  * frame period. Each cell it lands on keeps a block that shrinks a step
  * every frame, its size its tone, so the trail is dense where the move is
  * slow and open where it leaps. Each row runs behind the one above, so the
- * leading blocks draw the curve itself down the frame.
+ * leading blocks draw the curve itself down the frame. The field runs to
+ * the frame's edges, on Set's subtle background.
  */
 import { resolveSetEasing, resolveSetTime } from "/assets/set-core.js";
+
+import { ground } from "./frame.js";
 
 const COLUMNS = 32;
 const ROWS = 18;
@@ -90,8 +93,7 @@ export default {
       return Math.round(progress * (COLUMNS - 1));
     };
 
-    context.fillStyle = colors.paper;
-    context.fillRect(0, 0, width, height);
+    ground(context, colors, width, height);
     context.fillStyle = colors.ink;
 
     const ages = new Array(COLUMNS);

@@ -1,17 +1,22 @@
 /**
  * Layout: a composition on twelve columns.
  *
- * Set's twelve columns, crossed by eight rows, make a grid of faint cells.
- * Planes sit on that grid and fill it edge to edge: one large field of ink,
- * and around it smaller planes in dithered tones from near paper to near
- * ink. The planes left open let the cells show through, and every gutter
- * between planes is open paper.
+ * Set's twelve columns, crossed by eight rows, make a grid of faint cells
+ * with Grid's gap, running to the frame's edges. Planes sit on that grid
+ * and fill it edge to edge: one large field of ink, and around it smaller
+ * planes in dithered tones from near paper to near ink. The planes left
+ * open let the cells show through, and every gutter between planes is open
+ * ground, Set's subtle background.
  */
 import { createSetDitherPattern, getSetDitherCells } from "/assets/set-core.js";
+
+import { FRAME, ground } from "./frame.js";
 
 const COLUMNS = 12;
 const ROWS = 8;
 
+// Grid's gap at 1440, between columns and between rows.
+const GAP = 24;
 // The guides' own dither level: the faintest tone in the picture.
 const GUIDE = 2;
 
@@ -88,7 +93,7 @@ export default {
   type: "2d",
 
   draw({ colors, context, height, width }) {
-    const gap = Math.max(2, Math.round(width * 0.0125));
+    const gap = Math.max(2, Math.round((GAP * width) / FRAME));
     const column = (width - gap * (COLUMNS - 1)) / COLUMNS;
     const row = (height - gap * (ROWS - 1)) / ROWS;
     const cell = Math.max(1, Math.round(width / 320));
@@ -142,11 +147,10 @@ export default {
       context.fillRect(across.start, down.start, across.length, down.length);
     };
 
-    context.fillStyle = colors.paper;
-    context.fillRect(0, 0, width, height);
+    ground(context, colors, width, height);
 
-    // The guides are the grid's cells, so every gutter stays open paper, the
-    // rows' as well as the columns'.
+    // The guides are the grid's cells, so every gutter stays open ground,
+    // the rows' as well as the columns'.
     for (let atRow = 0; atRow < ROWS; atRow += 1) {
       for (let atColumn = 0; atColumn < COLUMNS; atColumn += 1) {
         fill(span(atColumn, 1, column), span(atRow, 1, row), GUIDE);
@@ -159,8 +163,8 @@ export default {
       const across = span(atColumn, columns, column);
       const down = span(atRow, rows, row);
 
-      // Every plane sits on paper, so the guides never tint a dither.
-      context.fillStyle = colors.paper;
+      // Every plane sits on the ground, so the guides never tint a dither.
+      context.fillStyle = colors.subtle;
       context.fillRect(across[0], down[0], across[1], down[1]);
       fill(across, down, level);
     }

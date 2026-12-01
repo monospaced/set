@@ -20,9 +20,8 @@ export type NavEntry = NavGroup | NavItem;
 const sidebar: NavEntry[] = [
   { href: "/brand/", label: "Brand" },
   { href: "/design/", label: "Design" },
-  { href: "/getting-started/", label: "Getting started" },
+  { href: "/develop/", label: "Develop" },
   { href: "/built-with-set/", label: "Built with Set" },
-  { href: "/storybook/", label: "Storybook" },
   {
     items: [
       { href: "/breakpoint/", label: "Breakpoint" },
@@ -36,6 +35,10 @@ const sidebar: NavEntry[] = [
       { href: "/typography/", label: "Typography" },
     ],
     label: "Foundations",
+  },
+  {
+    items: [{ href: "/storybook/", label: "Storybook" }],
+    label: "Components",
   },
   {
     items: [

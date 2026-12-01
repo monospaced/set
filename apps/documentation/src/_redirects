@@ -1,0 +1,3 @@
+# Netlify _redirects file (passed through to the publish root by Eleventy).
+# Netlify matches each path with or without its trailing slash.
+/getting-started  /develop/  301

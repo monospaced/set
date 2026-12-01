@@ -15,6 +15,6 @@ export default class Design {
 
   render(): string {
     // Its first paragraph is the strapline.
-    return renderSkillPage(SLUG, { strapline: "lead" });
+    return renderSkillPage(SLUG, { graphic: "design", strapline: "lead" });
   }
 }

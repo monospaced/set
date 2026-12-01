@@ -1,0 +1,110 @@
+/**
+ * The drawn graphics: one 16:9 poster per page that has one, drawn by
+ * `src/scripts/graphics/<name>.js` through the harness in
+ * `src/scripts/graphics.js`.
+ */
+import {
+  escapeHtml,
+  renderSetDivider,
+  renderSetLogo,
+} from "@monospaced/set-core";
+
+export type DocsGraphic =
+  | "brand"
+  | "breakpoint"
+  | "built"
+  | "color"
+  | "design"
+  | "develop"
+  | "effect"
+  | "imagery"
+  | "layout"
+  | "motion"
+  | "radius"
+  | "spacing"
+  | "typography";
+
+/**
+ * Each graphic as assistive tech reads it: one sentence on what's in the
+ * picture. The drawing's own comment says how it's made.
+ */
+const GRAPHIC_LABELS: Record<DocsGraphic, string> = {
+  brand: "The Monospaced logo, the wordmark beside the logomark.",
+  breakpoint:
+    "A phone, a tablet, a laptop and a monitor in a row, each showing the same page reflowed to its width.",
+  built:
+    "A stack of three screens, one on another: cyan at the back, a grey grain in the middle, and at the front a page in the opposite shade to the rest, with a heading bar and a cyan disc.",
+  color:
+    "Three dithered spheres in cyan, magenta and yellow, receding like planets.",
+  design:
+    "A poster: the word Principles set heavy and narrow across the top, a line of small type beneath, and a cyan dithered disc rising from the bottom edge.",
+  develop:
+    "Lines of code drawn as blocks on a grid of character cells, indented by their nesting.",
+  effect:
+    "A large square lifted off the page, its soft shadow drawn as a dither.",
+  imagery: "A sun setting over water, drawn in a two-level dither.",
+  layout: "Planes of ink and dithered tone on a twelve-column grid.",
+  motion:
+    "Blocks stepping back and forth across a grid of dots on an ease-in-out curve.",
+  radius: "Two vast rounded squares, one corner of each in view.",
+  spacing:
+    "One square repeated on a grid, the gaps growing through Set's spacing scale toward the centre.",
+  typography:
+    'A giant "Aa" made of small letter a\'s, heavy inside and thin outside.',
+};
+
+/**
+ * Set's own components laid over a graphic's canvas, for the parts the
+ * canvas shouldn't redraw: Brand's logo, with its boot animation.
+ */
+const GRAPHIC_LAYERS: Partial<Record<DocsGraphic, () => string>> = {
+  // Locked to the dark theme, as a Surface's `contentTheme` locks its
+  // content, so the logo's neutral is white on the cyan in either theme.
+  brand: () =>
+    `<div class="docs-graphic-logo" data-set-surface="default" data-set-content-theme="dark">${renderSetLogo(
+      {
+        animated: true,
+        label: "Monospaced",
+        size: "fill",
+        tone: "neutral",
+      },
+    )}</div>`,
+};
+
+/**
+ * Graphics set on a Set surface, as a Surface component sets its content,
+ * so they read their tokens there: Brand locked to the light theme, so its
+ * cyan field stays the light theme's brand cyan, the same as the logo
+ * images below it.
+ */
+const GRAPHIC_SURFACES: Partial<
+  Record<DocsGraphic, { contentTheme?: "dark" | "light"; surface: string }>
+> = {
+  brand: { contentTheme: "light", surface: "default" },
+};
+
+/** A graphic's surface, as attributes. */
+const surfaceAttributes = (graphic: DocsGraphic): string => {
+  const context = GRAPHIC_SURFACES[graphic];
+  if (!context) return "";
+  const theme = context.contentTheme
+    ? ` data-set-content-theme="${context.contentTheme}"`
+    : "";
+  return ` data-set-surface="${context.surface}"${theme}`;
+};
+
+/**
+ * A 16:9 poster drawn in canvas or WebGL by the page's script: one image to
+ * assistive tech, with its label. Without scripting, a divider stands in
+ * rather than an empty frame. Carries the harness's script, which the
+ * browser runs once however many graphics a page has.
+ */
+export const renderGraphic = (graphic: DocsGraphic): string =>
+  `<div class="docs-graphic" data-graphic="${graphic}"${surfaceAttributes(graphic)} role="img" aria-label="${escapeHtml(GRAPHIC_LABELS[graphic])}">
+    <canvas></canvas>${GRAPHIC_LAYERS[graphic]?.() ?? ""}
+  </div>
+  <noscript>
+    <style>.docs-graphic { display: none; }</style>
+    ${renderSetDivider({ tone: "brand" })}
+  </noscript>
+  <script type="module" src="/assets/scripts/graphics.js"></script>`;

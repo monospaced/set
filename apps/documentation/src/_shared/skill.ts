@@ -21,6 +21,8 @@ import {
 } from "@monospaced/set-core";
 import { processMarkdown } from "@monospaced/set-markdown";
 
+import { type DocsGraphic, renderGraphic } from "./graphic";
+
 const require = createRequire(import.meta.url);
 
 // The skills package maps `./*` → `./src/*` via its exports, so the `src/`
@@ -81,7 +83,14 @@ const splitLead = (body: string): { lead: string; rest: string } => {
  */
 export const renderSkillPage = (
   slug: string,
-  { strapline = "description" }: { strapline?: "description" | "lead" } = {},
+  {
+    graphic,
+    strapline = "description",
+  }: {
+    /** Drawn graphic below the strapline, in place of the divider. */
+    graphic?: DocsGraphic;
+    strapline?: "description" | "lead";
+  } = {},
 ): string => {
   const markdown = stripHeading(stripFrontmatter(readSkill(slug)));
   const { lead, rest } =
@@ -103,7 +112,7 @@ export const renderSkillPage = (
         responsive: true,
         size: "lg",
       }),
-      renderSetDivider({ tone: "brand" }),
+      graphic ? renderGraphic(graphic) : renderSetDivider({ tone: "brand" }),
     ].join(""),
   });
   const body = renderSetProse({
@@ -113,7 +122,7 @@ export const renderSkillPage = (
   });
 
   // Hero and body as two grid items, so the gap after the divider is the
-  // grid's, as on Getting started.
+  // grid's, as on Develop.
   return renderSetContainer({
     maxInlineSize: "none",
     children: renderSetBox({
@@ -123,8 +132,8 @@ export const renderSkillPage = (
       children: renderSetGrid({
         responsiveRowGap: "md",
         children: [
-          renderSetGridItem({ colStart: 2, colSpan: 11, children: hero }),
-          renderSetGridItem({ colStart: 2, colSpan: 11, children: body }),
+          renderSetGridItem({ colStart: 2, colSpan: 10, children: hero }),
+          renderSetGridItem({ colStart: 2, colSpan: 10, children: body }),
         ].join(""),
       }),
     }),

@@ -1,119 +1,98 @@
 /**
  * Effect: elevation by shadow.
  *
- * A 16 × 9 field of ink squares, each lifted a different height off the
- * paper. Height shows only in the shadow: the higher the square, the longer
- * its shadow, dithered in a muted neutral and thinning toward the tip. The
- * square stays the strongest tone and its shadow a quieter one, so the two
- * read apart in either theme. One light, from the top left, so every shadow
- * falls the same way.
+ * One ink square, centred in the frame, lifted off the page. Its shadow is
+ * Set's default elevation shadow made large: offset down and right, its blur
+ * twice the offset. The soft falloff is drawn as an ordered dither in the
+ * muted neutral, densest where the shadow is deepest and thinning to
+ * nothing at its edge, and never quite solid, so it always reads as a
+ * dither. The dither's cells count from the square's corner, so its rows and
+ * columns run in line with the square's edges. On Set's subtle background.
  */
-import { createSetDitherPattern } from "/assets/set-core.js";
+import { getSetBayerMatrix } from "/assets/set-core.js";
 
-const COLUMNS = 16;
-const ROWS = 9;
-// The square's side as a share of the height: twice Spacing's square.
-const SQUARE = 2 / 52;
-// A shadow's length for each step of height, as a share of the square.
-const REACH = 0.56;
-// The direction the shadows fall, clockwise from due right.
-const ANGLE = (37.5 * Math.PI) / 180;
-// Each shadow in three bands, tip first: share of its length, dither level.
-const BANDS = [
-  [1, 4],
-  [0.68, 8],
-  [0.36, 12],
-];
+import { ground } from "./frame.js";
 
-/** Repeatable noise in [0, 1) for a pair of whole numbers. */
-const hash = (x, y, seed = 0) => {
-  let h =
-    Math.imul(x, 374761393) ^
-    Math.imul(y, 668265263) ^
-    Math.imul(seed, 1274126177);
-  h = Math.imul(h ^ (h >>> 13), 1274126177);
-  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+// The square's side as a share of the frame's height.
+const SQUARE = 1 / 2;
+// The square's side in dither cells, at most; fewer when a cell would be
+// smaller than the least size below.
+const CELLS = 48;
+// The smallest a dither cell gets, in CSS pixels.
+const LEAST = 2;
+// The shadow's offset and blur as shares of the square's side: the default
+// elevation shadow's own proportion, blur twice the offset.
+const OFFSET = 1 / 8;
+const BLUR = 2 / 8;
+// The deepest the shadow goes, so it never fills solid, and the faintest
+// it draws, so no lone cells stray out past its edge.
+const DEPTH = 0.8;
+const FAINTEST = 3 / 32;
+
+const BAYER = getSetBayerMatrix(8);
+
+/** The error function, to within a few parts in a hundred thousand. */
+const erf = (x) => {
+  const sign = Math.sign(x);
+  const t = 1 / (1 + 0.3275911 * Math.abs(x));
+  const poly =
+    t *
+    (0.254829592 +
+      t *
+        (-0.284496736 +
+          t * (1.421413741 + t * (-1.453152027 + t * 1.061405429))));
+  return sign * (1 - poly * Math.exp(-x * x));
 };
 
-/** Height of a square, 0 to 5: a ridge across the field, roughened. */
-const lift = (column, row) => {
-  const ridge = 0.5 + 0.5 * Math.sin(column * 0.52 - row * 0.9 + 0.6);
-  return Math.round(ridge * ridge * 4.4 + hash(column, row, 7) * 0.9 - 0.2);
-};
-
-/** Adds the four edges of a square, each swept along a vector, to the path. */
-const sweep = (context, x, y, size, dx, dy) => {
-  const corners = [
-    [x, y],
-    [x + size, y],
-    [x + size, y + size],
-    [x, y + size],
-  ];
-
-  context.rect(x + dx, y + dy, size, size);
-
-  for (let index = 0; index < 4; index += 1) {
-    const [ax, ay] = corners[index];
-    const [bx, by] = corners[(index + 1) % 4];
-    // Wind every piece the same way so overlaps fill rather than cancel.
-    const forward = (bx - ax) * dy - (by - ay) * dx > 0;
-    const quad = forward
-      ? [ax, ay, bx, by, bx + dx, by + dy, ax + dx, ay + dy]
-      : [ax, ay, ax + dx, ay + dy, bx + dx, by + dy, bx, by];
-
-    context.moveTo(quad[0], quad[1]);
-    context.lineTo(quad[2], quad[3]);
-    context.lineTo(quad[4], quad[5]);
-    context.lineTo(quad[6], quad[7]);
-    context.closePath();
-  }
-};
+/**
+ * How much of a blurred span from `start` to `end` covers a point, 0 to 1:
+ * the span convolved with a Gaussian of the given spread.
+ */
+const coverage = (at, start, end, spread) =>
+  0.5 * (erf((end - at) / spread) - erf((start - at) / spread));
 
 export default {
   type: "2d",
 
-  draw({ colors, context, height, width }) {
-    const size = Math.max(1, Math.round(height * SQUARE));
-    const cell = Math.max(1, Math.round(width / 320));
-    const reach = size * REACH;
-    // The first row and column sit on the frame's top and left edges; the
-    // space past the last falls to the bottom and right, with the shadows.
-    const x = (column) => Math.round((column * width) / COLUMNS);
-    const y = (row) => Math.round((row * height) / ROWS);
+  draw({ colors, context, height, ratio, width }) {
+    const target = height * SQUARE;
+    const cell = Math.max(
+      Math.round(LEAST * ratio),
+      Math.round(target / CELLS),
+    );
+    const cells = Math.round(target / cell);
+    const size = cells * cell;
+    const left = Math.round((width - size) / 2);
+    const top = Math.round((height - size) / 2);
 
-    context.fillStyle = colors.paper;
-    context.fillRect(0, 0, width, height);
+    // The shadow in cells, measured from the square's corner.
+    const offset = cells * OFFSET;
+    // A Gaussian's spread from the blur radius, as CSS reads one.
+    const spread = (cells * BLUR) / Math.SQRT2;
+    const reach = Math.ceil(offset + 2 * cells * BLUR);
 
-    for (const [share, level] of BANDS) {
-      context.beginPath();
+    ground(context, colors, width, height);
+    context.fillStyle = colors.muted;
 
-      for (let row = 0; row < ROWS; row += 1) {
-        for (let column = 0; column < COLUMNS; column += 1) {
-          const length = lift(column, row) * reach * share;
-          sweep(
-            context,
-            x(column),
-            y(row),
-            size,
-            Math.round(Math.cos(ANGLE) * length),
-            Math.round(Math.sin(ANGLE) * length),
-          );
+    for (let row = -reach; row < cells + reach; row += 1) {
+      for (let column = -reach; column < cells + reach; column += 1) {
+        // Under the square, nothing shows.
+        if (row >= 0 && row < cells && column >= 0 && column < cells) {
+          continue;
+        }
+        const tone =
+          DEPTH *
+          coverage(column + 0.5, offset, cells + offset, spread) *
+          coverage(row + 0.5, offset, cells + offset, spread);
+        const threshold =
+          BAYER[(((row % 8) + 8) % 8) * 8 + (((column % 8) + 8) % 8)];
+        if (tone > FAINTEST && tone > threshold) {
+          context.fillRect(left + column * cell, top + row * cell, cell, cell);
         }
       }
-
-      context.fillStyle = createSetDitherPattern(context, {
-        cell,
-        color: colors.muted,
-        tone: level / 16,
-      });
-      context.fill();
     }
 
     context.fillStyle = colors.ink;
-    for (let row = 0; row < ROWS; row += 1) {
-      for (let column = 0; column < COLUMNS; column += 1) {
-        context.fillRect(x(column), y(row), size, size);
-      }
-    }
+    context.fillRect(left, top, size, size);
   },
 };

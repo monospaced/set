@@ -3,7 +3,6 @@ import { readFileSync } from "node:fs";
 import {
   renderSetBox,
   renderSetContainer,
-  renderSetDivider,
   renderSetGrid,
   renderSetGridItem,
   renderSetHeading,
@@ -13,30 +12,31 @@ import {
 } from "@monospaced/set-core";
 import { processMarkdown } from "@monospaced/set-markdown";
 
-import type { GettingStartedData } from "./_data/getting-started";
-import gettingStartedData from "./_data/getting-started";
+import type { DevelopData } from "./_data/develop";
+import developData from "./_data/develop";
+import { renderGraphic } from "./_shared/graphic";
 
 const bodyMarkdown = readFileSync(
-  new URL("./content/getting-started.md", import.meta.url),
+  new URL("./content/develop.md", import.meta.url),
   "utf8",
 );
 
 interface PageData {
-  "getting-started": GettingStartedData;
+  develop: DevelopData;
 }
 
-export default class GettingStarted {
+export default class Develop {
   data() {
     return {
-      description: gettingStartedData.strapline,
+      description: developData.strapline,
       layout: "base.11ty.ts",
-      permalink: "/getting-started/",
-      title: gettingStartedData.title,
+      permalink: "/develop/",
+      title: developData.title,
     };
   }
 
   render(data: PageData): string {
-    const gettingStarted = data["getting-started"];
+    const develop = data.develop;
 
     return renderSetContainer({
       maxInlineSize: "none",
@@ -49,7 +49,7 @@ export default class GettingStarted {
           children: [
             renderSetGridItem({
               colStart: 2,
-              colSpan: 11,
+              colSpan: 10,
               children: renderSetStack({
                 gap: "md",
                 children: [
@@ -57,21 +57,21 @@ export default class GettingStarted {
                     level: 1,
                     responsive: true,
                     size: "2xl",
-                    children: gettingStarted.title,
+                    children: develop.title,
                   }),
                   renderSetText({
                     as: "p",
-                    children: gettingStarted.strapline,
+                    children: develop.strapline,
                     size: "lg",
                     responsive: true,
                   }),
-                  renderSetDivider({ tone: "brand" }),
+                  renderGraphic("develop"),
                 ].join(""),
               }),
             }),
             renderSetGridItem({
               colStart: 2,
-              colSpan: 11,
+              colSpan: 10,
               children: renderSetProse({
                 children: processMarkdown(bodyMarkdown),
                 hangingPunctuation: "notebook",

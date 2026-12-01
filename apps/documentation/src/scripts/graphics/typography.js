@@ -4,9 +4,11 @@
  * The frame is a text-mode grid of Berkeley Mono's 1:2 cells, every cell the
  * same letter. Only the weight axis varies: heavy inside a giant pair of
  * letters, thin outside, with the weights between on the edges. The capital
- * fills the frame top to bottom. A gentle swell of weight runs across the
- * grid on the diagonal, so neither tone is quite flat.
+ * fills the grid top to bottom. A gentle swell of weight runs across the
+ * grid on the diagonal, so neither tone is quite flat. On Set's subtle
+ * background, inside a margin of one character's width all round.
  */
+import { ground } from "./frame.js";
 
 // Weights drawn, thin to heavy: the variable font's whole axis in steps.
 const LEVELS = 17;
@@ -30,8 +32,8 @@ const cover = (family, columns, rows) => {
   mask.height = rows * 8;
   const context = mask.getContext("2d", { willReadFrequently: true });
 
-  // Sized so the capital fills the frame's height exactly, whole: standing
-  // on the bottom edge, its apex meeting the top.
+  // Sized so the capital fills the grid's height exactly, whole: standing
+  // on the grid's bottom, its apex meeting the top.
   context.textBaseline = "alphabetic";
   context.font = `800 100px ${family}`;
   const capital = context.measureText(SUBJECT[0]).actualBoundingBoxAscent;
@@ -100,13 +102,19 @@ export default {
   },
 
   draw({ colors, context, height, ratio, state, width }) {
-    // A 16:9 frame holds 1:2 cells exactly at 32 columns to every 9 rows.
-    // More of them as the frame grows, so the type stays near text size.
+    // Rows of 1:2 cells fill the frame's height, less a character's width
+    // above and below: nine for every 32 columns a 16:9 frame holds, plus
+    // the row those two margins make room for. More rows as the frame grows,
+    // so the type stays near text size. As many whole columns as fit go
+    // across with a column to spare each side, centred, so the margin is
+    // the same all round.
     const cssWidth = width / ratio;
     const grid = cssWidth < 560 ? 2 : cssWidth < 1200 ? 3 : 4;
-    const columns = grid * 32;
-    const rows = grid * 9;
-    const pitch = width / columns;
+    const rows = grid * 9 + 1;
+    const pitch = height / (rows * 2 + 2);
+    const columns = Math.floor(width / pitch) - 2;
+    const top = pitch;
+    const left = (width - columns * pitch) / 2;
     // Letters are struck at whole pixels and placed on the nearest one.
     const cellWidth = Math.ceil(pitch);
     const cellHeight = cellWidth * 2;
@@ -124,8 +132,7 @@ export default {
       );
     }
 
-    context.fillStyle = colors.paper;
-    context.fillRect(0, 0, width, height);
+    ground(context, colors, width, height);
 
     for (let row = 0; row < rows; row += 1) {
       for (let column = 0; column < columns; column += 1) {
@@ -141,8 +148,8 @@ export default {
           0,
           cellWidth,
           cellHeight,
-          Math.round(column * pitch),
-          Math.round(row * pitch * 2),
+          Math.round(left + column * pitch),
+          Math.round(top + row * pitch * 2),
           cellWidth,
           cellHeight,
         );

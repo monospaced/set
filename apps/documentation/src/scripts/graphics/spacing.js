@@ -6,9 +6,12 @@
  * to its centre line, each gap is the next step up a spacing scale, every
  * step used once: the horizontal scale between columns, the vertical scale
  * between rows, the largest step straddling the centre. The outermost
- * squares sit on the frame's edge.
+ * squares sit one square in from the frame's edge, a margin of the
+ * picture's own unit, on Set's subtle background.
  */
 import { resolveSetLength } from "/assets/set-core.js";
+
+import { ground } from "./frame.js";
 
 // The steps of each scale, smallest first.
 const COLUMNS = [
@@ -61,7 +64,7 @@ const fit = (steps, size, length) => {
   return middle > (side.at(-1) ?? 0) ? [...side, middle] : undefined;
 };
 
-/** Where each square starts along one axis, from the frame's edge inward. */
+/** Where each square starts along one axis, from the margin inward. */
 const starts = (gaps, size) => {
   const result = [0];
   for (const gap of gaps.slice(0, -1)) result.push(result.at(-1) + size + gap);
@@ -79,25 +82,29 @@ export default {
   },
 
   draw({ colors, context, height, state, width }) {
-    // The largest square, up to the share of the height, both axes can hold.
+    // The largest square, up to the share of the height, both axes can hold
+    // inside a margin of one square all round.
     let size = Math.max(1, Math.round(height * SQUARE));
-    let columns = fit(state.columns, size, width);
-    let rows = fit(state.rows, size, height);
+    const layout = () => [
+      fit(state.columns, size, width - 2 * size),
+      fit(state.rows, size, height - 2 * size),
+    ];
+    let [columns, rows] = layout();
     while (size > 1 && !(columns && rows)) {
       size -= 1;
-      columns = fit(state.columns, size, width);
-      rows = fit(state.rows, size, height);
+      [columns, rows] = layout();
     }
 
-    context.fillStyle = colors.paper;
-    context.fillRect(0, 0, width, height);
+    ground(context, colors, width, height);
     if (!(columns && rows)) return;
     context.fillStyle = colors.ink;
 
     // One quadrant, each square drawn four times, mirrored to the pixel.
-    for (const top of starts(rows, size)) {
+    for (const start of starts(rows, size)) {
+      const top = size + start;
       const bottom = height - top - size;
-      for (const left of starts(columns, size)) {
+      for (const across of starts(columns, size)) {
+        const left = size + across;
         const right = width - left - size;
         context.fillRect(left, top, size, size);
         context.fillRect(right, top, size, size);

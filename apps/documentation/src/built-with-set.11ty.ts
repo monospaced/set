@@ -1,7 +1,6 @@
 import {
   renderSetBox,
   renderSetContainer,
-  renderSetDivider,
   renderSetFigure,
   renderSetGrid,
   renderSetGridItem,
@@ -15,6 +14,7 @@ import { processMarkdown } from "@monospaced/set-markdown";
 
 import type { BuiltWithSetData, OneShot } from "./_data/built-with-set";
 import builtWithSetData from "./_data/built-with-set";
+import { renderGraphic } from "./_shared/graphic";
 
 interface PageData {
   "built-with-set": BuiltWithSetData;
@@ -61,7 +61,7 @@ export default class BuiltWithSet {
           children: [
             renderSetGridItem({
               colStart: 2,
-              colSpan: 11,
+              colSpan: 10,
               children: renderSetStack({
                 gap: "md",
                 children: [
@@ -77,13 +77,13 @@ export default class BuiltWithSet {
                     responsive: true,
                     size: "lg",
                   }),
-                  renderSetDivider({ tone: "brand" }),
+                  renderGraphic("built"),
                 ].join(""),
               }),
             }),
             renderSetGridItem({
               colStart: 2,
-              colSpan: 11,
+              colSpan: 10,
               children: renderSetProse({
                 children: processMarkdown(page.body),
                 hangingPunctuation: "notebook",
