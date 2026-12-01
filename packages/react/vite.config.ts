@@ -8,8 +8,8 @@ export default defineConfig({
     target,
     lib: {
       entry: path.resolve(__dirname, "src/index.ts"),
-      fileName: (format) => (format === "es" ? "index.js" : "index.cjs"),
-      formats: ["es", "cjs"],
+      fileName: () => "index.js",
+      formats: ["es"],
     },
     rollupOptions: {
       external: [
@@ -18,9 +18,6 @@ export default defineConfig({
         "react-dom",
         "@monospaced/set-core",
       ],
-      output: {
-        exports: "named",
-      },
     },
     sourcemap: true,
   },
