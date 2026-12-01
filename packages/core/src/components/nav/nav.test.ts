@@ -1,5 +1,5 @@
 import { getAllByRole, getByRole } from "@testing-library/dom";
-import userEvent from "@testing-library/user-event";
+import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
 import { describeSpecConsistency } from "../../test/spec.js";

@@ -2,8 +2,6 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "emitDeclarationOnly": true,
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
     "noEmit": false,
     "outDir": "dist"
   },
