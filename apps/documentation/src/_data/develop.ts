@@ -3,7 +3,7 @@
  */
 export default {
   strapline:
-    "Set is a code-first design system distributed as npm packages for websites, web applications, and design-in-browser workflows.",
+    "Building in Monospaced's visual brand identity with Set: what to install, and how to set it up.",
   title: "Develop",
 } as const;
 

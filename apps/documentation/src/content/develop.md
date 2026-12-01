@@ -1,4 +1,4 @@
-Set turns Monospaced's brand system into code: components, CSS, tokens, assets, and tooling for web projects. Set's public packages are split by responsibility.
+Set turns Monospaced's brand system into code, distributed as npm packages for websites, web applications, and design-in-browser workflows. The packages are split by responsibility:
 
 - `@monospaced/create-set`: project scaffolding
 - `@monospaced/set-assets`: fonts and favicons
@@ -118,9 +118,6 @@ import {
   Text,
 } from "@monospaced/set-react";
 
-// Register Set components once at app startup.
-defineSetAll();
-
 export function App() {
   return (
     <Root appRoot>
@@ -132,6 +129,9 @@ export function App() {
     </Root>
   );
 }
+
+// Once, at startup.
+defineSetAll();
 ```
 
 ### Root output

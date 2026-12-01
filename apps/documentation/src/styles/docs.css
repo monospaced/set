@@ -112,11 +112,30 @@ html {
     background-color: var(--set-color-background-subtle);
     forced-color-adjust: none;
     max-inline-size: var(--set-layout-container-max-width-default);
+    position: relative;
 
     canvas {
       block-size: 100%;
       display: block;
       inline-size: 100%;
+    }
+  }
+
+  /* Brand's logo, laid over its canvas, centred, its height from its own
+     ratio. Its width matches the logo in Brand's 21:9 logo artwork (1432
+     of 2560 across), grown as much as 16:9 is taller than 21:9, so it
+     fills the same share of the frame's height. Out of the layout until
+     the canvas has drawn its ground, so its boot animation starts on the
+     finished frame. */
+  .docs-graphic-logo {
+    aspect-ratio: var(--set-shape-logo-primary-aspect-ratio);
+    inline-size: calc(1432 / 2560 * (9 / 16) / (548 / 1280) * 100%);
+    inset: 0;
+    margin: auto;
+    position: absolute;
+
+    .docs-graphic:not([data-drawn]) > & {
+      display: none;
     }
   }
 

@@ -9,28 +9,51 @@ interface PageData {
 }
 
 const IMAGE =
-  "https://res.cloudinary.com/monospaced/image/upload/2025-10-23_12.15.15--neutral--16x9";
+  "https://res.cloudinary.com/monospaced/image/upload/2025-10-23_12.15.15--cyan";
 
 const exampleImage = renderSetImage({
-  alt: "Image rendered as a two-level ordered-dither bitmap in neutrals.",
+  adaptive: true,
+  alt: "Image rendered as a two-level ordered-dither bitmap on the cyan palette axis.",
   fit: "fluid",
-  height: 360,
   sources: [
     {
-      height: 1440,
+      height: 1096,
       media: "(min-width: 120em)",
-      srcSet: `${IMAGE}--2560--mid.png`,
+      srcSet: `${IMAGE}--16x9--2560--mid.png`,
       width: 2560,
     },
     {
       height: 720,
-      media: "(min-width: 42em)",
-      srcSet: `${IMAGE}--mid.png`,
+      media: "(min-width: 64em)",
+      srcSet: `${IMAGE}--16x9--mid.png`,
       width: 1280,
     },
+    {
+      height: 854,
+      media: "(min-width: 48em)",
+      srcSet: `${IMAGE}--3x2--mid.png`,
+      width: 1280,
+    },
+    {
+      height: 1280,
+      media: "(min-width: 42em)",
+      srcSet: `${IMAGE}--1x1--mid.png`,
+      width: 1280,
+    },
+    {
+      height: 640,
+      media: "(min-width: 30em)",
+      srcSet: `${IMAGE}--1x1--640--mid.png`,
+      width: 640,
+    },
+    {
+      height: 800,
+      media: "(min-width: 20em)",
+      srcSet: `${IMAGE}--4x5--640--mid.png`,
+      width: 640,
+    },
   ],
-  src: `${IMAGE}--640--mid.png`,
-  width: 640,
+  src: `${IMAGE}--4x5--640--mid.png`,
 });
 
 export default class Imagery {

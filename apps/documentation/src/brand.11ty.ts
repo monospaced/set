@@ -1,7 +1,6 @@
 import {
   renderSetBox,
   renderSetContainer,
-  renderSetDivider,
   renderSetFigure,
   renderSetGrid,
   renderSetGridItem,
@@ -14,6 +13,7 @@ import {
 
 import type { BrandData } from "./_data/brand";
 import brandData from "./_data/brand";
+import { renderGraphic } from "./_shared/graphic";
 
 interface PageData {
   brand: BrandData;
@@ -59,7 +59,7 @@ export default class Brand {
                     responsive: true,
                     size: "lg",
                   }),
-                  renderSetDivider({ tone: "brand" }),
+                  renderGraphic("brand"),
                 ].join(""),
               }),
             }),
@@ -69,17 +69,6 @@ export default class Brand {
               children: `<div style="max-inline-size: 80rem">${renderSetStack({
                 gap: "xl",
                 children: [
-                  renderSetFigure({
-                    caption: "Logo",
-                    children: renderSetImage({
-                      alt: "The Monospaced wordmark in white monospaced type beside the checkered pixel logomark, on a brand cyan field",
-                      height: 548,
-                      src: "https://res.cloudinary.com/monospaced/image/upload/v1789299734/Logo_animated.webp",
-                      stillSrc:
-                        "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/v1787217367/Logo_hxhjg8.png",
-                      width: 1280,
-                    }),
-                  }),
                   renderSetFigure({
                     caption: "Logo construction",
                     children: renderSetVideo({

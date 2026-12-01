@@ -3,7 +3,6 @@ import { readFileSync } from "node:fs";
 import {
   renderSetBox,
   renderSetContainer,
-  renderSetDivider,
   renderSetGrid,
   renderSetGridItem,
   renderSetHeading,
@@ -15,6 +14,7 @@ import { processMarkdown } from "@monospaced/set-markdown";
 
 import type { DevelopData } from "./_data/develop";
 import developData from "./_data/develop";
+import { renderGraphic } from "./_shared/graphic";
 
 const bodyMarkdown = readFileSync(
   new URL("./content/develop.md", import.meta.url),
@@ -49,7 +49,7 @@ export default class Develop {
           children: [
             renderSetGridItem({
               colStart: 2,
-              colSpan: 11,
+              colSpan: 10,
               children: renderSetStack({
                 gap: "md",
                 children: [
@@ -65,13 +65,13 @@ export default class Develop {
                     size: "lg",
                     responsive: true,
                   }),
-                  renderSetDivider({ tone: "brand" }),
+                  renderGraphic("develop"),
                 ].join(""),
               }),
             }),
             renderSetGridItem({
               colStart: 2,
-              colSpan: 11,
+              colSpan: 10,
               children: renderSetProse({
                 children: processMarkdown(bodyMarkdown),
                 hangingPunctuation: "notebook",

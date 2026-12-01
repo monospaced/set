@@ -1,5 +1,5 @@
 /**
- * Foundation page graphics: one drawn poster per page, in canvas or WebGL.
+ * Docs page graphics: one drawn poster per page, in canvas or WebGL.
  *
  * This file is the harness. It finds each `.docs-graphic`, loads the drawing
  * named by `data-graphic` from ./graphics/, and hands the parts every drawing
@@ -17,7 +17,7 @@
  *   load    optional async setup before the first draw (fonts)
  *   init    optional, returns state for a new context (shaders, buffers)
  *   period  optional, for a drawing that moves: milliseconds per frame
- *   draw    paints the picture from the scene it is given, at scene.frame;
+ *   draw   paints the picture from the scene it is given, at scene.frame;
  *           frame 0 is the designed still
  *
  * Drawings read any other tokens with the same helpers, at `scene.canvas`.
@@ -38,8 +38,8 @@ const COLOR_TOKENS = {
   // A neutral for shapes that recede, between ink and paper in both themes.
   muted: "--set-color-foreground-muted-non-text",
   paper: "--set-color-background-default",
-  // Body copy's ink: a touch softer than the default foreground.
-  prose: "--set-color-foreground-prose",
+  // A neutral a step off the paper, for a ground framed apart from the page.
+  subtle: "--set-color-background-subtle",
   yellow: "--set-color-brand-tertiary",
   yellowSupport: "--set-color-brand-support-tertiary",
 };
@@ -59,14 +59,8 @@ const readPalette = (canvas) => {
     colors.rgb[name] = color ? [color.r, color.g, color.b] : [0, 0, 0];
   }
 
-  // The neutrals swap between themes. Some drawings need the lighter or
-  // darker one whichever theme is showing.
+  // The neutrals swap between themes: a dark theme's paper is the darker.
   colors.dark = luminance(colors.rgb.paper) < luminance(colors.rgb.ink);
-  const [light, shade] = colors.dark ? ["ink", "paper"] : ["paper", "ink"];
-  colors.light = colors[light];
-  colors.shade = colors[shade];
-  colors.rgb.light = colors.rgb[light];
-  colors.rgb.shade = colors.rgb[shade];
   // Compared on a change, so one that moves no color costs no redraw.
   colors.key = Object.keys(COLOR_TOKENS)
     .map((name) => colors[name])
@@ -111,8 +105,12 @@ const mount = async (host) => {
   await drawing.load?.(scene);
   scene.state = drawing.init?.(scene);
 
+  // After the first draw the graphic is marked drawn, for anything laid over
+  // the canvas to wait for.
   const draw = () => {
-    if (scene.width > 0 && scene.height > 0) drawing.draw(scene);
+    if (!(scene.width > 0 && scene.height > 0)) return;
+    drawing.draw(scene);
+    if (!("drawn" in host.dataset)) host.dataset.drawn = "";
   };
 
   sizeSetCanvas(canvas, {
