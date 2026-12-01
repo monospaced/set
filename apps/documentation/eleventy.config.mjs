@@ -25,6 +25,7 @@ export default function (eleventyConfig) {
     "src/scripts": "assets/scripts",
     "src/styles": "assets/styles",
     "src/_headers": "_headers",
+    "src/_redirects": "_redirects",
   });
 
   return {

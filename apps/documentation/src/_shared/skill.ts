@@ -113,7 +113,7 @@ export const renderSkillPage = (
   });
 
   // Hero and body as two grid items, so the gap after the divider is the
-  // grid's, as on Getting started.
+  // grid's, as on Develop.
   return renderSetContainer({
     maxInlineSize: "none",
     children: renderSetBox({

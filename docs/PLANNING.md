@@ -30,6 +30,10 @@ Let `brandSecondary` and `brandTertiary` emit only what differs from `brand` ins
 
 A `system:audit` script that checks every surface's foreground tokens against its page, panel and subtle backgrounds at the bands the default surface establishes, so tuning a primitive can't silently break a surface.
 
+### Expand Storybook a11y testing
+
+Test every theme, surface and brand. Add stories to cover component-level gaps, mostly small sizes, accessible names and colour variants
+
 ### Icon weight
 
 Consider 80% icon opacity when paired with text.
