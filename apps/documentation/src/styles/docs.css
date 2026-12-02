@@ -146,7 +146,11 @@ html {
      width. Its six cells come to 3.4875em, each 0.58125em at the 3xl
      heading's 95% width, interpolated from the cell width at normal (0.6em)
      and ultra-condensed (0.45em). On a short, wide screen the height caps
-     it instead.
+     it instead, at 36svb, and the type's grid stops soon after, so the
+     strapline doesn't drift off: where column 8, its start, lines up with
+     the "e" of "System". Column 8 starts 7/12 of the way across the grid
+     and a gap, and the "e" four cells in (2.325em), so the grid stops at
+     2.325 × 12 / 7 = 3.9857em, less a gap.
 
      Its lines are set by their letters rather than the font's ascent and
      descent: "Set" has no descender and "System" no ascender, so the line
@@ -154,9 +158,15 @@ html {
      lines matches the depth a descender hangs below them.
 
      The cap top is where a line's round capitals start, below the top of
-     its line box: the baseline, less the cap height and the overshoot. Both
-     custom properties take their em and lh from the element using them. */
+     its line box: the baseline, less the cap height and the overshoot. The
+     baseline foot is the space left below its baseline, to the foot of its
+     line box. These custom properties take their em and lh from the
+     element using them. */
   .docs-home-hero {
+    --docs-home-baseline-foot: calc(
+      0.5lh + 0.5 * var(--set-typography-metric-default-cell-height) -
+        var(--set-typography-metric-default-ascent)
+    );
     --docs-home-cap-top: calc(
       var(--set-typography-metric-default-ascent) + 0.5lh - 0.5 *
         var(--set-typography-metric-default-cell-height) -
@@ -172,29 +182,97 @@ html {
     display: flex;
     flex-direction: column;
     justify-content: end;
+    max-inline-size: calc(3.9857 * 36svb - var(--set-layout-grid-gap-md));
     min-block-size: calc(100svb - var(--set-layout-page-header-block-size-sm));
     padding-block: var(--set-layout-spacing-vertical-700);
   }
 
-  /* Beside "Set", the strapline's cap top lines up with the title's: set at
-     the title's size and line height, it moves down the title's cap top,
-     then its text, in its own font, moves back up its own. */
+  /* Beside "Set", the strapline's letters are centred on the title's
+     first line's: from its first cap top to its last baseline, on "Set"
+     from its cap top to its baseline. Set at the title's size and line
+     height, the strapline's box is that band of "Set", and its text, in its
+     own font, is trimmed to its own band. Taller than "Set", as it is on a
+     narrower grid, it stays centred, reaching above and below.
+
+     It's bold, so it holds up over the photograph's dots in the light
+     theme as well as the dark. Its text is fluid with the grid's width,
+     between type steps 400 and 700: on a line through step 500 (24px) at a
+     grid the tablet breakpoint's width (768px), where Text's responsive
+     large size reaches it by viewport, and step 700 (32px) at a 1670px
+     grid. That's 1px of size for each 112.75px of grid ((1670 - 768) /
+     (32 - 24)). Its line height runs between steps 400 and 700's, 1.1129px
+     for each px of size over step 400 ((43.35 - 30) / (32 - 20)), rounded
+     up to the 6px grid.
+
+     Off-system, by choice: below a 70.5em grid, where it wraps to more
+     lines, the line height holds at step 500's (36px), so its last line
+     keeps clear of "System". */
   .docs-home-strapline {
     font-size: var(--docs-home-title-size);
     line-height: var(--docs-home-title-line-height);
 
     .text {
-      font: var(--set-typography-text-body-responsive-lg-font);
+      --docs-home-strapline-line-height-fluid: calc(
+        var(--set-typography-type-step-400-font-size) *
+          var(--set-typography-type-step-400-line-height) +
+          (1em - var(--set-typography-type-step-400-font-size)) * 1.1129
+      );
+      --docs-home-strapline-line-height: min(
+        var(--docs-home-strapline-line-height-fluid),
+        var(--set-typography-type-step-500-font-size) *
+          var(--set-typography-type-step-500-line-height)
+      );
+
+      color: var(--set-color-foreground-prose);
+      font: var(--set-typography-text-body-lg-font);
+      font-size: clamp(
+        var(--set-typography-type-step-400-font-size),
+        var(--set-typography-type-step-500-font-size) +
+          (100cqi - var(--set-breakpoint-tablet)) / 112.75,
+        var(--set-typography-type-step-700-font-size)
+      );
       font-variation-settings: var(
         --set-typography-font-variation-settings-default
       );
+      font-weight: var(--set-typography-font-weight-bold);
+      line-height: var(--docs-home-strapline-line-height);
+      margin: 0;
+      text-wrap: pretty;
+
+      /* Rounded where round() is supported, and unrounded elsewhere. */
+      @supports (line-height: round(up, 1px, 1px)) {
+        line-height: round(
+          up,
+          var(--docs-home-strapline-line-height),
+          var(--set-spacing-vertical-400)
+        );
+      }
     }
 
+    /* Where the grid puts it beside the title. Centred in a column, it
+       overflows its box evenly when taller. */
     @container (min-inline-size: 57em) {
+      block-size: calc(
+        var(--docs-home-cap-top) +
+          var(--set-typography-metric-default-cap-height) +
+          var(--set-typography-metric-default-overshoot)
+      );
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
       padding-block-start: var(--docs-home-cap-top);
 
       .text {
-        margin-block-start: calc(-1 * var(--docs-home-cap-top));
+        margin-block: calc(-1 * var(--docs-home-cap-top))
+          calc(-1 * var(--docs-home-baseline-foot));
+      }
+    }
+
+    @container (min-inline-size: 70.5em) {
+      .text {
+        --docs-home-strapline-line-height: var(
+          --docs-home-strapline-line-height-fluid
+        );
       }
     }
   }
@@ -207,15 +285,15 @@ html {
       font-variation-settings: var(
         --set-typography-font-variation-settings-default
       );
+      font-weight: var(--set-typography-font-weight-regular);
       line-height: var(--docs-home-title-line-height);
       margin: 0;
 
       /* The space below the title starts at its descenders, not its line
          box: they hang below the baseline further than the line box does. */
       padding-block-end: calc(
-        var(--set-typography-metric-default-descender) +
-          var(--set-typography-metric-default-ascent) - 0.5 *
-          var(--set-typography-metric-default-cell-height) - 0.5lh
+        var(--set-typography-metric-default-descender) -
+          var(--docs-home-baseline-foot)
       );
     }
 
