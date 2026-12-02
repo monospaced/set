@@ -67,10 +67,14 @@ const poster = renderSetPosterImage({
   stillSrc: `${HERO}--4x5--640--adaptive.svg`,
 });
 
-/** Each page's graphic, by its address: named for the page but for one. */
+/**
+ * Each page's graphic, by its address: named for the page, but for Built
+ * with Set's, and Components', whose page is Storybook.
+ */
 const graphicFor = (href: string): DocsGraphic | undefined => {
   const slug = href.replaceAll("/", "");
   if (slug === "built-with-set") return "built";
+  if (slug === "storybook") return "components";
   const graphics: readonly string[] = [
     "brand",
     "breakpoint",

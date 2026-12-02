@@ -14,6 +14,7 @@ export type DocsGraphic =
   | "breakpoint"
   | "built"
   | "color"
+  | "components"
   | "design"
   | "develop"
   | "effect"
@@ -36,6 +37,8 @@ const GRAPHIC_LABELS: Record<DocsGraphic, string> = {
     "A stack of three screens, one on another: cyan at the back, a grey grain in the middle, and at the front a page in the opposite shade to the rest, with a heading bar and a cyan disc.",
   color:
     "Three dithered spheres in cyan, magenta and yellow, receding like planets.",
+  components:
+    "Three black microchips with grey pins on a circuit board, joined by cyan traces that turn at right angles and run off the edges to round pads.",
   design:
     "A poster: the word Principles set heavy and narrow across the top, a line of small type beneath, and a cyan dithered disc rising from the bottom edge.",
   develop:
