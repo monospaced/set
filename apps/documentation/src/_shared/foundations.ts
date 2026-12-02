@@ -74,9 +74,11 @@ export interface FoundationsRow {
 }
 
 export interface FoundationsGroup {
-  /** Section heading. Omit for a single-section page where it would just
-   * repeat the page title. */
-  label?: string;
+  /** Section heading. */
+  label: string;
+  /** Hides the heading visually, keeping it in the outline, for a
+   * single-section page where it would just repeat the page title. */
+  labelHidden?: boolean;
   rows: FoundationsRow[];
 }
 
@@ -113,21 +115,22 @@ const renderRow = (row: FoundationsRow): string =>
     ${row.preview}
   </div>`;
 
-const renderGroup = (group: FoundationsGroup): string =>
-  `<div class="section">
-    ${
-      group.label
-        ? renderSetHeading({
-            id: group.label.toLowerCase().replaceAll(" ", "-"),
-            level: 2,
-            responsive: true,
-            size: "lg",
-            children: group.label,
-          })
-        : ""
-    }
+const renderGroup = (group: FoundationsGroup): string => {
+  const id = group.label.toLowerCase().replaceAll(" ", "-");
+  const heading = group.labelHidden
+    ? `<h2 class="visually-hidden" id="${escapeHtml(id)}">${escapeHtml(group.label)}</h2>`
+    : renderSetHeading({
+        id,
+        level: 2,
+        responsive: true,
+        size: "lg",
+        children: group.label,
+      });
+  return `<div class="section">
+    ${heading}
     ${group.rows.map(renderRow).join("")}
   </div>`;
+};
 
 export interface FoundationsShellOptions {
   /** Pre-rendered page content below the header. */

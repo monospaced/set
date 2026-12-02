@@ -45,9 +45,12 @@ const radiusTokens = Object.entries(mnspTokens.tokens)
     };
   });
 
-// Single unlabelled section (the heading would just repeat the page title).
+// A single section, its heading hidden since it would just repeat the page
+// title.
 const groups: FoundationsGroup[] = [
   {
+    label: "Tokens",
+    labelHidden: true,
     rows: radiusTokens.map((token) => ({
       entries: [
         { cssVariable: token.cssVariable, description: token.description },

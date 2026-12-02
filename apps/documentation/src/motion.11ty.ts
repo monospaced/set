@@ -53,9 +53,9 @@ const motionTokens: MotionTokenRow[] = Object.entries(mnspTokens.tokens)
   }));
 
 // A constant loop is hostile, so duration is user-triggered and
-// replay-forward. The brief hold before the run keeps the reset perceptible
-// even when the run is instant (0ms, or any step under prefers-reduced-
-// motion), so a repeat press always reads.
+// replay-forward. From rest the run starts at once. A replay snaps back to
+// the start and holds there briefly, so the reset reads even when the run is
+// instant (0ms, or any step under prefers-reduced-motion).
 const durationPreview = (token: MotionTokenRow): string => {
   const duration = `var(${escapeHtml(token.cssVariable)})`;
   return `<div class="preview" style="--docs-motion-duration: ${duration}">
@@ -174,10 +174,15 @@ document.addEventListener("click", (event) => {
   const track = button.closest(".preview")?.querySelector(".motion-track");
   if (!track) return;
   clearTimeout(track._setMotionTimer);
+  // At the start already, nothing to reset: run now.
+  if (track.dataset.motionAt === "start") {
+    track.dataset.motionAt = "end";
+    return;
+  }
   track.dataset.motionAt = "start";
   void track.offsetWidth; // reflow so the reset registers before the run
   const duration = getComputedStyle(track)
-    .getPropertyValue("--set-motion-duration-600")
+    .getPropertyValue("--set-motion-duration-150")
     .trim();
   const hold = (parseFloat(duration) || 0) * (duration.endsWith("ms") ? 1 : 1000);
   track._setMotionTimer = setTimeout(() => {
