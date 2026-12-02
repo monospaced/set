@@ -72,10 +72,11 @@ const GRAPHIC_LAYERS: Partial<Record<DocsGraphic, () => string>> = {
 };
 
 /**
- * Graphics set on a Set surface, as a Surface component sets its content,
- * so they read their tokens there: Brand locked to the light theme, so its
- * cyan field stays the light theme's brand cyan, the same as the logo
- * images below it.
+ * Canvases set on a Set surface, as a Surface component sets its content,
+ * so the drawing reads its tokens there: Brand locked to the light theme, so
+ * its cyan field stays the light theme's brand cyan, the same as the logo
+ * images below it. Only the canvas is locked, so until it draws, the frame
+ * behind it shows the page's own subtle background.
  */
 const GRAPHIC_SURFACES: Partial<
   Record<DocsGraphic, { contentTheme?: "dark" | "light"; surface: string }>
@@ -100,8 +101,8 @@ const surfaceAttributes = (graphic: DocsGraphic): string => {
  * browser runs once however many graphics a page has.
  */
 export const renderGraphic = (graphic: DocsGraphic): string =>
-  `<div class="docs-graphic" data-graphic="${graphic}"${surfaceAttributes(graphic)} role="img" aria-label="${escapeHtml(GRAPHIC_LABELS[graphic])}">
-    <canvas></canvas>${GRAPHIC_LAYERS[graphic]?.() ?? ""}
+  `<div class="docs-graphic" data-graphic="${graphic}" role="img" aria-label="${escapeHtml(GRAPHIC_LABELS[graphic])}">
+    <canvas${surfaceAttributes(graphic)}></canvas>${GRAPHIC_LAYERS[graphic]?.() ?? ""}
   </div>
   <noscript>
     <style>.docs-graphic { display: none; }</style>
