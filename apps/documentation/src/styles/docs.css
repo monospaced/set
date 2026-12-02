@@ -139,6 +139,131 @@ html {
     }
   }
 
+  /* The home page's poster fills the screen below the header, its type set
+     at the foot.
+
+     The title is set to fit: "System", the longer line, fills the grid's
+     width. Its six cells come to 3.4875em, each 0.58125em at the 3xl
+     heading's 95% width, interpolated from the cell width at normal (0.6em)
+     and ultra-condensed (0.45em). On a short, wide screen the height caps
+     it instead.
+
+     Its lines are set by their letters rather than the font's ascent and
+     descent: "Set" has no descender and "System" no ascender, so the line
+     height is the cap height and a descender, and the gap between the
+     lines matches the depth a descender hangs below them.
+
+     The cap top is where a line's round capitals start, below the top of
+     its line box: the baseline, less the cap height and the overshoot. Both
+     custom properties take their em and lh from the element using them. */
+  .docs-home-hero {
+    --docs-home-cap-top: calc(
+      var(--set-typography-metric-default-ascent) + 0.5lh - 0.5 *
+        var(--set-typography-metric-default-cell-height) -
+        var(--set-typography-metric-default-cap-height) -
+        var(--set-typography-metric-default-overshoot)
+    );
+    --docs-home-title-line-height: calc(
+      var(--set-typography-metric-default-cap-height) +
+        var(--set-typography-metric-default-descender)
+    );
+    --docs-home-title-size: min(100cqi / 3.4875, 36svb);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    min-block-size: calc(100svb - var(--set-layout-page-header-block-size-sm));
+    padding-block: var(--set-layout-spacing-vertical-700);
+  }
+
+  /* Beside "Set", the strapline's cap top lines up with the title's: set at
+     the title's size and line height, it moves down the title's cap top,
+     then its text, in its own font, moves back up its own. */
+  .docs-home-strapline {
+    font-size: var(--docs-home-title-size);
+    line-height: var(--docs-home-title-line-height);
+
+    .text {
+      font: var(--set-typography-text-body-responsive-lg-font);
+      font-variation-settings: var(
+        --set-typography-font-variation-settings-default
+      );
+    }
+
+    @container (min-inline-size: 57em) {
+      padding-block-start: var(--docs-home-cap-top);
+
+      .text {
+        margin-block-start: calc(-1 * var(--docs-home-cap-top));
+      }
+    }
+  }
+
+  .docs-home-title {
+    h1 {
+      font: var(--set-typography-text-heading-3xl-font);
+      font-size: var(--docs-home-title-size);
+      font-stretch: var(--set-typography-text-heading-3xl-font-stretch);
+      font-variation-settings: var(
+        --set-typography-font-variation-settings-default
+      );
+      line-height: var(--docs-home-title-line-height);
+      margin: 0;
+
+      /* The space below the title starts at its descenders, not its line
+         box: they hang below the baseline further than the line box does. */
+      padding-block-end: calc(
+        var(--set-typography-metric-default-descender) +
+          var(--set-typography-metric-default-ascent) - 0.5 *
+          var(--set-typography-metric-default-cell-height) - 0.5lh
+      );
+    }
+
+    span {
+      display: block;
+    }
+  }
+
+  .docs-home-index {
+    padding-block: var(--set-layout-spacing-vertical-800)
+      var(--set-layout-spacing-vertical-900);
+  }
+
+  /* A page's graphic, the link to it. Its title is a label in the graphic's
+     corner, there to assistive tech throughout and on screen on hover and
+     focus. */
+  .docs-home-plate {
+    color: var(--set-color-foreground-default);
+    display: block;
+    position: relative;
+
+    .title {
+      background-color: var(--set-color-background-default);
+      font: var(--set-typography-text-body-xs-font);
+      font-stretch: var(--set-typography-text-body-xs-font-stretch);
+      font-variation-settings: var(
+        --set-typography-font-variation-settings-default
+      );
+      inset-block-end: 0;
+      inset-inline-end: 0;
+      margin: 0;
+      opacity: 0;
+      padding-block: var(--set-spacing-vertical-250);
+      padding-inline: var(--set-spacing-horizontal-400);
+      position: absolute;
+    }
+
+    &:focus-visible .title {
+      opacity: 1;
+    }
+
+    @media (any-hover: hover) {
+      &:hover .title {
+        opacity: 1;
+      }
+    }
+  }
+
   .docs-color {
     /* One swatch per surface, on fixed-width tracks: a 4.5rem square plus
        0.75rem padding each side (6rem), with a 0.75rem gap, so three need
@@ -230,7 +355,11 @@ html {
   }
 
   .docs-typography {
-    .row:has(.preview):not(:has(.bar, .metric-cell)) {
+    /* The metric diagrams' font size, large enough for the em-based metric
+       tokens to read. */
+    --metric-scale: 7.5rem;
+
+    .row:has(.preview):not(:has(.bar, .metric-cell, .metric-lines)) {
       @media (width >=48em) {
         min-block-size: var(--set-spacing-vertical-1200);
       }
@@ -258,7 +387,7 @@ html {
       padding: var(--set-spacing-vertical-500) var(--set-spacing-horizontal-500);
 
       @media (width >=48em) {
-        &:not(:has(.bar, .metric-cell)) {
+        &:not(:has(.bar, .metric-cell, .metric-lines)) {
           min-inline-size: var(--docs-foundations-row-max-inline-size);
         }
       }
@@ -270,11 +399,9 @@ html {
       inline-size: var(--set-spacing-horizontal-1000);
     }
 
-    /* Metric: one character-cell diagram. Scaled up via font-size so the
-       em-based cell/sidebearing/cap-balance tokens read at a legible size. */
+    /* Metric, horizontal: one character cell, with its sidebearings and cap
+       balance. */
     .metric-cell {
-      --metric-scale: 7.5rem;
-
       align-items: start;
       display: inline-flex;
       flex-direction: column;
@@ -317,6 +444,70 @@ html {
       background-color: var(--set-color-border-subtle);
       block-size: var(--set-typography-metric-default-cap-balance);
       inline-size: var(--set-typography-metric-default-cell-width);
+    }
+
+    /* Metric, vertical: three cells set at the cell height, so the baseline
+       sits the ascent below the top, with the lines the letters meet drawn
+       from there. The outline is the cell, drawn inside it so it doesn't
+       move the type. */
+    .metric-lines {
+      block-size: var(--set-typography-metric-default-cell-height);
+      font-size: var(--metric-scale);
+      inline-size: calc(3 * var(--set-typography-metric-default-cell-width));
+      outline: var(--set-layout-border-width-default) solid
+        var(--set-color-foreground-muted-non-text);
+      outline-offset: calc(-1 * var(--set-layout-border-width-default));
+      position: relative;
+
+      .metric-glyph {
+        display: block;
+        line-height: var(--set-typography-metric-default-cell-height);
+        position: relative;
+      }
+    }
+
+    .metric-line {
+      border-block-start: var(--set-layout-border-width-default) solid
+        var(--set-color-foreground-muted-non-text);
+      inset-inline: 0;
+      position: absolute;
+
+      &[data-line="cap"] {
+        inset-block-start: calc(
+          var(--set-typography-metric-default-ascent) -
+            var(--set-typography-metric-default-cap-height)
+        );
+      }
+
+      &[data-line="baseline"] {
+        inset-block-start: var(--set-typography-metric-default-ascent);
+      }
+
+      &[data-line="descender"] {
+        inset-block-start: calc(
+          var(--set-typography-metric-default-ascent) +
+            var(--set-typography-metric-default-descender)
+        );
+      }
+    }
+
+    .metric-overshoot {
+      background-color: var(--set-color-border-subtle);
+      block-size: var(--set-typography-metric-default-overshoot);
+      inset-inline: 0;
+      position: absolute;
+
+      &[data-edge="cap"] {
+        inset-block-start: calc(
+          var(--set-typography-metric-default-ascent) -
+            var(--set-typography-metric-default-cap-height) -
+            var(--set-typography-metric-default-overshoot)
+        );
+      }
+
+      &[data-edge="baseline"] {
+        inset-block-start: var(--set-typography-metric-default-ascent);
+      }
     }
   }
 

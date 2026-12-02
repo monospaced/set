@@ -197,10 +197,14 @@
     --set-typography-leading-default: 1.5rem;
     --set-typography-measure-default: 35.25em;
     --set-typography-measure-tight: 31.75em;
+    --set-typography-metric-default-ascent: 0.95em;
     --set-typography-metric-default-cap-balance: 0em;
+    --set-typography-metric-default-cap-height: 0.7em;
     --set-typography-metric-default-cell-height: 1.2em;
     --set-typography-metric-default-cell-width: 0.6em;
     --set-typography-metric-default-cell-width-condensed: 0.6em;
+    --set-typography-metric-default-descender: 0.2em;
+    --set-typography-metric-default-overshoot: 0.02em;
     --set-typography-metric-default-side-bearing-pair: 0.131em;
     --set-typography-metric-default-side-bearing-single: 0.066em;
     --set-typography-paragraph-spacing-default: 1.5rem;

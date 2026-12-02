@@ -94,18 +94,31 @@ const surfaceAttributes = (graphic: DocsGraphic): string => {
   return ` data-set-surface="${context.surface}"${theme}`;
 };
 
+/** The harness's script, which the browser runs once however many graphics a page has. */
+export const GRAPHICS_SCRIPT = `<script type="module" src="/assets/scripts/graphics.js"></script>`;
+
+const renderFrame = (graphic: DocsGraphic, attributes: string): string =>
+  `<div class="docs-graphic" data-graphic="${graphic}" ${attributes}>
+    <canvas${surfaceAttributes(graphic)}></canvas>${GRAPHIC_LAYERS[graphic]?.() ?? ""}
+  </div>`;
+
 /**
  * A 16:9 poster drawn in canvas or WebGL by the page's script: one image to
  * assistive tech, with its label. Without scripting, a divider stands in
- * rather than an empty frame. Carries the harness's script, which the
- * browser runs once however many graphics a page has.
+ * rather than an empty frame.
  */
 export const renderGraphic = (graphic: DocsGraphic): string =>
-  `<div class="docs-graphic" data-graphic="${graphic}" role="img" aria-label="${escapeHtml(GRAPHIC_LABELS[graphic])}">
-    <canvas${surfaceAttributes(graphic)}></canvas>${GRAPHIC_LAYERS[graphic]?.() ?? ""}
-  </div>
+  `${renderFrame(graphic, `role="img" aria-label="${escapeHtml(GRAPHIC_LABELS[graphic])}"`)}
   <noscript>
     <style>.docs-graphic { display: none; }</style>
     ${renderSetDivider({ tone: "brand" })}
   </noscript>
-  <script type="module" src="/assets/scripts/graphics.js"></script>`;
+  ${GRAPHICS_SCRIPT}`;
+
+/**
+ * A graphic standing for its page, inside the link to it: hidden from
+ * assistive tech, which reads the link's own title instead. The page adds
+ * `GRAPHICS_SCRIPT` once.
+ */
+export const renderGraphicThumbnail = (graphic: DocsGraphic): string =>
+  renderFrame(graphic, `aria-hidden="true"`);
