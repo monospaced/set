@@ -22,6 +22,7 @@ export type DocsGraphic =
   | "layout"
   | "motion"
   | "radius"
+  | "skills"
   | "spacing"
   | "typography";
 
@@ -50,6 +51,8 @@ const GRAPHIC_LABELS: Record<DocsGraphic, string> = {
   motion:
     "Blocks stepping back and forth across a grid of dots on an ease-in-out curve.",
   radius: "Two vast rounded squares, one corner of each in view.",
+  skills:
+    "A stack of punched computer cards, a black one on top of two cyan ones, its rectangular holes showing the cyan through them.",
   spacing:
     "One square repeated on a grid, the gaps growing through Set's spacing scale toward the centre.",
   typography:

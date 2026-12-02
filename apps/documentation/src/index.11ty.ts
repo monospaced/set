@@ -69,12 +69,15 @@ const poster = renderSetPosterImage({
 
 /**
  * Each page's graphic, by its address: named for the page, but for Built
- * with Set's, and Components', whose page is Storybook.
+ * with Set's, and for the two groups, by their first page: Components',
+ * Storybook, and Skills', the set skill. The skill pages themselves keep
+ * no graphic.
  */
 const graphicFor = (href: string): DocsGraphic | undefined => {
   const slug = href.replaceAll("/", "");
   if (slug === "built-with-set") return "built";
   if (slug === "storybook") return "components";
+  if (slug === "set") return "skills";
   const graphics: readonly string[] = [
     "brand",
     "breakpoint",
