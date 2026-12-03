@@ -286,6 +286,19 @@ html {
     }
   }
 
+  .docs-home-more {
+    padding-block-end: var(--set-layout-spacing-vertical-900);
+  }
+
+  .docs-home-section-title {
+    font: var(--set-typography-text-body-responsive-md-font);
+    font-variation-settings: var(
+      --set-typography-font-variation-settings-default
+    );
+    font-weight: var(--set-typography-font-weight-bold);
+    margin: 0;
+  }
+
   /* The label shows on hover and focus where a pointer can hover, and
      always where none can, so touch never gets unlabelled navigation. */
   .docs-home-plate {
@@ -335,9 +348,23 @@ html {
         }
       }
 
-      /* Promotion by demotion, as Nav's expanded list. */
-      .docs-home-index:has(.docs-home-plate:hover) &:not(:hover) {
-        opacity: var(--set-effect-opacity-demoted);
+      /* Promotion by demotion, as Nav's expanded list, in a dark scheme
+         only: there it spotlights the hovered plate, where toward a pale
+         page it reads as a flicker. A wash of the page's background, which
+         the scheme token can switch by theme where opacity can't, at the
+         strength that fades the other plates to the demoted opacity. */
+      &::after {
+        background-color: var(--set-color-background-default);
+        content: "";
+        display: var(--set-effect-display-scheme-dark);
+        inset: 0;
+        opacity: 0;
+        pointer-events: none;
+        position: absolute;
+      }
+
+      .docs-home-index:has(.docs-home-plate:hover) &:not(:hover)::after {
+        opacity: calc(1 - var(--set-effect-opacity-demoted));
         transition: opacity var(--set-motion-duration-100)
           var(--set-motion-easing-ease-in);
       }

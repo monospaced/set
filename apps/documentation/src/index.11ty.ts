@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+
 import {
   escapeHtml,
   renderSetContainer,
@@ -5,6 +7,9 @@ import {
   renderSetGridItem,
   renderSetPoster,
   renderSetPosterImage,
+  renderSetProse,
+  renderSetStack,
+  renderSetText,
 } from "@monospaced/set-core";
 
 import type { NavData, NavItem } from "./_data/nav";
@@ -55,6 +60,14 @@ const poster = renderSetPosterImage({
   stillSrc: `${HERO}--4x5--640--adaptive.svg`,
 });
 
+// The colophon's version, read from the package at build time.
+const { version } = JSON.parse(
+  readFileSync(
+    new URL("../../../packages/core/package.json", import.meta.url),
+    "utf8",
+  ),
+) as { version: string };
+
 const GRAPHIC_ALIASES: Record<string, DocsGraphic> = {
   "built-with-set": "built",
   set: "skills",
@@ -75,6 +88,76 @@ const renderPlate = ({ href, label }: NavItem, level: 2 | 3): string =>
     ${renderGraphicThumbnail(graphicFor(href))}
     <h${level} class="title">${label}</h${level}>
   </a>`;
+
+// Each heading is set in its first line's text style, so the two share a
+// baseline.
+const renderSection = (title: string, content: string): string =>
+  renderSetGrid({
+    children: [
+      renderSetGridItem({
+        colSpan: 2,
+        colSpanNarrow: 2,
+        colSpanWide: 2,
+        children: `<h2 class="docs-home-section-title">${title}</h2>`,
+      }),
+      renderSetGridItem({
+        colSpan: 6,
+        colSpanNarrow: 10,
+        colSpanWide: 6,
+        colStart: 3,
+        colStartNarrow: 3,
+        colStartWide: 3,
+        children: content,
+      }),
+    ].join(""),
+  });
+
+const lead = (children: string): string =>
+  renderSetText({ as: "p", children, linkVisited: false, responsive: true });
+
+const small = (children: string): string =>
+  renderSetText({
+    as: "p",
+    children,
+    linkVisited: false,
+    responsive: true,
+    size: "sm",
+  });
+
+const install = renderSection(
+  "Install",
+  renderSetStack({
+    children: [
+      lead("Start a project in one command."),
+      renderSetProse({
+        children: `<pre><code class="language-sh" tabindex="0">pnpm create @monospaced/set my-site</code></pre>`,
+      }),
+      small(
+        `<a href="/develop/">Develop</a> covers the options, and setting up a project by hand.`,
+      ),
+    ].join(""),
+  }),
+);
+
+const colophon = renderSection(
+  "Colophon",
+  renderSetStack({
+    children: [
+      lead(`Built with Set ${version}.`),
+      renderSetStack({
+        gap: "sm",
+        children: [
+          small(
+            `Rendered by <a href="https://www.11ty.dev/">Eleventy</a>. Set in <a href="https://usgraphics.com/products/berkeley-mono">Berkeley Mono</a>. Photographs by <a href="https://scottboyle.uk">Scott Boyle</a>, treated with <a href="https://screen.monospaced.com">Screen</a>.`,
+          ),
+          small(
+            `© ${new Date().getFullYear()} Monospaced. All rights reserved.`,
+          ),
+        ].join(""),
+      }),
+    ].join(""),
+  }),
+);
 
 const largePlate = (item: NavItem): string =>
   renderSetGridItem({
@@ -177,6 +260,12 @@ export default class Index {
               ...singles.map(largePlate),
             ].join(""),
           })}
+        </div>`,
+      })}
+      ${renderSetContainer({
+        maxInlineSize: "none",
+        children: `<div class="docs-home-more">
+          ${renderSetStack({ gap: "xl", children: install + colophon })}
         </div>`,
       })}
       ${GRAPHICS_SCRIPT}`;
