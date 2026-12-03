@@ -12,6 +12,17 @@
         "--port=8137"
       ],
       "port": 8137
+    },
+    {
+      "name": "storybook",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@monospaced/set-storybook",
+        "run",
+        "storybook"
+      ],
+      "port": 6006
     }
   ]
 }
