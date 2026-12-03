@@ -1,5 +1,12 @@
 # @monospaced/create-set
 
+## 0.27.1
+
+### Patch Changes
+
+- a209e88: The sync script replaces only Set's own skills, `set` and `set-*`, and the gitignore covers only those, so a project's other skills in `.claude/skills/` and `.agents/skills/` survive installs and can be committed.
+- @monospaced/set-core@0.27.1
+
 ## 0.27.0
 
 ### Patch Changes

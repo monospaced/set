@@ -1,5 +1,15 @@
 # @monospaced/set-documentation
 
+## 0.27.1
+
+### Patch Changes
+
+- @monospaced/set-assets@0.27.1
+  - @monospaced/set-core@0.27.1
+  - @monospaced/set-markdown@0.27.1
+  - @monospaced/set-skills@0.27.1
+  - @monospaced/set-tokens@0.27.1
+
 ## 0.27.0
 
 ### Patch Changes
