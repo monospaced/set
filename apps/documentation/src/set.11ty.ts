@@ -13,6 +13,6 @@ export default class Set {
   }
 
   render(): string {
-    return renderSkillPage(SLUG);
+    return renderSkillPage(SLUG, { graphic: "skills" });
   }
 }
