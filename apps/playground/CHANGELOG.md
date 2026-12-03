@@ -1,5 +1,13 @@
 # @monospaced/set-playground
 
+## 0.27.1
+
+### Patch Changes
+
+- @monospaced/set-assets@0.27.1
+  - @monospaced/set-core@0.27.1
+  - @monospaced/set-react@0.27.1
+
 ## 0.27.0
 
 ### Patch Changes

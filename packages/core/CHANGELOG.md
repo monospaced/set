@@ -1,5 +1,11 @@
 # @monospaced/set-core
 
+## 0.27.1
+
+### Patch Changes
+
+- @monospaced/set-icons@0.27.1
+
 ## 0.27.0
 
 ### Minor Changes
