@@ -647,8 +647,6 @@ describe("renderSetImage", () => {
   });
 
   it("gates every query in a source's media list to the motion preference", () => {
-    // A list matches when any of its queries does, so each needs the
-    // condition. Commas inside a query's parentheses aren't list commas.
     const media =
       "(orientation: landscape) and (min-width: 60em), (orientation: landscape) and (min-resolution: 2dppx), (aspect-ratio: 16 / 9)";
     const root = mountImage(
@@ -671,7 +669,6 @@ describe("renderSetImage", () => {
     expect(sources?.[0]?.getAttribute("media")).toBe(
       "(prefers-reduced-motion: reduce) and (orientation: landscape) and (min-width: 60em), (prefers-reduced-motion: reduce) and (orientation: landscape) and (min-resolution: 2dppx), (prefers-reduced-motion: reduce) and (aspect-ratio: 16 / 9)",
     );
-    // The motion source keeps the list as given.
     expect(sources?.[2]?.getAttribute("media")).toBe(media);
 
     const lead = root.querySelector('picture[data-layer="lead"]');

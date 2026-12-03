@@ -60,9 +60,8 @@ export const inTheme = (canvas, theme, token) => {
 };
 
 /**
- * The cyan the graphics set on a ground: on a light one, the brand cyan,
- * and on a dark one, the pale supporting cyan. Both are the light theme's,
- * whichever theme the page is in.
+ * The cyan the graphics set on a ground: the brand cyan on a light one, the
+ * pale supporting cyan on a dark one, both the light theme's.
  *
  * @param canvas - The drawing's canvas.
  * @param colors - The harness's palette, whose cyan stands in if the token

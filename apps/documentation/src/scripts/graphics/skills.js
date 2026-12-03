@@ -61,7 +61,6 @@ export default {
   draw({ canvas, colors, context, height, width }) {
     const unit = height / UNITS.down;
     const u = (value) => Math.round(value * unit);
-    // The cyan for the ink card's ground, the opposite of the page's.
     const cyan = cyanOn(canvas, colors, !colors.dark);
     const shadow = createSetDitherPattern(context, {
       cell: Math.max(1, Math.round((SHADOW.cell * width) / FRAME)),

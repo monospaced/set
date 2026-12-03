@@ -22,10 +22,9 @@ import { cyanOn, FRAME, ground, inTheme, MARGIN } from "./frame.js";
 // Set's grid at 1440: twelve columns and Grid's default gap, inside the
 // frame's side margins.
 const GRID = { columns: 12, gap: 24 };
-// The sheets: how many columns wide, how many behind the front one, the
-// front one's top, which centres the stack top to bottom on the 6px line
-// grid, and how far each one behind sits up and to the right: a column
-// across and ten rows up. Across, the stack is centred by its full width.
+// The sheets: columns wide, how many behind the front one, the front one's
+// top, centring the stack on the 6px grid, and each one behind's rise: ten
+// rows, with a column across.
 const SHEET = { behind: 2, columns: 7, rise: 60, top: 240 };
 // The dithers: the cyan in the lg tile's 6px cell, the neutral in the sm
 // tile's 2px, and how many of sixteen cells each has on.
@@ -66,8 +65,7 @@ export default {
 
     const sheetWidth = SHEET.columns * COLUMN + (SHEET.columns - 1) * GRID.gap;
     const sheetHeight = (sheetWidth * 9) / 16;
-    // A column's step, gap included; the front sheet's left edge centres
-    // the stack, its sheets behind stepped out to the right.
+    // The whole stack centred across, back sheets included.
     const step = COLUMN + GRID.gap;
     const stackLeft = (FRAME - (sheetWidth + SHEET.behind * step)) / 2;
     const sheet = (behind) => [
@@ -85,8 +83,6 @@ export default {
     context.fillRect(...sheet(1));
     context.fillStyle = grain;
     context.fillRect(...sheet(1));
-    // The front sheet, in the other theme: its subtle tone, with the cyan
-    // for that ground.
     const front = colors.dark ? "light" : "dark";
     const disc = cyanOn(canvas, colors, !colors.dark);
     context.fillStyle =

@@ -46,7 +46,6 @@ const [A, B, C] = CHIPS;
 // None cross, or pass under a chip. The small chip's pins line up with
 // the third's, so they join straight down.
 const TRACES = [
-  // The big chip's.
   [pinTop(A, 0), [pinX(A, 0), -2]],
   [pinTop(A, 2), [pinX(A, 2), 5], { pad: true }],
   [pinTop(A, 4), [pinX(A, 4), -2]],
@@ -62,7 +61,6 @@ const TRACES = [
   [pinBottom(B, 0), [pinX(B, 0), 16], [35, 16], { pad: true }],
   [pinBottom(B, 1), pinTop(C, 2)],
   [pinBottom(B, 3), pinTop(C, 4)],
-  // The third chip's.
   [pinTop(C, 5), [pinX(C, 5), 17], [66, 17]],
   [pinTop(C, 6), [pinX(C, 6), 19.5], [66, 19.5]],
   [pinBottom(C, 1), [pinX(C, 1), 38]],

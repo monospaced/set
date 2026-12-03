@@ -139,29 +139,17 @@ html {
     }
   }
 
-  /* The home page's poster fills the screen below the header, its type set
-     at the foot.
+  /* The title fits "System" to the grid: six cells of 0.58125em, the cell
+     width at the 3xl heading's 95% width, come to 3.4875em. A short, wide
+     screen caps it at 36svb, and the grid stops where column 8, the
+     strapline's start, meets the "e" of "System", four cells in: 2.325em ×
+     12 / 7 = 3.9857em, less a gap.
 
-     The title is set to fit: "System", the longer line, fills the grid's
-     width. Its six cells come to 3.4875em, each 0.58125em at the 3xl
-     heading's 95% width, interpolated from the cell width at normal (0.6em)
-     and ultra-condensed (0.45em). On a short, wide screen the height caps
-     it instead, at 36svb, and the type's grid stops soon after, so the
-     strapline doesn't drift off: where column 8, its start, lines up with
-     the "e" of "System". Column 8 starts 7/12 of the way across the grid
-     and a gap, and the "e" four cells in (2.325em), so the grid stops at
-     2.325 × 12 / 7 = 3.9857em, less a gap.
-
-     Its lines are set by their letters rather than the font's ascent and
-     descent: "Set" has no descender and "System" no ascender, so the line
-     height is the cap height and a descender, and the gap between the
-     lines matches the depth a descender hangs below them.
-
-     The cap top is where a line's round capitals start, below the top of
-     its line box: the baseline, less the cap height and the overshoot. The
-     baseline foot is the space left below its baseline, to the foot of its
-     line box. These custom properties take their em and lh from the
-     element using them. */
+     As "Set" has no descender and "System" no ascender, the line height is
+     the cap height and a descender. The cap top is where a line's round
+     capitals start below its line box's top, and the baseline foot is the
+     space below its baseline, each in the em and lh of the element using
+     it. */
   .docs-home-hero {
     --docs-home-baseline-foot: calc(
       0.5lh + 0.5 * var(--set-typography-metric-default-cell-height) -
@@ -187,26 +175,15 @@ html {
     padding-block: var(--set-layout-spacing-vertical-700);
   }
 
-  /* Beside "Set", the strapline's letters are centred on the title's
-     first line's: from its first cap top to its last baseline, on "Set"
-     from its cap top to its baseline. Set at the title's size and line
-     height, the strapline's box is that band of "Set", and its text, in its
-     own font, is trimmed to its own band. Taller than "Set", as it is on a
-     narrower grid, it stays centred, reaching above and below.
+  /* Beside "Set", the strapline's text, from its first cap top to its last
+     baseline, is centred on "Set"'s. Bold, to hold up over the photograph's
+     dots.
 
-     It's bold, so it holds up over the photograph's dots in the light
-     theme as well as the dark. Its text is fluid with the grid's width,
-     between type steps 400 and 700: on a line through step 500 (24px) at a
-     grid the tablet breakpoint's width (768px), where Text's responsive
-     large size reaches it by viewport, and step 700 (32px) at a 1670px
-     grid. That's 1px of size for each 112.75px of grid ((1670 - 768) /
-     (32 - 24)). Its line height runs between steps 400 and 700's, 1.1129px
-     for each px of size over step 400 ((43.35 - 30) / (32 - 20)), rounded
-     up to the 6px grid.
-
-     Off-system, by choice: below a 70.5em grid, where it wraps to more
-     lines, the line height holds at step 500's (36px), so its last line
-     keeps clear of "System". */
+     Its size is fluid between steps 400 and 700: step 500 (24px) at a 768px
+     grid and step 700 (32px) at 1670px, 1px per 112.75px of grid. Its line
+     height follows those steps' line heights, 1.1129px per px of size,
+     rounded up to the 6px grid. Off-system, by choice: below a 70.5em grid
+     it holds at step 500's 36px, so a wrapped last line clears "System". */
   .docs-home-strapline {
     font-size: var(--docs-home-title-size);
     line-height: var(--docs-home-title-line-height);
@@ -248,8 +225,7 @@ html {
       }
     }
 
-    /* Where the grid puts it beside the title. Centred in a column, it
-       overflows its box evenly when taller. */
+    /* Beside the title, centred so it overflows evenly when taller. */
     @container (min-inline-size: 57em) {
       block-size: calc(
         var(--docs-home-cap-top) +
@@ -310,11 +286,8 @@ html {
     }
   }
 
-  /* A page's graphic, the link to it. Its title is a label in the graphic's
-     corner, there to assistive tech throughout. Where a pointer can hover,
-     it's on screen on hover and focus; where none can, as on touch, always,
-     since below the sidebar's breakpoint the plates are the only navigation
-     in view. */
+  /* The label shows on hover and focus where a pointer can hover, and
+     always where none can, so touch never gets unlabelled navigation. */
   .docs-home-plate {
     color: var(--set-color-foreground-default);
     display: block;
@@ -348,10 +321,9 @@ html {
         opacity: 1;
       }
 
-      /* Each plate's hover area reaches halfway across the gaps around it,
-         so the areas meet and moving between plates never leaves them all
-         unhovered. The gaps are Grid's: md between rows, and sm between
-         columns until 48em, then md. */
+      /* Hover areas meet halfway across the gaps, so moving between plates
+         never leaves all of them unhovered. Grid's gaps: md between rows,
+         sm between columns until 48em, then md. */
       &::before {
         content: "";
         inset-block: calc(var(--set-layout-grid-gap-md) / -2);
@@ -363,8 +335,7 @@ html {
         }
       }
 
-      /* Promotion by demotion, as Nav's expanded list: while one plate is
-         hovered, the others step back. */
+      /* Promotion by demotion, as Nav's expanded list. */
       .docs-home-index:has(.docs-home-plate:hover) &:not(:hover) {
         opacity: var(--set-effect-opacity-demoted);
         transition: opacity var(--set-motion-duration-100)
@@ -464,8 +435,7 @@ html {
   }
 
   .docs-typography {
-    /* The metric diagrams' font size, large enough for the em-based metric
-       tokens to read. */
+    /* Large enough for the em-based metric tokens to read. */
     --metric-scale: 7.5rem;
 
     .row:has(.preview):not(:has(.bar, .metric-cell, .metric-lines)) {
@@ -555,10 +525,8 @@ html {
       inline-size: var(--set-typography-metric-default-cell-width);
     }
 
-    /* Metric, vertical: three cells set at the cell height, so the baseline
-       sits the ascent below the top, with the lines the letters meet drawn
-       from there. The outline is the cell, drawn inside it so it doesn't
-       move the type. */
+    /* Metric, vertical. The outline is drawn inside the cell, so it
+       doesn't move the type. */
     .metric-lines {
       block-size: var(--set-typography-metric-default-cell-height);
       font-size: var(--metric-scale);

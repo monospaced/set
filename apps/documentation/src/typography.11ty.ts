@@ -243,13 +243,10 @@ const proseRows = (infos: TokenInfo[]): FoundationsRow[] => [
   { entries: infos.map(toEntry), preview: renderProseLinkPreview() },
 ];
 
-// Metric is two rows, each a diagram scaled up via font-size so the em-based
-// tokens read. The cell row: the outlined box is the cell (width × height);
-// the shaded strips inside each edge are the per-side sidebearing (both
-// together = the pair); the shaded strip below is the cap balance. The
-// vertical row: three cells set at the cell height, so the baseline sits the
-// ascent below the top; the lines are the cap height, baseline and
-// descender, and the shaded strips beyond the first two are the overshoot.
+// Metric is two diagrams. The cell: the outline is the cell, the strips
+// inside each edge the sidebearings, and the strip below the cap balance.
+// The vertical: lines at the cap height, baseline and descender, and the
+// strips beyond the first two the overshoot.
 const isVerticalMetric = (info: TokenInfo): boolean =>
   /\.(ascent|cap-height|descender|overshoot)$/.test(info.name);
 

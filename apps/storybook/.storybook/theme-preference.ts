@@ -1,6 +1,5 @@
 import { SET_LIGHTSWITCH_STORAGE_KEY } from "../../../packages/core/src/components/lightswitch/lightswitch";
 
-/** The system's color scheme. */
 export const getSystemTheme = (): "light" | "dark" =>
   window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 

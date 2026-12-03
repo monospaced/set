@@ -100,11 +100,10 @@ const surfaceAttributes = (graphic: DocsGraphic): string => {
   return ` data-set-surface="${context.surface}"${theme}`;
 };
 
-/** Whether a name is one of the graphics. */
 export const isDocsGraphic = (name: string): name is DocsGraphic =>
   Object.hasOwn(GRAPHIC_LABELS, name);
 
-/** The harness's script, which the browser runs once however many graphics a page has. */
+/** The harness's script: a module, so it runs once however many graphics a page has. */
 export const GRAPHICS_SCRIPT = `<script type="module" src="/assets/scripts/graphics.js"></script>`;
 
 const renderFrame = (graphic: DocsGraphic, attributes: string): string =>
@@ -126,9 +125,8 @@ export const renderGraphic = (graphic: DocsGraphic): string =>
   ${GRAPHICS_SCRIPT}`;
 
 /**
- * A graphic standing for its page, inside the link to it: hidden from
- * assistive tech, which reads the link's own title instead. The page adds
- * `GRAPHICS_SCRIPT` once.
+ * A graphic inside the link to its page, hidden from assistive tech, which
+ * reads the link. The page adds `GRAPHICS_SCRIPT` once.
  */
 export const renderGraphicThumbnail = (graphic: DocsGraphic): string =>
   renderFrame(graphic, `aria-hidden="true"`);

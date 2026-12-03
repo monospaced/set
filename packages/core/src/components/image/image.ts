@@ -285,10 +285,8 @@ export function buildSetImage({
   const withStillScheme = (url: string, scheme?: SetImageScheme): string =>
     scheme ? `${url}#${scheme}` : url;
 
-  // A source's media gated to a motion preference. A media query list
-  // matches when any of its queries does, so each query takes the condition,
-  // not just the first: the list is split at its own commas, not those inside
-  // a query's parentheses.
+  // A media list matches when any of its queries does, so each query takes
+  // the condition. Only top-level commas split the list.
   const withMotionCondition = (condition: string, media?: string): string => {
     if (!media) return condition;
     const queries: string[] = [];

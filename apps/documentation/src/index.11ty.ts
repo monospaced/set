@@ -24,7 +24,6 @@ interface PageData {
   site: SiteData;
 }
 
-/** One crop of the hero, by its name, for the screens `media` matches. */
 const crop = (name: string, width: number, height: number, media: string) => ({
   height,
   media,
@@ -33,20 +32,13 @@ const crop = (name: string, width: number, height: number, media: string) => ({
   width,
 });
 
-/**
- * Screens of one orientation at least so wide or so tall, as one query
- * rather than a list, since Image prefixes each source's media with its
- * reduced-motion condition.
- */
 const atLeast = (orientation: string, width: string, height: string) =>
   `(orientation: ${orientation}) and ((min-width: ${width}) or (min-height: ${height}))`;
 
-// The poster fills the screen below the header, at any shape, so it takes the
-// 3:2 crop on a landscape screen and the 4:5 on a portrait one. Each crop's
-// dots stay within a CSS pixel or so: each is the smallest that covers the
-// poster without scaling up, taken once the poster outgrows the next one
-// down in either width or height. The poster is the screen less the 48px
-// header, and less the 320px sidebar from 68em.
+// The 3:2 crop on a landscape screen, the 4:5 on a portrait one, each the
+// smallest that covers the poster without scaling up, so the dots stay
+// within a CSS pixel or so. The poster is the screen less the 48px header,
+// and less the 320px sidebar from 68em.
 const poster = renderSetPosterImage({
   adaptive: true,
   sources: [
@@ -68,12 +60,6 @@ const poster = renderSetPosterImage({
   stillSrc: `${HERO}--4x5--640--adaptive.svg`,
 });
 
-/**
- * Each page's graphic, by its address: named for the page, but for Built
- * with Set's, and for the two groups, by their first page: Components',
- * Storybook, and Skills', the set skill. A page with none fails the build,
- * rather than leave a blank plate.
- */
 const GRAPHIC_ALIASES: Record<string, DocsGraphic> = {
   "built-with-set": "built",
   set: "skills",
@@ -89,10 +75,6 @@ const graphicFor = (href: string): DocsGraphic => {
   return graphic;
 };
 
-/**
- * A page as its graphic, the link to it. Its title is the link's name and a
- * heading in the outline, a label in the graphic's corner.
- */
 const renderPlate = ({ href, label }: NavItem, level: 2 | 3): string =>
   `<a class="docs-home-plate" href="${href}">
     ${renderGraphicThumbnail(graphicFor(href))}
@@ -134,8 +116,8 @@ export default class Index {
       media: poster,
       children: renderSetContainer({
         maxInlineSize: "none",
-        // The strapline sits in the space "Set" leaves on the title's first
-        // line, and below the title where that space is too small.
+        // The strapline beside "Set", or below the title where there's no
+        // room.
         children: `<div class="docs-home-hero">
           ${renderSetGrid({
             children: [
@@ -163,8 +145,7 @@ export default class Index {
                 rowStart: 1,
                 rowStartNarrow: 2,
                 rowStartWide: 1,
-                // A paragraph of its own rather than Text, whose size it
-                // can't take.
+                // Not Text, which can't take its fluid size.
                 children: `<div class="docs-home-strapline">
                   <p class="text">${escapeHtml(site.description)}</p>
                 </div>`,
