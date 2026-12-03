@@ -1,4 +1,11 @@
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import {
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -104,4 +111,52 @@ test("the prerender starter renders the same document as the html starter", asyn
     .replace("<code>index.html</code>", "<code>src/pages/index.ts</code>");
 
   expect(rendered).toBe(expected);
+});
+
+test("the sync replaces Set's skills and keeps the project's own", () => {
+  const dir = join(
+    import.meta.dirname,
+    "../node_modules/.cache/create-set-sync-test",
+  );
+  rmSync(dir, { force: true, recursive: true });
+  const files = {
+    ".agents/skills/set-retired/SKILL.md": "retired",
+    ".claude/skills/project/SKILL.md": "project",
+    ".claude/skills/set-retired/SKILL.md": "retired",
+    ".claude/skills/set/SKILL.md": "stale",
+    "node_modules/@monospaced/set-assets/src/favicons/favicon.svg": "<svg/>",
+    "node_modules/@monospaced/set-config/set.catalog.css": ":root {}",
+    "node_modules/@monospaced/set-skills/DESIGN.md": "design",
+    "node_modules/@monospaced/set-skills/src/set-strict/SKILL.md": "strict",
+    "node_modules/@monospaced/set-skills/src/set/SKILL.md": "set",
+    "scripts/sync-set.mjs": html["scripts/sync-set.mjs"],
+  };
+  for (const [path, content] of Object.entries(files)) {
+    mkdirSync(dirname(join(dir, path)), { recursive: true });
+    writeFileSync(join(dir, path), content);
+  }
+
+  execFileSync(process.execPath, [join(dir, "scripts/sync-set.mjs")]);
+
+  for (const skills of [".claude/skills", ".agents/skills"]) {
+    expect(readdirSync(join(dir, skills)).sort(), skills).toEqual(
+      skills === ".claude/skills"
+        ? ["project", "set", "set-strict"]
+        : ["set", "set-strict"],
+    );
+    expect(readFileSync(join(dir, skills, "set/SKILL.md"), "utf8")).toBe("set");
+  }
+  expect(
+    readFileSync(join(dir, ".claude/skills/project/SKILL.md"), "utf8"),
+  ).toBe("project");
+});
+
+test("the gitignore covers only Set's skills", () => {
+  const ignored = html[".gitignore"].split("\n");
+
+  for (const skills of [".claude/skills", ".agents/skills"]) {
+    expect(ignored).toContain(`${skills}/set/`);
+    expect(ignored).toContain(`${skills}/set-*/`);
+    expect(ignored).not.toContain(`${skills}/`);
+  }
 });
