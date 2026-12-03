@@ -303,8 +303,12 @@ html {
   }
 
   .docs-home-index {
-    padding-block: var(--set-spacing-vertical-800)
+    padding-block: var(--set-spacing-vertical-700)
       var(--set-layout-spacing-vertical-900);
+
+    @media (width >=48em) {
+      padding-block-start: var(--set-spacing-vertical-800);
+    }
   }
 
   /* A page's graphic, the link to it. Its title is a label in the graphic's
