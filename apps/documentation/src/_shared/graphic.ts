@@ -39,9 +39,9 @@ const GRAPHIC_LABELS: Record<DocsGraphic, string> = {
   color:
     "Three dithered spheres in cyan, magenta and yellow, receding like planets.",
   components:
-    "Three black microchips with grey pins on a circuit board, joined by cyan traces that turn at right angles and run off the edges to round pads.",
+    "Three microchips with grey pins on a circuit board, joined by cyan traces that turn at right angles and run off the edges to round pads.",
   design:
-    "A translucent cyan set square standing on a black ruler, pencil lines on the paper showing through it and a fresh line drawn along its long edge.",
+    "A translucent cyan set square standing on a ruler, pencil lines on the paper showing through it and a fresh line drawn along its long edge.",
   develop:
     "Lines of code drawn as blocks on a grid of character cells, indented by their nesting, the names among them in cyan.",
   effect:
@@ -52,7 +52,7 @@ const GRAPHIC_LABELS: Record<DocsGraphic, string> = {
     "Blocks stepping back and forth across a grid of dots on an ease-in-out curve.",
   radius: "Two vast rounded squares, one corner of each in view.",
   skills:
-    "A stack of punched computer cards, a black one on top of two cyan ones, its rectangular holes showing the cyan through them.",
+    "A stack of punched computer cards, an ink one on top of two cyan ones, its rectangular holes showing the cyan through them.",
   spacing:
     "One square repeated on a grid, the gaps growing through Set's spacing scale toward the centre.",
   typography:
