@@ -7,3 +7,12 @@
 .sb-anchor > h3 {
   font-weight: 466 !important;
 }
+
+/* A docs page's opening line, Intro's or a component's description, is its
+   lede, a step above the body as the docs site's is: type step 200's size to
+   the body's 14px, on the same 24px line.
+   Set's tokens only resolve inside a Set root, so the size is written out. */
+.sbdocs-content > h1 + p {
+  /* stylelint-disable-next-line declaration-property-unit-disallowed-list -- Set's tokens don't resolve outside a Set root */
+  font-size: 1rem !important;
+}

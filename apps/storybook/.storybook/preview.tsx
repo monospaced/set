@@ -22,6 +22,7 @@ import {
 import { renderSetRoot } from "../../../packages/core/src/components/root/root";
 import { renderSetSurface } from "../../../packages/core/src/components/surface/surface";
 import { isValidHtmlId } from "../../../packages/core/src/helpers/string";
+import { getStoredTheme, getSystemTheme } from "./theme-preference";
 import { darkTheme, lightTheme } from "./themes";
 
 /* Every component validates its `id` prop and throws on syntactically
@@ -66,20 +67,6 @@ const formatSourceForDocs = async (source: string): Promise<string> => {
 // system preference — matching the chrome and docs resolution.
 const getResolvedTheme = (theme?: "light" | "dark") =>
   theme ?? getStoredTheme() ?? getSystemTheme();
-
-const getSystemTheme = (): "light" | "dark" =>
-  window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-
-// A stored lightswitch override beats the system preference, matching the
-// manager chrome (manager.ts) and the pre-paint stamps in the head files.
-const getStoredTheme = (): "light" | "dark" | undefined => {
-  try {
-    const value = window.localStorage.getItem(SET_LIGHTSWITCH_STORAGE_KEY);
-    return value === "light" || value === "dark" ? value : undefined;
-  } catch {
-    return undefined;
-  }
-};
 
 const resolveDocsTheme = () =>
   (getStoredTheme() ?? getSystemTheme()) === "dark" ? darkTheme : lightTheme;
