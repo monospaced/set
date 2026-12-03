@@ -303,7 +303,7 @@ html {
   }
 
   .docs-home-index {
-    padding-block: var(--set-layout-spacing-vertical-800)
+    padding-block: var(--set-spacing-vertical-800)
       var(--set-layout-spacing-vertical-900);
   }
 
@@ -316,7 +316,7 @@ html {
     position: relative;
 
     .title {
-      background-color: var(--set-color-background-default);
+      background-color: var(--set-color-background-panel);
       font: var(--set-typography-text-body-xs-font);
       font-stretch: var(--set-typography-text-body-xs-font-stretch);
       font-variation-settings: var(
@@ -335,9 +335,32 @@ html {
       opacity: 1;
     }
 
+    /* Promotion by demotion, as Nav's expanded list: while one plate is
+       hovered, the others step back. */
     @media (any-hover: hover) {
+      /* Each plate's hover area reaches halfway across the gaps around it,
+         so the areas meet and moving between plates never leaves them all
+         unhovered. The gaps are Grid's: md between rows, and sm between
+         columns until 48em, then md. */
+      &::before {
+        content: "";
+        inset-block: calc(var(--set-layout-grid-gap-md) / -2);
+        inset-inline: calc(var(--set-layout-grid-gap-sm) / -2);
+        position: absolute;
+
+        @media (width >=48em) {
+          inset-inline: calc(var(--set-layout-grid-gap-md) / -2);
+        }
+      }
+
       &:hover .title {
         opacity: 1;
+      }
+
+      .docs-home-index:has(.docs-home-plate:hover) &:not(:hover) {
+        opacity: var(--set-effect-opacity-demoted);
+        transition: opacity var(--set-motion-duration-100)
+          var(--set-motion-easing-ease-in);
       }
     }
   }
