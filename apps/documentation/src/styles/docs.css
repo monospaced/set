@@ -312,8 +312,10 @@ html {
   }
 
   /* A page's graphic, the link to it. Its title is a label in the graphic's
-     corner, there to assistive tech throughout and on screen on hover and
-     focus. */
+     corner, there to assistive tech throughout. Where a pointer can hover,
+     it's on screen on hover and focus; where none can, as on touch, always,
+     since below the sidebar's breakpoint the plates are the only navigation
+     in view. */
   .docs-home-plate {
     color: var(--set-color-foreground-default);
     display: block;
@@ -321,27 +323,32 @@ html {
 
     .title {
       background-color: var(--set-color-background-panel);
-      font: var(--set-typography-text-body-xs-font);
-      font-stretch: var(--set-typography-text-body-xs-font-stretch);
+      font-family: var(--set-typography-font-family-default);
+      font-size: var(--set-typography-type-step-50-font-size);
+      font-stretch: var(--set-typography-type-step-50-font-stretch);
       font-variation-settings: var(
         --set-typography-font-variation-settings-default
       );
+      font-weight: var(--set-typography-font-weight-regular);
       inset-block-end: 0;
       inset-inline-end: 0;
+      line-height: var(--set-typography-type-step-50-line-height);
       margin: 0;
-      opacity: 0;
       padding-block: var(--set-spacing-vertical-250);
       padding-inline: var(--set-spacing-horizontal-400);
       position: absolute;
     }
 
-    &:focus-visible .title {
-      opacity: 1;
-    }
-
-    /* Promotion by demotion, as Nav's expanded list: while one plate is
-       hovered, the others step back. */
     @media (any-hover: hover) {
+      .title {
+        opacity: 0;
+      }
+
+      &:focus-visible .title,
+      &:hover .title {
+        opacity: 1;
+      }
+
       /* Each plate's hover area reaches halfway across the gaps around it,
          so the areas meet and moving between plates never leaves them all
          unhovered. The gaps are Grid's: md between rows, and sm between
@@ -357,10 +364,8 @@ html {
         }
       }
 
-      &:hover .title {
-        opacity: 1;
-      }
-
+      /* Promotion by demotion, as Nav's expanded list: while one plate is
+         hovered, the others step back. */
       .docs-home-index:has(.docs-home-plate:hover) &:not(:hover) {
         opacity: var(--set-effect-opacity-demoted);
         transition: opacity var(--set-motion-duration-100)
