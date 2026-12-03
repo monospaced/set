@@ -35,7 +35,7 @@ Built with Set. Load the `set` skill before writing any UI. The default mode is 
 A Vite and TypeScript project with a starter page built from Set components, a `src/styles.css` for your own styles, Set's ESLint and Stylelint presets, Prettier, Husky and lint-staged, VS Code settings, and Lightning CSS targets from Set's Baseline query.
 
 - Every version has an owner. Set packages install at latest; tools the config package declares as peers install at its declared ranges; the rest of the tooling installs at the monorepo's own ranges, so a scaffold gets the versions Set develops and tests with.
-- `scripts/sync-set.mjs` copies the token catalog, agent skills, `DESIGN.md` and favicons into place on every install.
+- `scripts/sync-set.mjs` copies the token catalog, agent skills, `DESIGN.md` and favicons into place on every install. It replaces only Set's own skills, `set` and `set-*`, so a project's other skills stay and can be committed.
 - Git is initialised first, with an initial commit at the end.
 - A GitHub Actions workflow runs the project's checks on every pull request, and Dependabot proposes grouped updates weekly with a three-day cooldown.
 

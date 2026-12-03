@@ -490,8 +490,10 @@ trim_trailing_whitespace = true
 export const gitignore = () => `node_modules/
 dist/
 .vscode/set.catalog.css
-.claude/skills/
-.agents/skills/
+.claude/skills/set/
+.claude/skills/set-*/
+.agents/skills/set/
+.agents/skills/set-*/
 DESIGN.md
 .claude/settings.local.json
 .claude/.cc-writes/
@@ -535,7 +537,7 @@ export const syncSet = () => `/*
  * Copies the Set artifacts this project keeps outside node_modules, so a
  * fresh clone or a Set upgrade refreshes them. Runs from \`prepare\`.
  */
-import { cpSync, existsSync, rmSync } from "node:fs";
+import { cpSync, existsSync, readdirSync, rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -552,8 +554,16 @@ copy(from("@monospaced/set-config/set.catalog.css"), to(".vscode/set.catalog.css
 
 // Guardrails for coding agents, wherever they look for skills: the set skill
 // and one skill per mode. CLAUDE.md and AGENTS.md name the default mode.
-for (const dir of [".claude/skills", ".agents/skills"]) {
-  copy(from("@monospaced/set-skills/src"), to(dir));
+// Set's skills are named set and set-*, and only those are replaced, so the
+// project's own skills beside them stay.
+const isSetSkill = (name) => name === "set" || name.startsWith("set-");
+for (const dir of [".claude/skills/", ".agents/skills/"]) {
+  if (existsSync(to(dir))) {
+    for (const name of readdirSync(to(dir)).filter(isSetSkill)) {
+      rmSync(new URL(name, to(dir)), { force: true, recursive: true });
+    }
+  }
+  cpSync(from("@monospaced/set-skills/src/"), to(dir), { recursive: true });
 }
 
 // The visual brand identity every mode judges the work against.
@@ -710,7 +720,7 @@ ${pages}
       ? "Set `url` in `src/site.ts` once the site has a domain; canonical URLs derive from it."
       : "Set the canonical URL and `og:url` in `index.html` once the site has a domain."
   }
-- \`.vscode/set.catalog.css\`, \`.claude/skills/\`, \`.agents/skills/\`, \`DESIGN.md\` and \`public/favicons/\` are copied from Set on every install by \`scripts/sync-set.mjs\`. Upgrade Set to refresh them rather than editing them by hand.
+- \`.vscode/set.catalog.css\`, Set's skills (\`set\` and \`set-*\` in \`.claude/skills/\` and \`.agents/skills/\`), \`DESIGN.md\` and \`public/favicons/\` are copied from Set on every install by \`scripts/sync-set.mjs\`. Upgrade Set to refresh them rather than editing them by hand. Your own skills can sit beside Set's under any other name.
 - The default Set mode is \`${mode}\`, named in \`CLAUDE.md\` and \`AGENTS.md\` for coding agents. Strict composes with Set's components; loose adds custom layout and expression on tokens; free adds any weight, width and slant, overlaps, custom controls and any timing for graphics. Change the mode there, and see the \`set\` skill in \`.claude/skills/\` for how the modes differ.
 ${
   variant === "prerender"
