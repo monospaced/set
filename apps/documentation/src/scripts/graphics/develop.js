@@ -6,14 +6,17 @@
  * every character a block on Berkeley Mono's 1:2 cell grid, so each line
  * keeps its length and its indent, and the nesting of the markup reads as
  * shape. Kinds of token keep their own tone: keywords, components and
- * calls in solid ink, other names dithered dense, strings and literals
- * lighter, comments in the muted neutral, punctuation as small marks. Set
- * within the frame's margins on Set's subtle background, the code meeting
- * the margins top, left and bottom and cropped at the right.
+ * calls in solid ink, other names dithered dense in cyan, strings and
+ * literals lighter in ink, comments in the muted neutral, punctuation as
+ * small marks. Set within the frame's margins on Set's subtle background,
+ * the code meeting them top, left and bottom and cropped at the right.
+ *
+ * The cyan is Design's set square's, its pair: the brand cyan on a light
+ * page, and the light theme's pale supporting cyan on a dark one.
  */
 import { createSetDitherPattern } from "/assets/set-core.js";
 
-import { ground, inset } from "./frame.js";
+import { ground, inset, inTheme } from "./frame.js";
 
 // The React example in content/develop.md, kept in step by hand.
 const CODE = `import {
@@ -93,8 +96,11 @@ export default {
     return { runs: tokens() };
   },
 
-  draw({ colors, context, height, state, width }) {
+  draw({ canvas, colors, context, height, state, width }) {
     const box = inset(width, height);
+    const cyan = colors.dark
+      ? (inTheme(canvas, "light", "--set-color-brand-support") ?? colors.cyan)
+      : colors.cyan;
     const { x: left, y: top } = box;
 
     // Lines spaced so the first block meets the top margin and the last the
@@ -108,7 +114,7 @@ export default {
       mark: colors.ink,
       name: createSetDitherPattern(context, {
         cell: dither,
-        color: colors.ink,
+        color: cyan,
         tone: 0.75,
       }),
       string: createSetDitherPattern(context, {
