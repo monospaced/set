@@ -37,23 +37,18 @@ const atLeast = (orientation: string, width: string, height: string) =>
 
 // The 3:2 crop on a landscape screen, the 4:5 on a portrait one, each the
 // smallest that covers the poster without scaling up, so the dots stay
-// within a CSS pixel or so. The poster is the screen less the 48px header,
-// and less the 320px sidebar from 68em.
+// within a CSS pixel or so. A crop takes over once the poster outgrows the
+// next one down, so its breakpoints are that crop's size plus the 48px
+// header and, from 68em, the 320px sidebar.
 const poster = renderSetPosterImage({
   adaptive: true,
   sources: [
-    // Wider than 1920 (2240 with the sidebar) or taller than 1280.
     crop("3x2--2560", 2560, 1706, atLeast("landscape", "140em", "83em")),
-    // Wider than 1280 (1600 with the sidebar) or taller than 854.
     crop("3x2--1920", 1920, 1280, atLeast("landscape", "100em", "56.375em")),
-    // Wider than 960 or taller than 640.
     crop("3x2", 1280, 854, atLeast("landscape", "60em", "43em")),
     crop("3x2--960", 960, 640, "(orientation: landscape)"),
-    // Wider than 1280 (1600 with the sidebar) or taller than 1600.
     crop("4x5--1920", 1920, 2400, atLeast("portrait", "100em", "103em")),
-    // Wider than 960 or taller than 1200.
     crop("4x5", 1280, 1600, atLeast("portrait", "60em", "78em")),
-    // Wider than 640 or taller than 800.
     crop("4x5--960", 960, 1200, atLeast("portrait", "40em", "53em")),
   ],
   src: `${HERO}--4x5--640--load--{scheme}.webp`,
