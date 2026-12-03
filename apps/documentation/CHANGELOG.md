@@ -1,5 +1,23 @@
 # @monospaced/set-documentation
 
+## 0.27.0
+
+### Patch Changes
+
+- Updated dependencies [44d330f]
+- Updated dependencies [00fadcd]
+- Updated dependencies [aac969b]
+- Updated dependencies [00fadcd]
+- Updated dependencies [44d330f]
+- Updated dependencies [44d330f]
+- Updated dependencies [aac969b]
+- Updated dependencies [44d330f]
+  - @monospaced/set-core@0.27.0
+  - @monospaced/set-markdown@0.27.0
+  - @monospaced/set-skills@0.27.0
+  - @monospaced/set-tokens@0.27.0
+  - @monospaced/set-assets@0.27.0
+
 ## 0.26.0
 
 ### Patch Changes

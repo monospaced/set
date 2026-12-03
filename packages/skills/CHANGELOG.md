@@ -1,5 +1,13 @@
 # @monospaced/set-skills
 
+## 0.27.0
+
+### Patch Changes
+
+- 44d330f: DESIGN.md no longer prefers images cropped by the edge over centred ones. The item keeps its rule that images doing the same job share a ratio and treatment.
+- 44d330f: In the loose and free skills, fit-to-width type broken over two or more lines can have its line height and the space around it adjusted with the font metric tokens, to suit how the lines' letters meet. Type on one line keeps line height 1.
+- aac969b: The `set` skill points canvas and WebGL work at core's runtime helpers: the `resolveSet*` helpers for tokens, `watchSetTokens` for theme changes, `runSetFrames` for stepped motion and reduced motion, and `sizeSetCanvas` with the dither helpers for crisp pixel graphics. Crisp pixel graphics get their own rule, which says never to apply `image-rendering: pixelated` to a canvas.
+
 ## 0.26.0
 
 ### Minor Changes

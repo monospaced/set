@@ -1,5 +1,11 @@
 # @monospaced/set-icons
 
+## 0.27.0
+
+### Minor Changes
+
+- 00fadcd: ES modules only, on Node 22.12 or later. Core and React no longer ship a CommonJS build: `require` loads the ES module directly, as Node does from 22.12, so a CommonJS project still works, and its types now match what loads. All four packages export under `default` rather than `import`, so `require` can resolve them, and declare the Node floor in `engines`.
+
 ## 0.26.0
 
 No changes in this release.
