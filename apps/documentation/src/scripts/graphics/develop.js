@@ -10,13 +10,10 @@
  * literals lighter in ink, comments in the muted neutral, punctuation as
  * small marks. Set within the frame's margins on Set's subtle background,
  * the code meeting them top, left and bottom and cropped at the right.
- *
- * The cyan is Design's set square's, its pair: the brand cyan on a light
- * page, and the light theme's pale supporting cyan on a dark one.
  */
 import { createSetDitherPattern } from "/assets/set-core.js";
 
-import { ground, inset, inTheme } from "./frame.js";
+import { cyanOn, ground, inset } from "./frame.js";
 
 // The React example in content/develop.md, kept in step by hand.
 const CODE = `import {
@@ -98,9 +95,7 @@ export default {
 
   draw({ canvas, colors, context, height, state, width }) {
     const box = inset(width, height);
-    const cyan = colors.dark
-      ? (inTheme(canvas, "light", "--set-color-brand-support") ?? colors.cyan)
-      : colors.cyan;
+    const cyan = cyanOn(canvas, colors, colors.dark);
     const { x: left, y: top } = box;
 
     // Lines spaced so the first block meets the top margin and the last the

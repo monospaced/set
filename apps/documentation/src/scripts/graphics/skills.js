@@ -11,12 +11,11 @@
  *
  * The cyan is chosen for the ink card it shows through, as Built's disc is
  * for its sheet: on a light page the card is dark, so the pale supporting
- * cyan; on a dark page it's light, so the brand cyan. Both are the light
- * theme's.
+ * cyan; on a dark page it's light, so the brand cyan.
  */
 import { createSetDitherPattern } from "/assets/set-core.js";
 
-import { FRAME, ground, inTheme } from "./frame.js";
+import { cyanOn, FRAME, ground } from "./frame.js";
 
 // The layout's units across and down.
 const UNITS = { across: 64, down: 36 };
@@ -62,12 +61,8 @@ export default {
   draw({ canvas, colors, context, height, width }) {
     const unit = height / UNITS.down;
     const u = (value) => Math.round(value * unit);
-    const cyan =
-      inTheme(
-        canvas,
-        "light",
-        colors.dark ? "--set-color-brand-primary" : "--set-color-brand-support",
-      ) ?? colors.cyan;
+    // The cyan for the ink card's ground, the opposite of the page's.
+    const cyan = cyanOn(canvas, colors, !colors.dark);
     const shadow = createSetDitherPattern(context, {
       cell: Math.max(1, Math.round((SHADOW.cell * width) / FRAME)),
       color: colors.ink,

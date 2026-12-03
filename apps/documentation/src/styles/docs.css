@@ -239,7 +239,6 @@ html {
       margin: 0;
       text-wrap: pretty;
 
-      /* Rounded where round() is supported, and unrounded elsewhere. */
       @supports (line-height: round(up, 1px, 1px)) {
         line-height: round(
           up,

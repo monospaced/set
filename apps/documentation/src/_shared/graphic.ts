@@ -100,6 +100,10 @@ const surfaceAttributes = (graphic: DocsGraphic): string => {
   return ` data-set-surface="${context.surface}"${theme}`;
 };
 
+/** Whether a name is one of the graphics. */
+export const isDocsGraphic = (name: string): name is DocsGraphic =>
+  Object.hasOwn(GRAPHIC_LABELS, name);
+
 /** The harness's script, which the browser runs once however many graphics a page has. */
 export const GRAPHICS_SCRIPT = `<script type="module" src="/assets/scripts/graphics.js"></script>`;
 

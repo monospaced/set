@@ -9,13 +9,10 @@
  * fresh one runs along its long edge, the one being drawn. Each object is lifted
  * by a dithered shadow, as the chips and cards are. On Set's subtle
  * background, the frame's 16:9 laid out in 64 by 36 units.
- *
- * The cyan is the brand cyan on a light page, and the light theme's pale
- * supporting cyan on a dark one, as Built's back sheet.
  */
 import { createSetDitherPattern } from "/assets/set-core.js";
 
-import { FRAME, ground, inTheme } from "./frame.js";
+import { cyanOn, FRAME, ground } from "./frame.js";
 
 // The layout's units down.
 const DOWN = 36;
@@ -62,9 +59,7 @@ export default {
     const unit = height / DOWN;
     const u = (value) => Math.round(value * unit);
     const cell = Math.max(1, Math.round((DITHER.cell * width) / FRAME));
-    const cyan = colors.dark
-      ? (inTheme(canvas, "light", "--set-color-brand-support") ?? colors.cyan)
-      : colors.cyan;
+    const cyan = cyanOn(canvas, colors, colors.dark);
     const shadow = createSetDitherPattern(context, {
       cell,
       color: colors.ink,

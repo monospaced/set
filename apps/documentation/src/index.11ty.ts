@@ -12,6 +12,7 @@ import type { SiteData } from "./_data/site";
 import {
   type DocsGraphic,
   GRAPHICS_SCRIPT,
+  isDocsGraphic,
   renderGraphicThumbnail,
 } from "./_shared/graphic";
 
@@ -70,42 +71,33 @@ const poster = renderSetPosterImage({
 /**
  * Each page's graphic, by its address: named for the page, but for Built
  * with Set's, and for the two groups, by their first page: Components',
- * Storybook, and Skills', the set skill. The skill pages themselves keep
- * no graphic.
+ * Storybook, and Skills', the set skill. A page with none fails the build,
+ * rather than leave a blank plate.
  */
-const graphicFor = (href: string): DocsGraphic | undefined => {
+const GRAPHIC_ALIASES: Record<string, DocsGraphic> = {
+  "built-with-set": "built",
+  set: "skills",
+  storybook: "components",
+};
+
+const graphicFor = (href: string): DocsGraphic => {
   const slug = href.replaceAll("/", "");
-  if (slug === "built-with-set") return "built";
-  if (slug === "storybook") return "components";
-  if (slug === "set") return "skills";
-  const graphics: readonly string[] = [
-    "brand",
-    "breakpoint",
-    "color",
-    "design",
-    "develop",
-    "effect",
-    "imagery",
-    "layout",
-    "motion",
-    "radius",
-    "spacing",
-    "typography",
-  ];
-  return graphics.includes(slug) ? (slug as DocsGraphic) : undefined;
+  const graphic = GRAPHIC_ALIASES[slug] ?? slug;
+  if (!isDocsGraphic(graphic)) {
+    throw new Error(`No graphic for the homepage's ${href} plate.`);
+  }
+  return graphic;
 };
 
 /**
  * A page as its graphic, the link to it. Its title is the link's name and a
- * heading in the outline, shown over the graphic on hover and focus.
+ * heading in the outline, a label in the graphic's corner.
  */
-const renderPlate = ({ href, label }: NavItem, level: 2 | 3): string => {
-  const graphic = graphicFor(href);
-  return `<a class="docs-home-plate" href="${href}">
-    ${graphic ? renderGraphicThumbnail(graphic) : `<div class="docs-graphic" aria-hidden="true"></div>`}
+const renderPlate = ({ href, label }: NavItem, level: 2 | 3): string =>
+  `<a class="docs-home-plate" href="${href}">
+    ${renderGraphicThumbnail(graphicFor(href))}
     <h${level} class="title">${label}</h${level}>
   </a>`;
-};
 
 const largePlate = (item: NavItem): string =>
   renderSetGridItem({

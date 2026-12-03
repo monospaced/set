@@ -17,7 +17,7 @@
  */
 import { createSetDitherPattern } from "/assets/set-core.js";
 
-import { FRAME, ground, inTheme, MARGIN } from "./frame.js";
+import { cyanOn, FRAME, ground, inTheme, MARGIN } from "./frame.js";
 
 // Set's grid at 1440: twelve columns and Grid's default gap, inside the
 // frame's side margins.
@@ -50,11 +50,7 @@ export default {
   draw({ canvas, colors, context, height, width }) {
     const scale = width / FRAME;
     const cells = (size) => Math.max(1, Math.round(size * scale));
-    // The back sheet's cyan: the brand cyan on a light page, the pale
-    // supporting cyan on a dark one.
-    const back = colors.dark
-      ? (inTheme(canvas, "light", "--set-color-brand-support") ?? colors.cyan)
-      : colors.cyan;
+    const back = cyanOn(canvas, colors, colors.dark);
     const dither = createSetDitherPattern(context, {
       cell: cells(DITHER.cyan.cell),
       color: back,
@@ -89,14 +85,10 @@ export default {
     context.fillRect(...sheet(1));
     context.fillStyle = grain;
     context.fillRect(...sheet(1));
-    // The front sheet, in the other theme: on a light page, the dark subtle
-    // tone with the pale supporting cyan;
-    // on a dark page, the light subtle tone with the brand cyan, as in the
-    // light. Both cyans are the light theme's.
+    // The front sheet, in the other theme: its subtle tone, with the cyan
+    // for that ground.
     const front = colors.dark ? "light" : "dark";
-    const disc = colors.dark
-      ? inTheme(canvas, "light", "--set-color-brand-primary")
-      : inTheme(canvas, "light", "--set-color-brand-support");
+    const disc = cyanOn(canvas, colors, !colors.dark);
     context.fillStyle =
       inTheme(canvas, front, "--set-color-background-subtle") ?? colors.ink;
     context.fillRect(...sheet(0));
