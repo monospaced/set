@@ -1,10 +1,24 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 
+import { renderSetImage } from "../../../packages/core/src/components/image/image";
+import { SetBlock } from "../.storybook/set-block";
+
 <Meta title="Intro" />
 
 # Components
 
 Use this Storybook to explore the Set component catalog.
+
+<SetBlock
+  html={renderSetImage({
+    // The docs site's Components graphic, its dark variant on the default
+    // background rather than the subtle, to stand out on Storybook's.
+    adaptive: true,
+    alt: "Three microchips with grey pins on a circuit board, joined by cyan traces that turn at right angles and run off the edges to round pads.",
+    fit: "fluid",
+    src: "https://res.cloudinary.com/monospaced/image/upload/components--16x9--2000--adaptive.svg",
+  })}
+/>
 
 Stories use the HTML/SSR renderers from `@monospaced/set-core`.
 

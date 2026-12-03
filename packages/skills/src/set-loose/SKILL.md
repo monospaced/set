@@ -27,7 +27,9 @@ For layout and expression, custom markup and CSS is on a par with Set components
 
 - **Font size** comes from components, or type composites and type steps. For display type, it can also be fluid between any two type steps, or fit to its container's width. The line height for each:
   - **Fluid:** runs between the two steps' line heights, rounded up to the 6px grid.
-  - **Fit to width:** line height 1, with the type on one line or broken by hand, and any space above and below from vertical spacing tokens.
+  - **Fit to width:** the type sits on one line, or is broken by hand over several.
+    - **One line:** line height 1, and any space above and below from vertical spacing tokens.
+    - **Two or more lines:** as one line, then adjusted with the font metric tokens (`--set-typography-metric-*`) to suit how the lines' letters meet. For example, tighter where a line with no descenders sits over one with no ascenders, or padded where a descender hangs below the last line.
 - **Weight and width** come from components or type tokens. At 28px (type step 600) and up, any weight token can pair with any width token.
 - **Slant** comes from semantic elements in copy, such as `em` and `cite`, or `font-style: italic`.
 

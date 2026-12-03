@@ -3057,9 +3057,17 @@
       "layer": "primitive",
       "$value": 31.75
     },
+    "primitive.typography.metric.mono.ascent": {
+      "layer": "primitive",
+      "$value": 0.956
+    },
     "primitive.typography.metric.mono.cap-balance": {
       "layer": "primitive",
       "$value": 0.031
+    },
+    "primitive.typography.metric.mono.cap-height": {
+      "layer": "primitive",
+      "$value": 0.68
     },
     "primitive.typography.metric.mono.cell.height": {
       "layer": "primitive",
@@ -3072,6 +3080,14 @@
     "primitive.typography.metric.mono.cell.width-condensed": {
       "layer": "primitive",
       "$value": 0.45
+    },
+    "primitive.typography.metric.mono.descender": {
+      "layer": "primitive",
+      "$value": 0.215
+    },
+    "primitive.typography.metric.mono.overshoot": {
+      "layer": "primitive",
+      "$value": 0.01
     },
     "primitive.typography.metric.mono.side-bearing.pair": {
       "layer": "primitive",
@@ -5627,6 +5643,30 @@
       "$type": "number",
       "$description": "Bottom padding to vertically balance a filled single-line cell (e.g. inline code), in em.",
       "$value": 0.031
+    },
+    "typography.metric.default.ascent": {
+      "layer": "semantic",
+      "$type": "number",
+      "$description": "Depth of the baseline below the top of the character cell (the font's ascent), in em. In a line box of any height, the baseline sits this, plus half the line height, less half the cell height, below its top.",
+      "$value": 0.956
+    },
+    "typography.metric.default.cap-height": {
+      "layer": "semantic",
+      "$type": "number",
+      "$description": "Height of flat capitals (e.g. H) above the baseline, in em.",
+      "$value": 0.68
+    },
+    "typography.metric.default.descender": {
+      "layer": "semantic",
+      "$type": "number",
+      "$description": "Depth of descenders (e.g. p) below the baseline, in em.",
+      "$value": 0.215
+    },
+    "typography.metric.default.overshoot": {
+      "layer": "semantic",
+      "$type": "number",
+      "$description": "How far round letters (e.g. O, S) pass the cap height above and the baseline below, in em.",
+      "$value": 0.01
     },
     "typography.measure.tight": {
       "layer": "semantic",

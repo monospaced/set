@@ -7,3 +7,9 @@
 .sb-anchor > h3 {
   font-weight: 466 !important;
 }
+
+/* A docs page's first line, as a lede: a type step above the body. */
+.sbdocs-content > h1 + p {
+  /* stylelint-disable-next-line declaration-property-unit-disallowed-list -- Set's tokens don't resolve outside a Set root */
+  font-size: 1rem !important;
+}

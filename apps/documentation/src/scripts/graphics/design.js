@@ -1,161 +1,144 @@
 /**
- * Design: a poster for the principles.
+ * Design: a set square on the drawing board.
  *
- * After the hero of the Overprint experiment in Built with Set, at 1440 by
- * 810: one word set at the far ends of Berkeley Mono's axes, heaviest and
- * narrowest, fitted to the measure; a line of small type under it; and a
- * cyan disc, rising from the bottom edge, toned in an ordered dither of
- * square pixels at ten of the Bayer matrix's sixteen. The disc breaks the
- * grid on purpose: a quarter of its width bleeds off the right edge, its
- * curve meeting the bottom edge on no column line. Everything scales with
- * the frame, the line of small type too until the poster gets small, where
- * it holds a readable size. The poster follows the page's theme, on Set's
- * subtle background. The disc is the brand cyan on the light poster, and
- * the light theme's pale supporting cyan on the dark one.
+ * The draughtsman's triangle, the tool graphic design grew up with and the
+ * brand's name besides: a 45° set square with a triangular cut-out,
+ * standing on an ink ruler that runs across the frame, ticked along its top
+ * edge. The square is translucent cyan, an ordered dither inside a solid
+ * edge, so the faint pencil lines already on the sheet show through it; a
+ * fresh one runs along its long edge, the one being drawn. Each object is lifted
+ * by a dithered shadow, as the chips and cards are. On Set's subtle
+ * background, the frame's 16:9 laid out in 64 by 36 units.
  */
-import { createSetDitherPattern, resolveSetLength } from "/assets/set-core.js";
+import { createSetDitherPattern } from "/assets/set-core.js";
 
-import { FRAME, ground, inTheme, MARGIN } from "./frame.js";
+import { cyanOn, FRAME, ground } from "./frame.js";
 
-// The word, heaviest and ultra-condensed, sized so its advance fills the
-// measure. Set solid, its line as tall as its size.
-const WORD = { stretch: "ultra-condensed", text: "Principles", weight: 900 };
-// The line under it: its text and weight, its size and line height at 1440,
-// and its line's gap below the word's.
-const NOTE = {
-  gap: 19.2,
-  leading: 1.5,
-  size: 24,
-  text: "Designing in Monospaced's visual brand identity with Set",
-  weight: 400,
-};
-// The disc, on the 6px line grid: its diameter 147 rows; its top 86 rows down, leaving 49 above the bottom edge, exactly a third
-// of the disc; and the share of its width past the frame's right edge.
-const DISC = { bleed: 1 / 4, diameter: 882, top: 516 };
-// The dither's cell: the lg tile's 6px.
-const CELL = 6;
-// The disc's tone: ten of the 4×4 matrix's sixteen cells on.
-const TONE = 10 / 16;
-
-/** The baseline of a line set in `metrics`' font, `leading` tall. */
-const baseline = (metrics, leading) =>
-  (leading - metrics.fontBoundingBoxAscent - metrics.fontBoundingBoxDescent) /
-    2 +
-  metrics.fontBoundingBoxAscent;
+// The layout's units down.
+const DOWN = 36;
+// The ruler: its top edge and depth, running off both sides, and its
+// ticks, every unit and longer every fifth.
+const RULER = { depth: 3, top: 26 };
+const TICK = { long: 1.3, short: 0.65, width: 0.3 };
+// The set square: its right angle, standing on the ruler, its legs, the
+// cut-out's inset from its edges, and its solid edge's width.
+const SQUARE = { edge: 0.45, inset: 3, leg: 18, x: 24 };
+// The pencil lines on the sheet, faint in the muted neutral: their width,
+// and each from point to point.
+const PENCIL = 0.3;
+// The fresh line runs along the square's long edge, just outside it where
+// a pencil would, from a little past the apex down to the ruler.
+const GAP = 0.7;
+const apex = [SQUARE.x, RULER.top - SQUARE.leg];
+const outside = GAP / Math.SQRT2;
+const LINES = [
+  // Already drawn, passing under the square.
+  [
+    [14, 14],
+    [50, 14],
+  ],
+  [
+    [31, 5],
+    [31, RULER.top],
+  ],
+  // The fresh one.
+  [
+    [apex[0] - 2.5 + outside, apex[1] - 2.5 - outside],
+    [apex[0] + SQUARE.leg + outside * 2, RULER.top],
+  ],
+];
+// The dithers, at the frame's 1440: the square's, and the shadow's, as
+// Effect's.
+const DITHER = { cell: 4, tone: 10 / 16 };
+const SHADOW = { offset: 0.9, tone: 6 / 16 };
 
 export default {
   type: "2d",
 
-  async load({ canvas }) {
-    const family = getComputedStyle(canvas).fontFamily;
-    await Promise.all([
-      document.fonts.load(
-        `${WORD.weight} ${WORD.stretch} 1em ${family}`,
-        WORD.text,
-      ),
-      document.fonts.load(`${NOTE.weight} 1em ${family}`, NOTE.text),
-    ]);
-  },
+  draw({ canvas, colors, context, height, width }) {
+    const unit = height / DOWN;
+    const u = (value) => Math.round(value * unit);
+    const cell = Math.max(1, Math.round((DITHER.cell * width) / FRAME));
+    const cyan = cyanOn(canvas, colors, colors.dark);
+    const shadow = createSetDitherPattern(context, {
+      cell,
+      color: colors.ink,
+      tone: SHADOW.tone,
+    });
 
-  init({ canvas }) {
-    return { family: getComputedStyle(canvas).fontFamily };
-  },
-
-  draw({ canvas, colors, context, height, ratio, state, width }) {
-    const scale = width / FRAME;
+    // The square's outer and inner triangles, each from its right angle.
+    const { inset, leg, x } = SQUARE;
+    const base = RULER.top;
+    const inner = leg - inset * (2 + Math.SQRT2);
+    const triangles = (dx = 0, dy = 0) => [
+      [
+        [x + dx, base + dy],
+        [x + leg + dx, base + dy],
+        [x + dx, base - leg + dy],
+      ],
+      [
+        [x + inset + dx, base - inset + dy],
+        [x + inset + inner + dx, base - inset + dy],
+        [x + inset + dx, base - inset - inner + dy],
+      ],
+    ];
+    /** The square as one path, its cut-out left open. */
+    const square = (dx, dy) => {
+      context.beginPath();
+      for (const points of triangles(dx, dy)) {
+        points.forEach(([px, py], index) =>
+          index === 0
+            ? context.moveTo(u(px), u(py))
+            : context.lineTo(u(px), u(py)),
+        );
+        context.closePath();
+      }
+    };
 
     ground(context, colors, width, height);
 
-    // The disc, ordered-dithered in whole cells.
-    const radius = DISC.diameter / 2;
-    const middle = DISC.top + radius;
-    const cyan = colors.dark
-      ? (inTheme(canvas, "light", "--set-color-brand-support") ??
-        colors.cyanSupport)
-      : colors.cyan;
-    context.fillStyle = createSetDitherPattern(context, {
-      cell: Math.max(1, Math.round(CELL * scale)),
-      color: cyan,
-      tone: TONE,
-    });
-    context.beginPath();
-    context.arc(
-      (FRAME + DISC.diameter * (DISC.bleed - 1 / 2)) * scale,
-      middle * scale,
-      radius * scale,
-      0,
-      Math.PI * 2,
-    );
-    context.fill();
-
-    context.fillStyle = colors.ink;
-    context.textBaseline = "alphabetic";
-    const left = MARGIN.inline * scale;
-    const top = MARGIN.block * scale;
-
-    // The word. Setting the font resets the stretch, so it follows.
-    const face = (size) => {
-      context.font = `${WORD.weight} ${size}px ${state.family}`;
-      context.fontStretch = WORD.stretch;
-      return context.measureText(WORD.text);
-    };
-    const size = (100 * (width - 2 * left)) / face(100).width;
-    const word = face(size);
-    context.fillText(WORD.text, left, top + baseline(word, size));
-
-    // The right edge of the i before its p, for the note to stop at.
-    const stop =
-      left +
-      ((WORD.text.indexOf("p") - 1) * word.width) / WORD.text.length +
-      context.measureText("i").actualBoundingBoxRight;
-
-    // The note, in step with the frame like everything else. Below about 840
-    // wide it would get too small to read, so there it's fluid: the smallest
-    // type step at the narrowest, growing a quarter-pixel for every 70
-    // pixels past the baseline breakpoint.
-    const poster = width / ratio;
-    const step = resolveSetLength(
-      canvas,
-      "--set-typography-type-step-50-font-size",
-    );
-    const smallest = resolveSetLength(canvas, "--set-breakpoint-baseline");
-    const noteSize = Math.max(
-      NOTE.size * scale,
-      (step + ((poster - smallest) * 0.25) / 70) * ratio,
-    );
-    const leading = NOTE.leading * noteSize;
-    const gap = NOTE.gap * scale;
-    context.font = `${NOTE.weight} ${noteSize}px ${state.family}`;
-    context.fontStretch = "normal";
-    const note = context.measureText(NOTE.text);
-
-    // Broken into lines at the spaces, so no line's ink runs past the i's
-    // right edge. As `text-wrap: pretty` does, the last line never holds a
-    // word on its own: the one before gives up its last word to keep it
-    // company.
-    const fits = (words) =>
-      left + context.measureText(words.join(" ")).actualBoundingBoxRight <=
-      stop;
-    const lines = NOTE.text.split(" ").reduce((all, next) => {
-      const last = all.at(-1);
-      if (last && fits([...last, next])) last.push(next);
-      else all.push([next]);
-      return all;
-    }, []);
-    const [before, last] = lines.slice(-2);
-    if (
-      last?.length === 1 &&
-      before.length > 1 &&
-      fits([before.at(-1), ...last])
-    ) {
-      last.unshift(before.pop());
+    // The pencil lines, under everything.
+    context.strokeStyle = colors.muted;
+    context.lineWidth = PENCIL * unit;
+    for (const [[x1, y1], [x2, y2]] of LINES) {
+      context.beginPath();
+      context.moveTo(u(x1), u(y1));
+      context.lineTo(u(x2), u(y2));
+      context.stroke();
     }
-    lines.forEach((words, index) => {
-      context.fillText(
-        words.join(" "),
-        left,
-        top + size + gap + index * leading + baseline(note, leading),
+
+    // The ruler's shadow and body, then its ticks cut into its top edge.
+    const across = Math.ceil(width / unit) + 2;
+    context.fillStyle = shadow;
+    context.fillRect(0, u(RULER.top + SHADOW.offset), width, u(RULER.depth));
+    context.fillStyle = colors.ink;
+    context.fillRect(0, u(RULER.top), width, u(RULER.depth));
+    context.fillStyle = colors.subtle;
+    for (let tick = 0; tick < across; tick += 1) {
+      const length = tick % 5 === 0 ? TICK.long : TICK.short;
+      context.fillRect(
+        u(tick - TICK.width / 2),
+        u(RULER.top),
+        Math.max(1, u(TICK.width)),
+        u(length),
       );
+    }
+
+    // The square's shadow, its dithered body, then its solid edge.
+    context.fillStyle = shadow;
+    square(SHADOW.offset, SHADOW.offset);
+    context.fill("evenodd");
+    context.fillStyle = createSetDitherPattern(context, {
+      cell,
+      color: cyan,
+      tone: DITHER.tone,
     });
+    square(0, 0);
+    context.fill("evenodd");
+    context.strokeStyle = cyan;
+    context.lineWidth = SQUARE.edge * unit;
+    context.lineJoin = "miter";
+    square(0, 0);
+    context.stroke();
   },
 };

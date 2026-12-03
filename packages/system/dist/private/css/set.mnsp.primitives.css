@@ -397,10 +397,14 @@
     --set-primitive-typography-line-height-900: 1.714286;
     --set-primitive-typography-measure-default: 35.25;
     --set-primitive-typography-measure-sm: 31.75;
+    --set-primitive-typography-metric-mono-ascent: 0.956;
     --set-primitive-typography-metric-mono-cap-balance: 0.031;
+    --set-primitive-typography-metric-mono-cap-height: 0.68;
     --set-primitive-typography-metric-mono-cell-height: 1.2;
     --set-primitive-typography-metric-mono-cell-width: 0.6;
     --set-primitive-typography-metric-mono-cell-width-condensed: 0.45;
+    --set-primitive-typography-metric-mono-descender: 0.215;
+    --set-primitive-typography-metric-mono-overshoot: 0.01;
     --set-primitive-typography-metric-mono-side-bearing-pair: 0.17;
     --set-primitive-typography-metric-mono-side-bearing-single: 0.085;
     --set-primitive-typography-type-step-100-font-size: 0.875rem;

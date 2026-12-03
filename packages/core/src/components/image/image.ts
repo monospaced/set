@@ -285,6 +285,30 @@ export function buildSetImage({
   const withStillScheme = (url: string, scheme?: SetImageScheme): string =>
     scheme ? `${url}#${scheme}` : url;
 
+  // A media list matches when any of its queries does, so each query takes
+  // the condition. Only top-level commas split the list.
+  const withMotionCondition = (condition: string, media?: string): string => {
+    if (!media) return condition;
+    const queries: string[] = [];
+    let depth = 0;
+    let start = 0;
+    for (let index = 0; index < media.length; index += 1) {
+      const character = media[index];
+      if (character === "(") depth += 1;
+      else if (character === ")") depth -= 1;
+      else if (character === "," && depth === 0) {
+        queries.push(media.slice(start, index));
+        start = index + 1;
+      }
+    }
+    queries.push(media.slice(start));
+    return queries
+      .map((query) => query.trim())
+      .filter(Boolean)
+      .map((query) => `${condition} and ${query}`)
+      .join(", ");
+  };
+
   // Stills are placed first: `<picture>` uses the first matching source, so
   // under reduced motion the browser downloads only the still.
   const buildAnimatedMediaNode = (scheme?: SetImageScheme): SetNode => {
@@ -295,9 +319,7 @@ export function buildSetImage({
         tag: "source",
         attrs: {
           height: source.height ? String(source.height) : undefined,
-          media: source.media
-            ? `${reducedMotion} and ${source.media}`
-            : reducedMotion,
+          media: withMotionCondition(reducedMotion, source.media),
           srcset: withStillScheme(source.stillSrc as string, scheme),
           width: source.width ? String(source.width) : undefined,
         },
@@ -373,9 +395,7 @@ export function buildSetImage({
           tag: "source",
           attrs: {
             height: source.height ? String(source.height) : undefined,
-            media: source.media
-              ? `${noPreference} and ${source.media}`
-              : noPreference,
+            media: withMotionCondition(noPreference, source.media),
             sizes: source.sizes,
             srcset: substituteScheme(source.leadSrc, scheme),
             type: source.type,

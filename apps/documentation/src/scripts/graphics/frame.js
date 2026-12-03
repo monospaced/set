@@ -58,3 +58,20 @@ export const inTheme = (canvas, theme, token) => {
   probe.remove();
   return color;
 };
+
+/**
+ * The cyan the graphics set on a ground: the brand cyan on a light one, the
+ * pale supporting cyan on a dark one, both the light theme's.
+ *
+ * @param canvas - The drawing's canvas.
+ * @param colors - The harness's palette, whose cyan stands in if the token
+ *   doesn't resolve.
+ * @param dark - Whether the ground is dark.
+ * @returns The color as CSS.
+ */
+export const cyanOn = (canvas, colors, dark) =>
+  inTheme(
+    canvas,
+    "light",
+    dark ? "--set-color-brand-support" : "--set-color-brand-primary",
+  ) ?? colors.cyan;

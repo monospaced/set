@@ -104,8 +104,8 @@ How each page or screen uses the grid and space: where the emphasis goes, how th
   _One treatment makes every brand image look rendered on the same display. Our own photos, never stock._
 - Graphics, from a mark, chart, diagram or ornament to a poster-scale composition, are drawn from the system's materials: type, glyphs, cells, dithers, color, lines and simple shapes. Drawn graphics are the second route to brand imagery, alongside the treated photograph.  
   _Early screens, print graphic design and early computer art made pictures from these same materials, so drawn graphics carry the brand's lineage._
-- Crop with intent: tight and cut by the edge beats the whole thing centred. Images doing the same job share a ratio and treatment.  
-  _Swiss practice. Scale and crop make an image active, and consistency lets difference mean something._
+- Images doing the same job share a ratio and treatment.  
+  _Consistency lets difference mean something._
 - Shading is made of square pixels, never smooth blends: two colors in an ordered pattern, with pixels big enough to see. No gradients, blurs or glows.  
   _Graphics mode: how early screens made tone._
 - Halftones and overprinting interrupt: a print moment among the square pixels, not the base.  

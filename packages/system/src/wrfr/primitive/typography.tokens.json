@@ -359,8 +359,14 @@
   "metric": {
     "$type": "number",
     "mono": {
+      "ascent": {
+        "$value": 0.95
+      },
       "capBalance": {
         "$value": 0
+      },
+      "capHeight": {
+        "$value": 0.7
       },
       "cell": {
         "height": {
@@ -372,6 +378,12 @@
         "widthCondensed": {
           "$value": 0.6
         }
+      },
+      "descender": {
+        "$value": 0.2
+      },
+      "overshoot": {
+        "$value": 0.02
       },
       "sideBearing": {
         "pair": {

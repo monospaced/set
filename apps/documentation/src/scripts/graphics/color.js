@@ -9,9 +9,8 @@
  * brand ink and its support, dealt cell by cell in an ordered pattern: the
  * lighter of the pair where the light falls, the darker in shadow, and
  * every step between them made of the two. One light, from the top left,
- * in either theme. The grid fills the frame's margins, on Set's subtle
- * background: cyan their full height and on the left margin, yellow on the
- * right one.
+ * in either theme. The grid sits centred in the frame's margins, on Set's
+ * subtle background, scaled to a share of the space between them.
  */
 import { getSetBayerMatrix } from "/assets/set-core.js";
 
@@ -20,6 +19,8 @@ import { ground, inset } from "./frame.js";
 // The grid, in the margins' own proportion.
 const COLUMNS = 201;
 const ROWS = 108;
+// The grid's size, as a share of the largest that fits in the margins.
+const SIZE = 0.875;
 
 // The recession: each sphere behind the last smaller by the ratio, and so
 // its distance and its overlap too, the first overlap in cells.
@@ -77,8 +78,8 @@ export default {
   draw({ colors, context, height, state, width }) {
     const rgb = (name) => colors.rgb[name].map((value) => value * 255);
     const box = inset(width, height);
-    const scale = Math.min(box.width / COLUMNS, box.height / ROWS);
-    const left = box.x;
+    const scale = Math.min(box.width / COLUMNS, box.height / ROWS) * SIZE;
+    const left = box.x + (box.width - COLUMNS * scale) / 2;
     const top = box.y + (box.height - ROWS * scale) / 2;
 
     ground(context, colors, width, height);

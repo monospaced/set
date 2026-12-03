@@ -646,6 +646,56 @@ describe("renderSetImage", () => {
     expect(pictures[3]?.getAttribute("data-layer")).toBe("lead");
   });
 
+  it("gates every query in a source's media list to the motion preference", () => {
+    const media =
+      "(orientation: landscape) and (min-width: 60em), (orientation: landscape) and (min-resolution: 2dppx), (aspect-ratio: 16 / 9)";
+    const root = mountImage(
+      renderSetImage({
+        leadSrc: "https://cdn/load-scan--3x2.webp",
+        src: "https://cdn/scan--3x2.webp",
+        sources: [
+          {
+            media,
+            srcSet: "https://cdn/scan--16x9.webp",
+            leadSrc: "https://cdn/load-scan--16x9.webp",
+            stillSrc: "https://cdn/16x9--adaptive.svg",
+          },
+        ],
+        stillSrc: "https://cdn/3x2--adaptive.svg",
+      }),
+    );
+    const base = root.querySelector("picture:not([data-layer])");
+    const sources = base?.querySelectorAll("source");
+    expect(sources?.[0]?.getAttribute("media")).toBe(
+      "(prefers-reduced-motion: reduce) and (orientation: landscape) and (min-width: 60em), (prefers-reduced-motion: reduce) and (orientation: landscape) and (min-resolution: 2dppx), (prefers-reduced-motion: reduce) and (aspect-ratio: 16 / 9)",
+    );
+    expect(sources?.[2]?.getAttribute("media")).toBe(media);
+
+    const lead = root.querySelector('picture[data-layer="lead"]');
+    expect(lead?.querySelector("source")?.getAttribute("media")).toBe(
+      "(prefers-reduced-motion: no-preference) and (orientation: landscape) and (min-width: 60em), (prefers-reduced-motion: no-preference) and (orientation: landscape) and (min-resolution: 2dppx), (prefers-reduced-motion: no-preference) and (aspect-ratio: 16 / 9)",
+    );
+  });
+
+  it("keeps commas inside a query's parentheses within that query", () => {
+    const root = mountImage(
+      renderSetImage({
+        src: "https://cdn/scan.webp",
+        sources: [
+          {
+            media: "(min-width: 64em) and ((orientation: landscape), (hover))",
+            srcSet: "https://cdn/wide.webp",
+            stillSrc: "https://cdn/wide-still.svg",
+          },
+        ],
+        stillSrc: "https://cdn/still.svg",
+      }),
+    );
+    expect(root.querySelector("picture source")?.getAttribute("media")).toBe(
+      "(prefers-reduced-motion: reduce) and (min-width: 64em) and ((orientation: landscape), (hover))",
+    );
+  });
+
   it("art-directs the base and lead from per-source srcSet and leadSrc", () => {
     const root = mountImage(
       renderSetImage({

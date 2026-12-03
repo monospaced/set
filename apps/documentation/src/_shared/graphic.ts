@@ -14,6 +14,7 @@ export type DocsGraphic =
   | "breakpoint"
   | "built"
   | "color"
+  | "components"
   | "design"
   | "develop"
   | "effect"
@@ -21,6 +22,7 @@ export type DocsGraphic =
   | "layout"
   | "motion"
   | "radius"
+  | "skills"
   | "spacing"
   | "typography";
 
@@ -36,10 +38,12 @@ const GRAPHIC_LABELS: Record<DocsGraphic, string> = {
     "A stack of three screens, one on another: cyan at the back, a grey grain in the middle, and at the front a page in the opposite shade to the rest, with a heading bar and a cyan disc.",
   color:
     "Three dithered spheres in cyan, magenta and yellow, receding like planets.",
+  components:
+    "Three microchips with grey pins on a circuit board, joined by cyan traces that turn at right angles and run off the edges to round pads.",
   design:
-    "A poster: the word Principles set heavy and narrow across the top, a line of small type beneath, and a cyan dithered disc rising from the bottom edge.",
+    "A translucent cyan set square standing on a ruler, pencil lines on the paper showing through it and a fresh line drawn along its long edge.",
   develop:
-    "Lines of code drawn as blocks on a grid of character cells, indented by their nesting.",
+    "Lines of code drawn as blocks on a grid of character cells, indented by their nesting, the names among them in cyan.",
   effect:
     "A large square lifted off the page, its soft shadow drawn as a dither.",
   imagery: "A sun setting over water, drawn in a two-level dither.",
@@ -47,6 +51,8 @@ const GRAPHIC_LABELS: Record<DocsGraphic, string> = {
   motion:
     "Blocks stepping back and forth across a grid of dots on an ease-in-out curve.",
   radius: "Two vast rounded squares, one corner of each in view.",
+  skills:
+    "A stack of punched computer cards, an ink one on top of two cyan ones, its rectangular holes showing the cyan through them.",
   spacing:
     "One square repeated on a grid, the gaps growing through Set's spacing scale toward the centre.",
   typography:
@@ -94,18 +100,33 @@ const surfaceAttributes = (graphic: DocsGraphic): string => {
   return ` data-set-surface="${context.surface}"${theme}`;
 };
 
+export const isDocsGraphic = (name: string): name is DocsGraphic =>
+  Object.hasOwn(GRAPHIC_LABELS, name);
+
+/** The harness's script: a module, so it runs once however many graphics a page has. */
+export const GRAPHICS_SCRIPT = `<script type="module" src="/assets/scripts/graphics.js"></script>`;
+
+const renderFrame = (graphic: DocsGraphic, attributes: string): string =>
+  `<div class="docs-graphic" data-graphic="${graphic}" ${attributes}>
+    <canvas${surfaceAttributes(graphic)}></canvas>${GRAPHIC_LAYERS[graphic]?.() ?? ""}
+  </div>`;
+
 /**
  * A 16:9 poster drawn in canvas or WebGL by the page's script: one image to
  * assistive tech, with its label. Without scripting, a divider stands in
- * rather than an empty frame. Carries the harness's script, which the
- * browser runs once however many graphics a page has.
+ * rather than an empty frame.
  */
 export const renderGraphic = (graphic: DocsGraphic): string =>
-  `<div class="docs-graphic" data-graphic="${graphic}" role="img" aria-label="${escapeHtml(GRAPHIC_LABELS[graphic])}">
-    <canvas${surfaceAttributes(graphic)}></canvas>${GRAPHIC_LAYERS[graphic]?.() ?? ""}
-  </div>
+  `${renderFrame(graphic, `role="img" aria-label="${escapeHtml(GRAPHIC_LABELS[graphic])}"`)}
   <noscript>
     <style>.docs-graphic { display: none; }</style>
     ${renderSetDivider({ tone: "brand" })}
   </noscript>
-  <script type="module" src="/assets/scripts/graphics.js"></script>`;
+  ${GRAPHICS_SCRIPT}`;
+
+/**
+ * A graphic inside the link to its page, hidden from assistive tech, which
+ * reads the link. The page adds `GRAPHICS_SCRIPT` once.
+ */
+export const renderGraphicThumbnail = (graphic: DocsGraphic): string =>
+  renderFrame(graphic, `aria-hidden="true"`);

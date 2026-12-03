@@ -1,21 +1,88 @@
 import {
-  renderSetBox,
+  escapeHtml,
   renderSetContainer,
   renderSetGrid,
   renderSetGridItem,
-  renderSetHeading,
-  renderSetImage,
-  renderSetText,
+  renderSetPoster,
+  renderSetPosterImage,
 } from "@monospaced/set-core";
 
+import type { NavData, NavItem } from "./_data/nav";
 import type { SiteData } from "./_data/site";
+import {
+  type DocsGraphic,
+  GRAPHICS_SCRIPT,
+  isDocsGraphic,
+  renderGraphicThumbnail,
+} from "./_shared/graphic";
 
 const HERO =
   "https://res.cloudinary.com/monospaced/image/upload/2022-08-27_20.06.48--cyan";
 
 interface PageData {
+  nav: NavData;
   site: SiteData;
 }
+
+const crop = (name: string, width: number, height: number, media: string) => ({
+  height,
+  media,
+  srcSet: `${HERO}--${name}--load--{scheme}.webp`,
+  stillSrc: `${HERO}--${name}--adaptive.svg`,
+  width,
+});
+
+const atLeast = (orientation: string, width: string, height: string) =>
+  `(orientation: ${orientation}) and ((min-width: ${width}) or (min-height: ${height}))`;
+
+// The 3:2 crop on a landscape screen, the 4:5 on a portrait one, each the
+// smallest that covers the poster without scaling up, so the dots stay
+// within a CSS pixel or so. A crop takes over once the poster outgrows the
+// next one down, so its breakpoints are that crop's size plus the 48px
+// header and, from 68em, the 320px sidebar.
+const poster = renderSetPosterImage({
+  adaptive: true,
+  sources: [
+    crop("3x2--2560", 2560, 1706, atLeast("landscape", "140em", "83em")),
+    crop("3x2--1920", 1920, 1280, atLeast("landscape", "100em", "56.375em")),
+    crop("3x2", 1280, 854, atLeast("landscape", "60em", "43em")),
+    crop("3x2--960", 960, 640, "(orientation: landscape)"),
+    crop("4x5--1920", 1920, 2400, atLeast("portrait", "100em", "103em")),
+    crop("4x5", 1280, 1600, atLeast("portrait", "60em", "78em")),
+    crop("4x5--960", 960, 1200, atLeast("portrait", "40em", "53em")),
+  ],
+  src: `${HERO}--4x5--640--load--{scheme}.webp`,
+  stillSrc: `${HERO}--4x5--640--adaptive.svg`,
+});
+
+const GRAPHIC_ALIASES: Record<string, DocsGraphic> = {
+  "built-with-set": "built",
+  set: "skills",
+  storybook: "components",
+};
+
+const graphicFor = (href: string): DocsGraphic => {
+  const slug = href.replaceAll("/", "");
+  const graphic = GRAPHIC_ALIASES[slug] ?? slug;
+  if (!isDocsGraphic(graphic)) {
+    throw new Error(`No graphic for the homepage's ${href} plate.`);
+  }
+  return graphic;
+};
+
+const renderPlate = ({ href, label }: NavItem, level: 2 | 3): string =>
+  `<a class="docs-home-plate" href="${href}">
+    ${renderGraphicThumbnail(graphicFor(href))}
+    <h${level} class="title">${label}</h${level}>
+  </a>`;
+
+const largePlate = (item: NavItem): string =>
+  renderSetGridItem({
+    colSpan: 6,
+    colSpanNarrow: 6,
+    colSpanWide: 6,
+    children: renderPlate(item, 2),
+  });
 
 export default class Index {
   data() {
@@ -27,99 +94,91 @@ export default class Index {
   }
 
   render(data: PageData): string {
-    const { site } = data;
-    return [
-      renderSetImage({
-        adaptive: true,
-        fit: "cover",
-        height: 450,
-        priority: true,
-        sources: [
-          {
-            height: 1096,
-            media: "(min-width: 100em)",
-            srcSet: `${HERO}--21x9--2560--load--{scheme}.webp`,
-            stillSrc: `${HERO}--21x9--2560--adaptive.svg`,
-            width: 2560,
-          },
-          {
-            height: 548,
-            media: "(min-width: 58em)",
-            srcSet: `${HERO}--21x9--load--{scheme}.webp`,
-            stillSrc: `${HERO}--21x9--adaptive.svg`,
-            width: 1280,
-          },
-          {
-            height: 720,
-            media: "(min-width: 46em)",
-            srcSet: `${HERO}--16x9--load--{scheme}.webp`,
-            stillSrc: `${HERO}--16x9--adaptive.svg`,
-            width: 1280,
-          },
-          {
-            height: 854,
-            media: "(min-width: 40em)",
-            srcSet: `${HERO}--3x2--load--{scheme}.webp`,
-            stillSrc: `${HERO}--3x2--adaptive.svg`,
-            width: 1280,
-          },
-          {
-            height: 427,
-            media: "(min-width: 35em)",
-            srcSet: `${HERO}--3x2--640--load--{scheme}.webp`,
-            stillSrc: `${HERO}--3x2--640--adaptive.svg`,
-            width: 640,
-          },
-          {
-            height: 640,
-            media: "(min-width: 25em)",
-            srcSet: `${HERO}--1x1--640--load--{scheme}.webp`,
-            stillSrc: `${HERO}--1x1--640--adaptive.svg`,
-            width: 640,
-          },
-          {
-            height: 640,
-            media: "(min-width: 20em)",
-            srcSet: `${HERO}--4x5--640--load--{scheme}.webp`,
-            stillSrc: `${HERO}--4x5--640--adaptive.svg`,
-            width: 800,
-          },
-        ],
-        src: `${HERO}--4x5--640--load--{scheme}.webp`,
-        stillSrc: `${HERO}--4x5--640--adaptive.svg`,
-      }),
-      renderSetBox({
-        paddingBlock: "lg",
-        paddingInline: "none",
-        children: renderSetContainer({
-          maxInlineSize: "none",
-          children: renderSetGrid({
+    const { nav, site } = data;
+    const links = nav.sidebar.flatMap((entry) =>
+      "items" in entry ? [] : [entry],
+    );
+    const groups = nav.sidebar.flatMap((entry) =>
+      "items" in entry ? [entry] : [],
+    );
+    const foundations = groups.find((group) => group.label === "Foundations");
+    // A one-page group is shown as itself, titled by the group.
+    const singles = groups
+      .filter((group) => group !== foundations)
+      .map((group) => ({ href: group.items[0].href, label: group.label }));
+
+    const hero = renderSetPoster({
+      media: poster,
+      children: renderSetContainer({
+        maxInlineSize: "none",
+        // The strapline beside "Set", or below the title where there's no
+        // room.
+        children: `<div class="docs-home-hero">
+          ${renderSetGrid({
             children: [
               renderSetGridItem({
-                colSpan: 5,
-                colStart: 2,
-                children: renderSetHeading({
-                  level: 1,
-                  responsive: true,
-                  size: "lg",
-                  children: site.title,
-                }),
+                colSpan: 12,
+                colSpanNarrow: 12,
+                colSpanWide: 12,
+                colStart: 1,
+                colStartNarrow: 1,
+                colStartWide: 1,
+                rowStart: 1,
+                rowStartNarrow: 1,
+                rowStartWide: 1,
+                children: `<div class="docs-home-title">
+                  <h1>Set <span>System</span></h1>
+                </div>`,
               }),
               renderSetGridItem({
                 colSpan: 5,
-                colStart: 7,
-                children: renderSetText({
-                  as: "p",
-                  children: site.description,
-                  linkVisited: false,
-                  responsive: true,
-                  size: "lg",
-                }),
+                colSpanNarrow: 8,
+                colSpanWide: 5,
+                colStart: 8,
+                colStartNarrow: 5,
+                colStartWide: 8,
+                rowStart: 1,
+                rowStartNarrow: 2,
+                rowStartWide: 1,
+                // Not Text, which can't take its fluid size.
+                children: `<div class="docs-home-strapline">
+                  <p class="text">${escapeHtml(site.description)}</p>
+                </div>`,
               }),
             ].join(""),
-          }),
-        }),
+          })}
+        </div>`,
       }),
-    ].join("");
+    });
+
+    // Foundations three across, the rest two. The group's heading is only in
+    // the outline, ahead of its first page, so the grid holds graphics alone.
+    const foundationPlates = (foundations?.items ?? []).map((item, index) =>
+      renderSetGridItem({
+        colSpan: 4,
+        colSpanNarrow: 4,
+        colSpanWide: 4,
+        children: `${
+          index === 0
+            ? `<h2 class="visually-hidden">${foundations?.label}</h2>`
+            : ""
+        }${renderPlate(item, 3)}`,
+      }),
+    );
+
+    return `${hero}
+      ${renderSetContainer({
+        maxInlineSize: "none",
+        children: `<div class="docs-home-index">
+          ${renderSetGrid({
+            children: [
+              ...links.map(largePlate),
+              ...foundationPlates,
+              ...singles.map(largePlate),
+            ].join(""),
+          })}
+        </div>`,
+      })}
+      ${GRAPHICS_SCRIPT}`;
   }
 }

@@ -243,13 +243,16 @@ const proseRows = (infos: TokenInfo[]): FoundationsRow[] => [
   { entries: infos.map(toEntry), preview: renderProseLinkPreview() },
 ];
 
-// Metric is one combined row: a single character-cell diagram. The outlined
-// box is the cell (width × height); the shaded strips inside each edge are the
-// per-side sidebearing (both together = the pair); the shaded strip below is
-// the cap balance. Scaled up via font-size so the em-based tokens read.
+// Metric is two diagrams. The cell: the outline is the cell, the strips
+// inside each edge the sidebearings, and the strip below the cap balance.
+// The vertical: lines at the cap height, baseline and descender, and the
+// strips beyond the first two the overshoot.
+const isVerticalMetric = (info: TokenInfo): boolean =>
+  /\.(ascent|cap-height|descender|overshoot)$/.test(info.name);
+
 const metricRows = (infos: TokenInfo[]): FoundationsRow[] => [
   {
-    entries: infos.map(toEntry),
+    entries: infos.filter((info) => !isVerticalMetric(info)).map(toEntry),
     preview: `<div class="preview">
       <div class="metric-cell">
         <div class="metric-cell-box">
@@ -258,6 +261,19 @@ const metricRows = (infos: TokenInfo[]): FoundationsRow[] => [
           <span class="metric-side" data-edge="end"></span>
         </div>
         <span class="metric-cap"></span>
+      </div>
+    </div>`,
+  },
+  {
+    entries: infos.filter(isVerticalMetric).map(toEntry),
+    preview: `<div class="preview">
+      <div class="metric-lines">
+        <span class="metric-overshoot" data-edge="cap"></span>
+        <span class="metric-overshoot" data-edge="baseline"></span>
+        <span class="metric-line" data-line="cap"></span>
+        <span class="metric-line" data-line="baseline"></span>
+        <span class="metric-line" data-line="descender"></span>
+        <span class="metric-glyph">HOp</span>
       </div>
     </div>`,
   },

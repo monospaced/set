@@ -1315,9 +1315,17 @@
       "layer": "primitive",
       "$value": 31.75
     },
+    "primitive.typography.metric.mono.ascent": {
+      "layer": "primitive",
+      "$value": 0.95
+    },
     "primitive.typography.metric.mono.cap-balance": {
       "layer": "primitive",
       "$value": 0
+    },
+    "primitive.typography.metric.mono.cap-height": {
+      "layer": "primitive",
+      "$value": 0.7
     },
     "primitive.typography.metric.mono.cell.height": {
       "layer": "primitive",
@@ -1330,6 +1338,14 @@
     "primitive.typography.metric.mono.cell.width-condensed": {
       "layer": "primitive",
       "$value": 0.6
+    },
+    "primitive.typography.metric.mono.descender": {
+      "layer": "primitive",
+      "$value": 0.2
+    },
+    "primitive.typography.metric.mono.overshoot": {
+      "layer": "primitive",
+      "$value": 0.02
     },
     "primitive.typography.metric.mono.side-bearing.pair": {
       "layer": "primitive",
@@ -3532,11 +3548,23 @@
       "layer": "semantic",
       "$value": 35.25
     },
+    "typography.metric.default.ascent": {
+      "layer": "semantic",
+      "$type": "number",
+      "$description": "",
+      "$value": 0.95
+    },
     "typography.metric.default.cap-balance": {
       "layer": "semantic",
       "$type": "number",
       "$description": "",
       "$value": 0
+    },
+    "typography.metric.default.cap-height": {
+      "layer": "semantic",
+      "$type": "number",
+      "$description": "",
+      "$value": 0.7
     },
     "typography.metric.default.cell.height": {
       "layer": "semantic",
@@ -3554,6 +3582,18 @@
       "layer": "semantic",
       "$type": "number",
       "$value": 0.6
+    },
+    "typography.metric.default.descender": {
+      "layer": "semantic",
+      "$type": "number",
+      "$description": "",
+      "$value": 0.2
+    },
+    "typography.metric.default.overshoot": {
+      "layer": "semantic",
+      "$type": "number",
+      "$description": "",
+      "$value": 0.02
     },
     "typography.metric.default.side-bearing.pair": {
       "layer": "semantic",
