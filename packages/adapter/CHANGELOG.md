@@ -1,5 +1,16 @@
 # @monospaced/set-adapter
 
+## 0.27.0
+
+### Patch Changes
+
+- 00fadcd: The published types resolve under TypeScript's `node16` and `nodenext` module resolution. The adapter emits the React wrappers with `.js` extensions on their relative imports, so the exports no longer turn into `any` there, and the type build uses `NodeNext`, so a missing extension fails it.
+- Updated dependencies [44d330f]
+- Updated dependencies [00fadcd]
+- Updated dependencies [aac969b]
+- Updated dependencies [00fadcd]
+  - @monospaced/set-core@0.27.0
+
 ## 0.26.0
 
 ### Patch Changes

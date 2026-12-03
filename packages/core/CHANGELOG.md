@@ -1,5 +1,19 @@
 # @monospaced/set-core
 
+## 0.27.0
+
+### Minor Changes
+
+- aac969b: Runtime helpers for graphics drawn in canvas, which can't read CSS custom properties. `resolveSetColor`, `resolveSetTime`, `resolveSetLength`, `resolveSetEasing` and `resolveSetString` resolve a token as it applies at an element, through computed style, so the brand, theme, surface, locked content theme and OS scheme all count. Colors come back as sRGB channels and a canvas-ready string, and easings as a progress function, following `cubic-bezier()`, `steps()` and the CSS keywords. `watchSetTokens` calls back, at most once a frame, when any of those changes on the element or an ancestor, or forced colors does. `getSetBayerMatrix`, `getSetDitherCells`, `createSetDitherPattern` and `fillSetDither` draw ordered dither in whole cells, at 2 × 2, 4 × 4 or 8 × 8. `sizeSetCanvas` keeps a canvas's pixel buffer at the device pixels it covers, so cells stay whole without `image-rendering: pixelated`. `runSetFrames` steps a moving graphic once per frame period from its designed still, pausing off screen and while the page is hidden, and holding the still under reduced motion. The Lightswitch reads the OS theme through the same shared logic.
+- 00fadcd: ES modules only, on Node 22.12 or later. Core and React no longer ship a CommonJS build: `require` loads the ES module directly, as Node does from 22.12, so a CommonJS project still works, and its types now match what loads. All four packages export under `default` rather than `import`, so `require` can resolve them, and declare the Node floor in `engines`.
+
+### Patch Changes
+
+- 44d330f: Image's animated sources now gate every query in a `media` list to the motion preference, not just the first. Before, a source with a comma-separated `media`, such as `(orientation: landscape) and (min-width: 60em), (orientation: landscape) and (min-height: 43em)`, had its reduced-motion still match without reduced motion from the second query on, so the still showed in place of the animation.
+- 00fadcd: The published types resolve under TypeScript's `node16` and `nodenext` module resolution. Every relative import in `dist/*.d.ts` now carries its `.js` extension, so the exports no longer turn into `any` there, and the declarations no longer import `./styles.css`. The type build uses `NodeNext`, so a missing extension fails it.
+- Updated dependencies [00fadcd]
+  - @monospaced/set-icons@0.27.0
+
 ## 0.26.0
 
 ### Minor Changes
