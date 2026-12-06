@@ -134,6 +134,23 @@ describe("renderSetPosterImage", () => {
     expect(img?.getAttribute("srcset")).toBe("/image.jpg 1x, /image-2x.jpg 2x");
   });
 
+  it("sequences a leadSrc ahead of an animated src", () => {
+    const root = mountPoster(
+      renderSetPoster({
+        media: renderSetPosterImage({
+          leadSrc: "/load.webp",
+          src: "/loop.webp",
+          stillSrc: "/still.svg",
+        }),
+      }),
+    );
+    const wrapper = root.querySelector(".image-wrapper .set-image");
+    const lead = wrapper?.querySelector('[data-layer="lead"]');
+
+    expect(wrapper?.hasAttribute("data-sequenced")).toBe(true);
+    expect(lead?.innerHTML).toContain("/load.webp");
+  });
+
   it("renders adaptive media as paired scheme variants", () => {
     const root = mountPoster(
       renderSetPoster({
