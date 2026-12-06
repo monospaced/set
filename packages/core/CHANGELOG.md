@@ -1,5 +1,12 @@
 # @monospaced/set-core
 
+## 0.28.1
+
+### Patch Changes
+
+- 98e4375: `renderSetPosterImage` accepts `leadSrc`, so a Poster can sequence a lead into its animated image. It already passed through at runtime, but the type rejected it. Image now throws when a source has a `leadSrc` and there's no top-level one: sequencing only turns on with the top-level `leadSrc`, so a source-only lead was silently ignored.
+- @monospaced/set-icons@0.28.1
+
 ## 0.28.0
 
 ### Minor Changes

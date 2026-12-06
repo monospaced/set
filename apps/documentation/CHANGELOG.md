@@ -1,5 +1,16 @@
 # @monospaced/set-documentation
 
+## 0.28.1
+
+### Patch Changes
+
+- Updated dependencies [98e4375]
+  - @monospaced/set-core@0.28.1
+  - @monospaced/set-assets@0.28.1
+  - @monospaced/set-markdown@0.28.1
+  - @monospaced/set-skills@0.28.1
+  - @monospaced/set-tokens@0.28.1
+
 ## 0.28.0
 
 ### Patch Changes
