@@ -733,6 +733,26 @@ describe("renderSetImage", () => {
     ).toThrow("leadSrc requires a stillSrc.");
   });
 
+  it("throws when a source leadSrc is set without a top-level leadSrc", () => {
+    expect(() =>
+      renderSetImage({
+        src: "https://cdn/scan.webp",
+        sources: [
+          {
+            leadSrc: "https://cdn/load-scan--16x9.webp",
+            media: "(min-width: 64em)",
+            srcSet: "https://cdn/scan--16x9.webp",
+          },
+          {
+            leadSrc: "https://cdn/load-scan.webp",
+            srcSet: "https://cdn/scan.webp",
+          },
+        ],
+        stillSrc: "https://cdn/still.svg",
+      }),
+    ).toThrow("sources leadSrc requires a top-level leadSrc.");
+  });
+
   it("art-directs a non-adaptive animated image", () => {
     const root = mountImage(
       renderSetImage({

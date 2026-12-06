@@ -30,7 +30,8 @@ export interface SetImageSource {
    */
   srcSet: string;
   /**
-   * Intro overlay for this source in an `animated` sequence.
+   * Intro overlay for this source in an `animated` sequence. Requires the
+   * top-level `leadSrc`, which turns sequencing on.
    */
   leadSrc?: string;
   /**
@@ -173,6 +174,13 @@ export function buildSetImage({
 
   if (!animated && hasLeadSrc) {
     throw new Error("leadSrc requires a stillSrc.");
+  }
+
+  if (
+    !normalizedLeadSrc &&
+    normalizedSources.some((source) => source.leadSrc)
+  ) {
+    throw new Error("sources leadSrc requires a top-level leadSrc.");
   }
 
   if (!animated && normalizedSources.some((source) => source.stillSrc)) {
@@ -654,7 +662,7 @@ export const SET_IMAGE_SPEC: SetComponentSpec = {
           },
           leadSrc: {
             description:
-              "Intro overlay for this source in an animated sequence.",
+              "Intro overlay for this source in an animated sequence. Requires the top-level `leadSrc`, which turns sequencing on.",
             type: { kind: "string" },
           },
           stillSrc: {

@@ -31,6 +31,7 @@ const meta = {
     // not to Poster itself.
     adaptive: { ...imageArgTypes.adaptive, ...mediaCategory, control: false },
     gravity: { ...imageArgTypes.gravity, ...mediaCategory },
+    leadSrc: { ...imageArgTypes.leadSrc, ...mediaCategory, control: false },
     sizes: { ...imageArgTypes.sizes, ...mediaCategory },
     src: { ...imageArgTypes.src, ...mediaCategory },
     srcSet: { ...imageArgTypes.srcSet, ...mediaCategory },
@@ -139,6 +140,7 @@ export const AnimatedAdaptive = {
     children,
     gravity,
     id,
+    leadSrc,
     sizes,
     sources,
     src,
@@ -152,6 +154,7 @@ export const AnimatedAdaptive = {
       media: renderSetPosterImage({
         adaptive: true,
         gravity,
+        leadSrc,
         sizes,
         sources,
         src,

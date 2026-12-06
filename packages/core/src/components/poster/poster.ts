@@ -37,6 +37,8 @@ export interface SetPosterImageProps {
   adaptive?: boolean;
   /** Focal gravity for the cover crop. @default "C" */
   gravity?: SetImageGravity;
+  /** Intro overlay that plays once, then reveals `src`. Requires `stillSrc`. */
+  leadSrc?: string;
   /** HTML `sizes` attribute. */
   sizes?: string;
   /** Responsive source-set definitions for `<picture>`. */
