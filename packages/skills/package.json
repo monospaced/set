@@ -1,6 +1,6 @@
 {
   "name": "@monospaced/set-skills",
-  "version": "0.27.0",
+  "version": "0.28.0",
   "description": "Markdown guardrails for AI coding agents (and humans) building sites and apps with Set: the set skill, a skill for each mode, and DESIGN.md.",
   "repository": {
     "type": "git",

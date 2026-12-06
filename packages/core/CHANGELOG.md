@@ -1,5 +1,16 @@
 # @monospaced/set-core
 
+## 0.28.0
+
+### Minor Changes
+
+- dedb166: Add a `pause` icon, a pair of filled bars to go with `play`. It's drawn for Set rather than taken from TDesign, whose pause closes its gap under Set's stroke.
+
+### Patch Changes
+
+- Updated dependencies [dedb166]
+  - @monospaced/set-icons@0.28.0
+
 ## 0.27.0
 
 ### Minor Changes
