@@ -1,5 +1,12 @@
 # @monospaced/set-adapter
 
+## 0.28.0
+
+### Patch Changes
+
+- Updated dependencies [dedb166]
+  - @monospaced/set-core@0.28.0
+
 ## 0.27.0
 
 ### Patch Changes

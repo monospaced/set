@@ -1,5 +1,14 @@
 # @monospaced/set-playground
 
+## 0.28.0
+
+### Patch Changes
+
+- Updated dependencies [dedb166]
+  - @monospaced/set-core@0.28.0
+  - @monospaced/set-react@0.28.0
+  - @monospaced/set-assets@0.28.0
+
 ## 0.27.0
 
 ### Patch Changes
