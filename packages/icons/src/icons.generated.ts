@@ -41,6 +41,7 @@ export const ICON_NAMES = [
   "moon",
   "panel-left",
   "pantone",
+  "pause",
   "play",
   "rectangle",
   "refresh",
@@ -598,6 +599,22 @@ export const ICON_NODES: Record<IconName, IconNode[]> = {
           ],
         },
       ],
+    },
+  ],
+  pause: [
+    {
+      tag: "path",
+      attrs: {
+        d: "M7.5 6.5H9.5V17.5H7.5Z",
+        fill: "currentColor",
+      },
+    },
+    {
+      tag: "path",
+      attrs: {
+        d: "M14.5 6.5H16.5V17.5H14.5Z",
+        fill: "currentColor",
+      },
     },
   ],
   play: [

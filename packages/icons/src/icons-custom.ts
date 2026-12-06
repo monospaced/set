@@ -22,4 +22,16 @@ export const SET_ICON_CUSTOM = {
     },
     { tag: "path", attrs: { d: "M9 3V21", "stroke-linecap": "square" } },
   ],
+  // Filled like TDesign's play, whose own pause loses its gap to the root
+  // stroke; these bars keep a clear one and match play's drawn height.
+  pause: [
+    {
+      tag: "path",
+      attrs: { d: "M7.5 6.5H9.5V17.5H7.5Z", fill: "currentColor" },
+    },
+    {
+      tag: "path",
+      attrs: { d: "M14.5 6.5H16.5V17.5H14.5Z", fill: "currentColor" },
+    },
+  ],
 } satisfies Record<string, IconNode[]>;
