@@ -148,7 +148,7 @@ const colophon = renderSection(
         gap: "sm",
         children: [
           small(
-            `Rendered by <a href="https://www.11ty.dev/">Eleventy</a>. Set in <a href="https://usgraphics.com/products/berkeley-mono">Berkeley Mono</a>. Photographs by <a href="https://scottboyle.uk">Scott Boyle</a>, treated with <a href="https://screen.monospaced.com">Screen</a>.`,
+            `Rendered by <a href="https://www.11ty.dev/">Eleventy</a>. Set in <a href="https://usgraphics.com/products/berkeley-mono">Berkeley Mono</a>. Photographs by Scott Boyle, treated with <a href="https://screen.monospaced.com">Screen</a>.`,
           ),
           small(
             `© ${new Date().getFullYear()} Monospaced. All rights reserved.`,
