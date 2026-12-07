@@ -238,7 +238,7 @@
         }
       }
 
-      &[aria-current="page"] {
+      &[aria-current] {
         position: relative;
 
         &::before {
@@ -263,7 +263,7 @@
     &[data-collapsible="always"]:has(
         .nav > [data-part="expander"] [aria-expanded="true"]
       )
-      .item[aria-current="page"] {
+      .item[aria-current] {
       &::before {
         content: none;
       }
@@ -278,7 +278,7 @@
       &[data-collapsible="belowTablet"]:has(
           .nav > [data-part="expander"] [aria-expanded="true"]
         )
-        .item[aria-current="page"] {
+        .item[aria-current] {
         &::before {
           content: none;
         }
