@@ -5,5 +5,6 @@ export default {
     "**/dist/**",
     "**/storybook-static/**",
     "packages/config/set.catalog.css",
+    "apps/documentation/src/built-with-set/styles/**",
   ],
 };
