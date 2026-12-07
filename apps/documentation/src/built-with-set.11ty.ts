@@ -12,7 +12,11 @@ import {
 } from "@monospaced/set-core";
 import { processMarkdown } from "@monospaced/set-markdown";
 
-import type { BuiltWithSetData, OneShot } from "./_data/built-with-set";
+import type {
+  BuiltWithSetData,
+  OneShot,
+  Production,
+} from "./_data/built-with-set";
 import builtWithSetData from "./_data/built-with-set";
 import { renderGraphic } from "./_shared/graphic";
 
@@ -20,22 +24,53 @@ interface PageData {
   "built-with-set": BuiltWithSetData;
 }
 
-// Each experiment is a figure, as on the Brand page: the screenshot, linking
-// to the page, captioned with how it was made. Screenshots are 16:9 at 1440.
+// Each site is a figure, as on the Brand page: the screenshot, linking to
+// the site, captioned with what it is. Screenshots are 16:9 at 1440.
+const renderShowcase = ({
+  alt,
+  caption,
+  href,
+  src,
+}: {
+  alt: string;
+  caption: string;
+  href: string;
+  src: string;
+}): string =>
+  renderSetFigure({
+    caption,
+    children: `<a href="${href}">${renderSetImage({
+      alt,
+      height: 810,
+      src,
+      width: 1440,
+    })}</a>`,
+  });
+
+const renderProduction = (site: Production): string =>
+  renderShowcase({
+    ...site,
+    caption: `<a href="${site.href}">${site.name}</a>: ${site.description}`,
+  });
+
+// An experiment's caption says how it was made.
 const renderOneShot = (oneShot: OneShot): string => {
   const href = `/built-with-set/${oneShot.slug}/`;
   const note = oneShot.note ? ` (${oneShot.note})` : "";
 
-  return renderSetFigure({
+  return renderShowcase({
+    alt: oneShot.alt,
     caption: `<a href="${href}">${oneShot.name}</a>: agent one-shot in <a href="/set-${oneShot.mode}/">${oneShot.mode} mode</a>${note}, refined by hand.`,
-    children: `<a href="${href}">${renderSetImage({
-      alt: oneShot.alt,
-      height: 810,
-      src: oneShot.src,
-      width: 1440,
-    })}</a>`,
+    href,
+    src: oneShot.src,
   });
 };
+
+const renderShowcases = (figures: string[]): string =>
+  `<div style="max-inline-size: 80rem">${renderSetStack({
+    gap: "xl",
+    children: figures.join(""),
+  })}</div>`;
 
 export default class BuiltWithSet {
   data() {
@@ -49,6 +84,10 @@ export default class BuiltWithSet {
 
   render(data: PageData): string {
     const page = data["built-with-set"];
+    const sections: [body: string, figures: string[]][] = [
+      [page.productionBody, page.production.map(renderProduction)],
+      [page.experimentsBody, page.oneShots.map(renderOneShot)],
+    ];
 
     return renderSetContainer({
       maxInlineSize: "none",
@@ -81,22 +120,29 @@ export default class BuiltWithSet {
                 ].join(""),
               }),
             }),
+            // Sections sit further apart than a heading from its figures,
+            // so each heading groups with what follows it.
             renderSetGridItem({
               colStart: 2,
               colSpan: 10,
-              children: renderSetProse({
-                children: processMarkdown(page.body),
-                hangingPunctuation: "notebook",
-                responsive: true,
-              }),
-            }),
-            renderSetGridItem({
-              colStart: 2,
-              colSpan: 10,
-              children: `<div style="max-inline-size: 80rem">${renderSetStack({
+              children: renderSetStack({
                 gap: "xl",
-                children: page.oneShots.map(renderOneShot).join(""),
-              })}</div>`,
+                children: sections
+                  .map(([body, figures]) =>
+                    renderSetStack({
+                      gap: "md",
+                      children: [
+                        renderSetProse({
+                          children: processMarkdown(body),
+                          hangingPunctuation: "notebook",
+                          responsive: true,
+                        }),
+                        renderShowcases(figures),
+                      ].join(""),
+                    }),
+                  )
+                  .join(""),
+              }),
             }),
           ].join(""),
         }),
