@@ -1,5 +1,12 @@
 # @monospaced/set-react
 
+## 0.28.2
+
+### Patch Changes
+
+- Updated dependencies [751597e]
+  - @monospaced/set-core@0.28.2
+
 ## 0.28.1
 
 ### Patch Changes
