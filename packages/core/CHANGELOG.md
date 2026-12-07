@@ -1,5 +1,12 @@
 # @monospaced/set-core
 
+## 0.28.2
+
+### Patch Changes
+
+- 751597e: Nav marks an item with `current: "true"`, the section you're inside, the same as one with `current: "page"`: the dotted underline, and the `_` in an expanded collapsible list. Both values were emitted, but only `page` was styled.
+- @monospaced/set-icons@0.28.2
+
 ## 0.28.1
 
 ### Patch Changes
