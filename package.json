@@ -63,7 +63,7 @@
     "*.css": "stylelint --fix"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.0.3",
+    "@changesets/cli": "^3.1.0",
     "@eslint/js": "catalog:",
     "@eslint/json": "catalog:",
     "@monospaced/set-config": "workspace:*",
@@ -71,7 +71,7 @@
     "eslint-plugin-storybook": "10.6.6",
     "globals": "catalog:",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.0",
+    "lint-staged": "^17.6.3",
     "prettier": "catalog:",
     "stylelint": "catalog:",
     "typescript-eslint": "catalog:"

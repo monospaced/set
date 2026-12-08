@@ -24,7 +24,7 @@
     "@types/react": "catalog:",
     "@vitest/browser": "catalog:",
     "@vitest/browser-playwright": "catalog:",
-    "browserslist": "^4.26.0",
+    "browserslist": "^4.29.6",
     "lightningcss": "^1.0.0",
     "playwright": "catalog:",
     "prettier": "catalog:",
