@@ -87,7 +87,7 @@ const buildSidebar = (
       paddingBlock: "none",
       paddingInline: "sm",
       children: `<a href="/">
-        ${renderSetHeading({ children: site.title, size: "md" })}
+        ${renderSetHeading({ children: site.name, size: "md" })}
       </a>`,
     }),
     id: "docs-sidebar",
@@ -98,7 +98,7 @@ const buildHeader = (
   site: SiteData,
   currentUrl?: string,
 ): string => {
-  const logo = `<a href="/">${renderSetHeading({ children: site.title, size: "md" })}</a>`;
+  const logo = `<a href="/">${renderSetHeading({ children: site.name, size: "md" })}</a>`;
   const sidebar = buildSidebar(nav, site, currentUrl);
 
   // Page owns the header's background and height and centres its content, so
