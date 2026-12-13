@@ -64,7 +64,7 @@ const TRACES = [
   [pinTop(C, 5), [pinX(C, 5), 17], [66, 17]],
   [pinTop(C, 6), [pinX(C, 6), 19.5], [66, 19.5]],
   [pinBottom(C, 1), [pinX(C, 1), 38]],
-  [pinBottom(C, 6), [pinX(C, 6), 38]],
+  [pinBottom(C, 5), [pinX(C, 5), 38]],
 ];
 
 export default {

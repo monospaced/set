@@ -299,8 +299,6 @@ html {
     margin: 0;
   }
 
-  /* The label shows on hover and focus where a pointer can hover, and
-     always where none can, so touch never gets unlabelled navigation. */
   .docs-home-plate {
     color: var(--set-color-foreground-default);
     display: block;
@@ -325,48 +323,8 @@ html {
     }
 
     @media (any-hover: hover) {
-      .title {
-        opacity: 0;
-      }
-
-      &:focus-visible .title,
       &:hover .title {
-        opacity: 1;
-      }
-
-      /* Hover areas meet halfway across the gaps, so moving between plates
-         never leaves all of them unhovered. Grid's gaps: md between rows,
-         sm between columns until 48em, then md. */
-      &::before {
-        content: "";
-        inset-block: calc(var(--set-layout-grid-gap-md) / -2);
-        inset-inline: calc(var(--set-layout-grid-gap-sm) / -2);
-        position: absolute;
-
-        @media (width >=48em) {
-          inset-inline: calc(var(--set-layout-grid-gap-md) / -2);
-        }
-      }
-
-      /* Promotion by demotion, as Nav's expanded list, in a dark scheme
-         only: there it spotlights the hovered plate, where toward a pale
-         page it reads as a flicker. A wash of the page's background, which
-         the scheme token can switch by theme where opacity can't, at the
-         strength that fades the other plates to the demoted opacity. */
-      &::after {
-        background-color: var(--set-color-background-default);
-        content: "";
-        display: var(--set-effect-display-scheme-dark);
-        inset: 0;
-        opacity: 0;
-        pointer-events: none;
-        position: absolute;
-      }
-
-      .docs-home-index:has(.docs-home-plate:hover) &:not(:hover)::after {
-        opacity: calc(1 - var(--set-effect-opacity-demoted));
-        transition: opacity var(--set-motion-duration-100)
-          var(--set-motion-easing-ease-in);
+        color: var(--set-color-interactive-default);
       }
     }
   }
