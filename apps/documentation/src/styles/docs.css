@@ -299,7 +299,6 @@ html {
     margin: 0;
   }
 
-  /* The label always shows, so the navigation is never unlabelled. */
   .docs-home-plate {
     color: var(--set-color-foreground-default);
     display: block;
@@ -323,7 +322,6 @@ html {
       position: absolute;
     }
 
-    /* Hover sets the label in the interactive color, as a link's text. */
     @media (any-hover: hover) {
       &:hover .title {
         color: var(--set-color-interactive-default);
