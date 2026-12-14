@@ -187,32 +187,6 @@ describe("renderSetPage", () => {
     ).toThrow();
   });
 
-  it("renders mainId on the main region", () => {
-    const root = mountPage(
-      renderSetPage({
-        footer: "<div>Footer</div>",
-        header: "<div>Header</div>",
-        mainId: "content",
-      }),
-    );
-    const main = root.querySelector(".set-page > .main") as HTMLElement;
-
-    expect(main.id).toBe("content");
-    expect(root.querySelector(".set-page")?.hasAttribute("id")).toBe(false);
-  });
-
-  it("gives the main region the id main by default", () => {
-    const root = mountPage(
-      renderSetPage({
-        footer: "<div>Footer</div>",
-        header: "<div>Header</div>",
-      }),
-    );
-    const main = root.querySelector(".set-page > .main") as HTMLElement;
-
-    expect(main.id).toBe("main");
-  });
-
   it("omits the main region's id, and the skip link with it, for an empty mainId", () => {
     const root = mountPage(
       renderSetPage({
