@@ -340,6 +340,7 @@ export const Banner = {
         children: [
           `<a href="#">${renderSetLogo({
             label: "Monospaced",
+            size: "lg",
             variant: "primary",
           })}</a>`,
           renderSetNav({
