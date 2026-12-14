@@ -27,7 +27,7 @@ describe("renderSetPage", () => {
     expect(page.hasAttribute("data-header-border")).toBe(false);
     expect(page.getAttribute("data-header-size")).toBe("md");
     expect(page.hasAttribute("data-header-sticky")).toBe(false);
-    expect(page.firstElementChild?.className).toBe("page-banner");
+    expect(page.children[1]?.className).toBe("page-banner");
     expect(page.querySelector("header")?.textContent).toBe("Header");
     expect(page.querySelector(".main")?.textContent).toBe("Main");
     expect(page.querySelector("footer")?.textContent).toBe("Footer");
@@ -45,7 +45,7 @@ describe("renderSetPage", () => {
     const page = root.querySelector(".set-page") as HTMLElement;
 
     expect(page.querySelector(".main em")?.textContent).toBe("body");
-    expect(page.firstElementChild?.getAttribute("href")).toBe("/banner");
+    expect(page.children[1]?.getAttribute("href")).toBe("/banner");
     expect(page.querySelector("header a")?.getAttribute("href")).toBe(
       "/header",
     );
@@ -77,7 +77,7 @@ describe("renderSetPage", () => {
       }),
     );
 
-    expect(root.querySelector(".set-page")?.firstElementChild?.tagName).toBe(
+    expect(root.querySelector(".set-page")?.children[1]?.tagName).toBe(
       "HEADER",
     );
   });
@@ -183,6 +183,102 @@ describe("renderSetPage", () => {
         footer: "<div>Footer</div>",
         header: "<div>Header</div>",
         id: "not valid",
+      }),
+    ).toThrow();
+  });
+
+  it("renders mainId on the main region", () => {
+    const root = mountPage(
+      renderSetPage({
+        footer: "<div>Footer</div>",
+        header: "<div>Header</div>",
+        mainId: "content",
+      }),
+    );
+    const main = root.querySelector(".set-page > .main") as HTMLElement;
+
+    expect(main.id).toBe("content");
+    expect(root.querySelector(".set-page")?.hasAttribute("id")).toBe(false);
+  });
+
+  it("gives the main region the id main by default", () => {
+    const root = mountPage(
+      renderSetPage({
+        footer: "<div>Footer</div>",
+        header: "<div>Header</div>",
+      }),
+    );
+    const main = root.querySelector(".set-page > .main") as HTMLElement;
+
+    expect(main.id).toBe("main");
+  });
+
+  it("omits the main region's id without a skip link or a mainId", () => {
+    const root = mountPage(
+      renderSetPage({
+        footer: "<div>Footer</div>",
+        header: "<div>Header</div>",
+        skipLink: false,
+      }),
+    );
+    const main = root.querySelector(".set-page > .main") as HTMLElement;
+
+    expect(main.hasAttribute("id")).toBe(false);
+  });
+
+  it("renders a skip link to the main region, first in the page", () => {
+    const root = mountPage(
+      renderSetPage({
+        banner: '<div class="set-banner">Banner</div>',
+        footer: "<div>Footer</div>",
+        header: "<div>Header</div>",
+      }),
+    );
+    const page = root.querySelector(".set-page") as HTMLElement;
+    const link = page.firstElementChild as HTMLAnchorElement;
+
+    expect(link.matches("a.skip-link")).toBe(true);
+    expect(link.getAttribute("href")).toBe("#main");
+    expect(link.getAttribute("data-set-content-theme")).toBe("dark");
+    expect(link.textContent).toBe("Skip to content");
+  });
+
+  it("points the skip link at mainId and takes its text from skipLinkLabel", () => {
+    const root = mountPage(
+      renderSetPage({
+        footer: "<div>Footer</div>",
+        header: "<div>Header</div>",
+        mainId: "content",
+        skipLinkLabel: "Skip <nav>",
+      }),
+    );
+    const link = root.querySelector(".set-page > .skip-link") as HTMLElement;
+
+    expect(link.getAttribute("href")).toBe("#content");
+    expect(link.textContent).toBe("Skip <nav>");
+    expect(link.children).toHaveLength(0);
+  });
+
+  it("omits the skip link when skipLink is false, keeping a mainId", () => {
+    const root = mountPage(
+      renderSetPage({
+        footer: "<div>Footer</div>",
+        header: "<div>Header</div>",
+        mainId: "content",
+        skipLink: false,
+      }),
+    );
+
+    expect(root.querySelector(".skip-link")).toBeNull();
+    expect(root.querySelector(".set-page > .main")?.id).toBe("content");
+  });
+
+  it("throws on a syntactically invalid mainId", () => {
+    expect(() =>
+      renderSetPage({
+        footer: "<div>Footer</div>",
+        header: "<div>Header</div>",
+        mainId: "not valid",
       }),
     ).toThrow();
   });

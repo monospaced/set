@@ -37,6 +37,9 @@ export function Page(props: PageProps): ReturnType<typeof reactify> {
     headerSticky,
     headerSurface,
     id,
+    mainId,
+    skipLink,
+    skipLinkLabel,
     footer,
     ...rest
   } = props;
@@ -58,6 +61,9 @@ export function Page(props: PageProps): ReturnType<typeof reactify> {
     headerSticky,
     headerSurface,
     id,
+    mainId,
+    skipLink,
+    skipLinkLabel,
     footer: SLOT_PAGE_FOOTER as unknown as SetPageProps["footer"],
   });
   return reactify(

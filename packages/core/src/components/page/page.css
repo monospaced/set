@@ -99,6 +99,36 @@
       }
     }
 
+    /* Out of view above the page until it takes focus, then a block of the
+       focus color in the viewport's corner, as tall as the header's reserved
+       block size. The focus ring stays, drawn inside the block in the same
+       color, so it shows where colors are forced. */
+    .skip-link {
+      align-items: center;
+      background-color: var(--set-color-interactive-focus);
+      block-size: var(--set-layout-page-header-block-size-current);
+      border-radius: 0;
+      color: var(--set-color-foreground-contrast);
+      display: flex;
+      font-weight: var(--set-typography-font-weight-medium);
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      outline-offset: calc(var(--set-layout-focus-ring-width) * -1);
+      padding-inline: var(--set-spacing-horizontal-500);
+      position: fixed;
+      z-index: 2;
+
+      &:not(:focus) {
+        translate: 0 -100%;
+      }
+
+      /* A block as tall as the large header is too heavy, so it stops at
+         the medium one. */
+      .set-page[data-header-size="lg"] > & {
+        block-size: var(--set-layout-page-header-block-size-md);
+      }
+    }
+
     &[data-center-main] .main {
       margin-block: auto;
       position: relative;
