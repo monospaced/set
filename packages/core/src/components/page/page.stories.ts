@@ -52,6 +52,9 @@ export const Default = {
     headerSize: "lg",
     headerSticky: "always",
     id: "",
+    mainId: "main",
+    skipLink: true,
+    skipLinkLabel: "Skip to content",
     banner: undefined,
     header: renderSetContainer({
       gutter: "narrow",
@@ -166,6 +169,7 @@ export const Default = {
 export const Alt = {
   args: {
     centerMain: true,
+    mainId: "main-alt",
     header: renderSetContainer({
       gutter: "narrow",
       maxInlineSize: "none",
@@ -317,6 +321,7 @@ export const Alt = {
 export const Banner = {
   args: {
     centerMain: false,
+    mainId: "main-banner",
     headerBorder: "scroll",
     headerSize: "lg",
     headerSticky: "always",
@@ -335,6 +340,7 @@ export const Banner = {
         children: [
           `<a href="#">${renderSetLogo({
             label: "Monospaced",
+            size: "lg",
             variant: "primary",
           })}</a>`,
           renderSetNav({

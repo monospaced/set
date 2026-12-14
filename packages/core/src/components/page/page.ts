@@ -32,6 +32,12 @@ export interface SetPageProps {
   headerSurface?: SetSurfaceVariant;
   /** DOM id. */
   id?: string;
+  /** Main region DOM id. @default "main" */
+  mainId?: string;
+  /** Skip link to the main region. @default true */
+  skipLink?: boolean;
+  /** Skip link text. @default "Skip to content" */
+  skipLinkLabel?: string;
   /** Footer region markup. Caller sanitizes untrusted content. */
   footer: string;
 }
@@ -55,13 +61,35 @@ export function buildSetPage({
   headerSticky,
   headerSurface,
   id,
+  mainId = "main",
+  skipLink = true,
+  skipLinkLabel = "Skip to content",
 }: SetPageProps): SetNode {
   const normalizedId = normalizeOptionalHtmlId(id);
+  const normalizedMainId = normalizeOptionalHtmlId(mainId);
   // A content theme only resolves against a surface on the same element.
   const resolvedHeaderSurface = headerContentTheme
     ? (headerSurface ?? "default")
     : headerSurface;
   const regionChildren: SetNode[] = [];
+
+  // First in the page, so it is the first thing to take focus. It needs the
+  // main region's id to point at.
+  if (skipLink && normalizedMainId) {
+    regionChildren.push({
+      kind: "element",
+      tag: "a",
+      // Locked to the dark theme, where the contrast foreground is the ink
+      // that reads on the focus color.
+      attrs: {
+        class: "skip-link",
+        "data-set-content-theme": "dark",
+        "data-set-surface": "default",
+        href: `#${normalizedMainId}`,
+      },
+      children: [{ kind: "text", value: skipLinkLabel }],
+    });
+  }
 
   if (banner) regionChildren.push({ kind: "raw", html: banner });
 
@@ -81,7 +109,7 @@ export function buildSetPage({
   regionChildren.push({
     kind: "element",
     tag: "main",
-    attrs: { class: "main" },
+    attrs: { class: "main", id: normalizedMainId },
     children: children ? [{ kind: "raw", html: children }] : [],
   });
 
@@ -202,6 +230,22 @@ export const SET_PAGE_SPEC: SetComponentSpec = {
       description: "DOM id.",
       type: { kind: "string" },
     },
+    mainId: {
+      default: "main",
+      description: "DOM id of the main region.",
+      type: { kind: "string" },
+    },
+    skipLink: {
+      default: true,
+      description:
+        "Link to the main region, first in the page and out of view until it takes focus.",
+      type: { kind: "boolean" },
+    },
+    skipLinkLabel: {
+      default: "Skip to content",
+      description: "Text of the skip link.",
+      type: { kind: "string" },
+    },
     footer: {
       description: "Footer content.",
       required: true,
@@ -276,6 +320,12 @@ export const SET_PAGE_SPEC: SetComponentSpec = {
         attribute: "id",
         condition: { kind: "when-non-empty", prop: "id" },
         value: { kind: "prop", prop: "id" },
+      },
+      {
+        target: { on: "descendant", selector: ":scope > .main" },
+        attribute: "id",
+        condition: { kind: "when-non-empty", prop: "mainId" },
+        value: { kind: "prop", prop: "mainId" },
       },
     ],
   },
