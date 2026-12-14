@@ -213,17 +213,18 @@ describe("renderSetPage", () => {
     expect(main.id).toBe("main");
   });
 
-  it("omits the main region's id without a skip link or a mainId", () => {
+  it("omits the main region's id, and the skip link with it, for an empty mainId", () => {
     const root = mountPage(
       renderSetPage({
         footer: "<div>Footer</div>",
         header: "<div>Header</div>",
-        skipLink: false,
+        mainId: "",
       }),
     );
     const main = root.querySelector(".set-page > .main") as HTMLElement;
 
     expect(main.hasAttribute("id")).toBe(false);
+    expect(root.querySelector(".skip-link")).toBeNull();
   });
 
   it("renders a skip link to the main region, first in the page", () => {

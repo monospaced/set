@@ -32,7 +32,7 @@ export interface SetPageProps {
   headerSurface?: SetSurfaceVariant;
   /** DOM id. */
   id?: string;
-  /** Main region DOM id. */
+  /** Main region DOM id. @default "main" */
   mainId?: string;
   /** Skip link to the main region. @default true */
   skipLink?: boolean;
@@ -61,21 +61,20 @@ export function buildSetPage({
   headerSticky,
   headerSurface,
   id,
-  mainId,
+  mainId = "main",
   skipLink = true,
   skipLinkLabel = "Skip to content",
 }: SetPageProps): SetNode {
   const normalizedId = normalizeOptionalHtmlId(id);
-  // The skip link needs a target, so the main region has an id while it is on.
-  const normalizedMainId =
-    normalizeOptionalHtmlId(mainId) ?? (skipLink ? "main" : undefined);
+  const normalizedMainId = normalizeOptionalHtmlId(mainId);
   // A content theme only resolves against a surface on the same element.
   const resolvedHeaderSurface = headerContentTheme
     ? (headerSurface ?? "default")
     : headerSurface;
   const regionChildren: SetNode[] = [];
 
-  // First in the page, so it is the first thing to take focus.
+  // First in the page, so it is the first thing to take focus. It needs the
+  // main region's id to point at.
   if (skipLink && normalizedMainId) {
     regionChildren.push({
       kind: "element",
@@ -232,8 +231,8 @@ export const SET_PAGE_SPEC: SetComponentSpec = {
       type: { kind: "string" },
     },
     mainId: {
-      description:
-        "DOM id of the main region. `main` while the skip link is on, unless set.",
+      default: "main",
+      description: "DOM id of the main region.",
       type: { kind: "string" },
     },
     skipLink: {
@@ -327,18 +326,6 @@ export const SET_PAGE_SPEC: SetComponentSpec = {
         attribute: "id",
         condition: { kind: "when-non-empty", prop: "mainId" },
         value: { kind: "prop", prop: "mainId" },
-      },
-      {
-        target: { on: "descendant", selector: ":scope > .main" },
-        attribute: "id",
-        condition: {
-          kind: "all",
-          of: [
-            { kind: "not", of: { kind: "when-non-empty", prop: "mainId" } },
-            { kind: "when-truthy", prop: "skipLink" },
-          ],
-        },
-        value: { kind: "literal", text: "main" },
       },
     ],
   },
