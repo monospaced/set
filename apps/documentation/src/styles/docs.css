@@ -881,4 +881,29 @@ html {
       grid-template-columns: 1fr 1fr;
     }
   }
+
+  /* One large image beside two stacked ones: 3:2, then 1:1 over 3:1. The
+     narrow column is sized so the pair, with the gap between them, is
+     exactly as tall as the large image. */
+  .docs-photo-lockup {
+    --docs-photo-lockup-gap-block: var(--set-spacing-vertical-300);
+    --docs-photo-lockup-gap-inline: var(--set-spacing-horizontal-300);
+
+    align-items: start;
+    display: grid;
+    gap: var(--docs-photo-lockup-gap-block) var(--docs-photo-lockup-gap-inline);
+    grid-template-columns:
+      1fr
+      calc(
+        (
+            100% - var(--docs-photo-lockup-gap-inline) - 1.5 *
+              var(--docs-photo-lockup-gap-block)
+          ) /
+          3
+      );
+
+    > :first-child {
+      grid-row: span 2;
+    }
+  }
 }
