@@ -77,7 +77,7 @@ export default class Brand {
                       height: 548,
                       loop: true,
                       muted: true,
-                      src: "https://res.cloudinary.com/monospaced/video/upload/v1787135023/Logo_constructions_muqw7c.mp4",
+                      src: "https://res.cloudinary.com/monospaced/video/upload/Logo_constructions_muqw7c.mp4",
                       width: 1280,
                     }),
                   }),
@@ -86,7 +86,7 @@ export default class Brand {
                     children: renderSetImage({
                       alt: "The logomark alone: a narrow vertical checkerboard of white pixel cells centered on a brand cyan field",
                       height: 548,
-                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/v1787217419/Logomark_sioepa.png",
+                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Logomark_sioepa.png",
                       width: 1280,
                     }),
                   }),
@@ -98,7 +98,7 @@ export default class Brand {
                       height: 548,
                       loop: true,
                       muted: true,
-                      src: "https://res.cloudinary.com/monospaced/video/upload/v1787135028/Logomark_xval0a.mp4",
+                      src: "https://res.cloudinary.com/monospaced/video/upload/Logomark_xval0a.mp4",
                       width: 1280,
                     }),
                   }),
@@ -107,16 +107,16 @@ export default class Brand {
                   //   children: renderSetImage({
                   //     alt: "The wordmark set between two horizontal checkered strips, white on brand cyan",
                   //     height: 548,
-                  //     src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/v1787217526/Emblem_myotyd.png",
+                  //     src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Emblem_myotyd.png",
                   //     width: 1280,
                   //   }),
                   // }),
                   renderSetFigure({
                     caption: "Typeface",
                     children: renderSetImage({
-                      alt: "Type specimen of Berkeley Mono on near-black, showing 'Hamburgefonstiv' and the digits zero to nine",
+                      alt: "Type specimen on near-black: the name Berkeley Mono TX-02 above a dashed rule, then 'Hamburgefonstiv' and the digits zero to nine",
                       height: 548,
-                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/v1787217223/Typeface_whbldp.png",
+                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Typeface_whbldp.png",
                       width: 1280,
                     }),
                   }),
@@ -125,7 +125,7 @@ export default class Brand {
                     children: renderSetImage({
                       alt: "A sample sentence set in light monospaced type on near-black: 'Execute gzip benchmarks to analyse quirky dev proxy flaws before building json.'",
                       height: 548,
-                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/v1790702905/Prose_typography_kfovbp.png",
+                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Prose_typography_kfovbp.png",
                       width: 1280,
                     }),
                   }),
@@ -134,7 +134,7 @@ export default class Brand {
                     children: renderSetImage({
                       alt: "A code sample distinguishing easily confused glyphs — capital O, zero, capital I, one, and lowercase l — with arrow and comparison ligatures",
                       height: 548,
-                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/v1790893739/Monospace_typography.png",
+                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Monospace_typography.png",
                       width: 1280,
                     }),
                   }),
@@ -143,16 +143,16 @@ export default class Brand {
                     children: renderSetImage({
                       alt: "A set of outline interface icons in a grid, drawn at a consistent stroke weight to match Berkeley Mono.",
                       height: 548,
-                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/v1790324137/Iconography.png",
+                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Iconography.png",
                       width: 1280,
                     }),
                   }),
                   renderSetFigure({
-                    caption: "Cyan",
+                    caption: "Color",
                     children: renderSetImage({
-                      alt: "The twelve-step cyan ramp as vertical columns, running from near-white through saturated mid teal to near-black",
+                      alt: "The three brand color ramps as stacked bands of twelve steps, each running from near-white to near-black: cyan filling the top two thirds, magenta a quarter below it, and yellow a thin band at the bottom",
                       height: 548,
-                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/v1790893738/Cyan.png",
+                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Brand_color.png",
                       width: 1280,
                     }),
                   }),
@@ -161,7 +161,7 @@ export default class Brand {
                     children: renderSetImage({
                       alt: "Four logo colorways in quadrants: deep teal on pale cyan, near-black on mid cyan, white on brand cyan, and light cyan on near-black",
                       height: 548,
-                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/v1790893743/Logo_colorways.png",
+                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Logo_colorways.png",
                       width: 1280,
                     }),
                   }),
@@ -170,16 +170,25 @@ export default class Brand {
                     children: renderSetImage({
                       alt: "The logomark repeated across four side-by-side panels, each pairing a different tone from the cyan ramp with its background",
                       height: 548,
-                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/v1790893744/Logomark_colorways.png",
+                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Logomark_colorways.png",
+                      width: 1280,
+                    }),
+                  }),
+                  renderSetFigure({
+                    caption: "Dither",
+                    children: renderSetImage({
+                      alt: "The three brand colors as stacked bands of ordered dither, each shading from light to dark through four tones in a pattern of square pixels: cyan filling the top two thirds, magenta a quarter below it, and yellow a thin band at the bottom",
+                      height: 548,
+                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Dither.png",
                       width: 1280,
                     }),
                   }),
                   renderSetFigure({
                     caption: "Spectrum",
                     children: renderSetImage({
-                      alt: "A grid of twelve-step ramps for the supporting hues, one hue per row, each running light to dark",
+                      alt: "Ten color ramps stacked in rows, a neutral gray above nine supporting hues, each running light to dark",
                       height: 548,
-                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/v1790893734/Spectrum.png",
+                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Spectrum.png",
                       width: 1280,
                     }),
                   }),
@@ -187,205 +196,106 @@ export default class Brand {
                     caption: "Interface colors",
                     children: `<div class="docs-photo-treatment">${[
                       renderSetImage({
-                        alt: "Four status messages on dark cyan: Info in azure, Success in green, Warning in yellow and Error in red, each a tinted panel with a matching icon, title and one-line description.",
+                        alt: "Four status messages on dark cyan: Info in azure, Success in green, Warning in orange and Error in red, each a tinted panel with a matching icon, title and one-line description.",
                         fit: "fluid",
                         height: 548,
-                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/v1790893727/Interface_colors_1.png",
+                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Interface_colors_1.png",
                         width: 1280,
                       }),
                       renderSetImage({
                         alt: "Column and pie charts of component instance counts, with each of eight components in a distinct supporting color and a legend beneath.",
                         fit: "fluid",
                         height: 548,
-                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/v1790893734/Interface_colors_2.png",
+                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Interface_colors_2.png",
                         width: 1280,
                       }),
                       renderSetImage({
                         alt: "Three rows of generic avatar icons in circles, tinted through rose, violet and orange in alternating lighter and darker steps.",
                         fit: "fluid",
                         height: 548,
-                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/v1790893728/Interface_colors_3.png",
+                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Interface_colors_3.png",
                         width: 1280,
                       }),
                       renderSetImage({
                         alt: "A JavaScript sample syntax-highlighted in the brand palette: blue keywords, yellow class names, green strings, red constants and a gray italic comment.",
                         fit: "fluid",
                         height: 548,
-                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/v1790893728/Interface_colors_4.png",
+                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Interface_colors_4.png",
                         width: 1280,
                       }),
                     ].join("")}</div>`,
                   }),
                   renderSetFigure({
                     caption: "Photo treatment",
-                    children: `<div class="docs-photo-treatment">${[
+                    children: `<div class="docs-photo-lockup">${[
                       renderSetImage({
-                        alt: "Cyan halftone photograph of a train passing in front of building facades",
+                        alt: "Cyan halftone photograph of a city seen from above, with a railway cutting through dense rooftops",
                         fit: "fluid",
+                        height: 640,
                         sources: [
                           {
-                            height: 854,
+                            height: 1280,
                             media: "(min-width: 103em)",
                             srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/2018-10-29_15.35.16--cyan--3x2--mid.png",
-                            width: 1280,
+                              "https://res.cloudinary.com/monospaced/image/upload/2016-05-14_17.55.53--cyan--3x2--1920--mid.png",
+                            width: 1920,
                           },
                           {
-                            height: 640,
+                            height: 854,
                             media: "(min-width: 46em)",
                             srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/2018-10-29_15.35.16--cyan--3x2--960--mid.png",
-                            width: 960,
-                          },
-                          {
-                            height: 427,
-                            media: "(min-width: 40em)",
-                            srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/2018-10-29_15.35.16--cyan--3x2--640--mid.png",
-                            width: 640,
-                          },
-                          {
-                            height: 640,
-                            media: "(min-width: 24em)",
-                            srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/2018-10-29_15.35.16--cyan--3x2--960--mid.png",
-                            width: 960,
-                          },
-                          {
-                            height: 427,
-                            media: "(min-width: 20em)",
-                            srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/2018-10-29_15.35.16--cyan--3x2--640--mid.png",
-                            width: 640,
+                              "https://res.cloudinary.com/monospaced/image/upload/2016-05-14_17.55.53--cyan--3x2--mid.png",
+                            width: 1280,
                           },
                         ],
-                        src: "https://res.cloudinary.com/monospaced/image/upload/2018-10-29_15.35.16--cyan--3x2--640--mid.png",
+                        src: "https://res.cloudinary.com/monospaced/image/upload/2016-05-14_17.55.53--cyan--3x2--960--mid.png",
+                        width: 960,
                       }),
                       renderSetImage({
-                        alt: "Cyan halftone photograph of autumnal tree branches",
+                        alt: "Magenta halftone photograph of a smiling woman among soap bubbles",
                         fit: "fluid",
+                        height: 480,
                         sources: [
                           {
-                            height: 854,
+                            height: 960,
                             media: "(min-width: 103em)",
                             srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/2018-11-11_10.29.59--cyan--3x2--mid.png",
-                            width: 1280,
+                              "https://res.cloudinary.com/monospaced/image/upload/2006-07-14_23.00.00--magenta--1x1--960--mid.png",
+                            width: 960,
                           },
                           {
                             height: 640,
                             media: "(min-width: 46em)",
                             srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/2018-11-11_10.29.59--cyan--3x2--960--mid.png",
-                            width: 960,
-                          },
-                          {
-                            height: 427,
-                            media: "(min-width: 40em)",
-                            srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/2018-11-11_10.29.59--cyan--3x2--640--mid.png",
-                            width: 640,
-                          },
-                          {
-                            height: 640,
-                            media: "(min-width: 24em)",
-                            srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/2018-11-11_10.29.59--cyan--3x2--960--mid.png",
-                            width: 960,
-                          },
-                          {
-                            height: 427,
-                            media: "(min-width: 20em)",
-                            srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/2018-11-11_10.29.59--cyan--3x2--640--mid.png",
+                              "https://res.cloudinary.com/monospaced/image/upload/2006-07-14_23.00.00--magenta--1x1--640--mid.png",
                             width: 640,
                           },
                         ],
-                        src: "https://res.cloudinary.com/monospaced/image/upload/2018-11-11_10.29.59--cyan--3x2--640--mid.png",
+                        src: "https://res.cloudinary.com/monospaced/image/upload/2006-07-14_23.00.00--magenta--1x1--480--mid.png",
+                        width: 480,
                       }),
                       renderSetImage({
-                        alt: "Cyan halftone photograph of a tropical fish in an aquarium",
+                        alt: "Yellow halftone photograph of weathered wooden boards",
                         fit: "fluid",
+                        height: 160,
                         sources: [
                           {
-                            height: 854,
+                            height: 320,
                             media: "(min-width: 103em)",
                             srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/2015-12-29_13.22.34--cyan--3x2--mid.png",
-                            width: 1280,
+                              "https://res.cloudinary.com/monospaced/image/upload/2011-07-14_23.10.00--yellow--3x1--960--mid.png",
+                            width: 960,
                           },
                           {
-                            height: 640,
+                            height: 214,
                             media: "(min-width: 46em)",
                             srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/2015-12-29_13.22.34--cyan--3x2--960--mid.png",
-                            width: 960,
-                          },
-                          {
-                            height: 427,
-                            media: "(min-width: 40em)",
-                            srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/2015-12-29_13.22.34--cyan--3x2--640--mid.png",
-                            width: 640,
-                          },
-                          {
-                            height: 640,
-                            media: "(min-width: 24em)",
-                            srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/2015-12-29_13.22.34--cyan--3x2--960--mid.png",
-                            width: 960,
-                          },
-                          {
-                            height: 427,
-                            media: "(min-width: 20em)",
-                            srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/2015-12-29_13.22.34--cyan--3x2--640--mid.png",
+                              "https://res.cloudinary.com/monospaced/image/upload/2011-07-14_23.10.00--yellow--3x1--640--mid.png",
                             width: 640,
                           },
                         ],
-                        src: "https://res.cloudinary.com/monospaced/image/upload/2015-12-29_13.22.34--cyan--3x2--640--mid.png",
-                      }),
-                      renderSetImage({
-                        alt: "Cyan halftone photograph of cumulonimbus cloud",
-                        fit: "fluid",
-                        sources: [
-                          {
-                            height: 854,
-                            media: "(min-width: 103em)",
-                            srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/2018-04-20_15.28.26--cyan--3x2--mid.png",
-                            width: 1280,
-                          },
-                          {
-                            height: 640,
-                            media: "(min-width: 46em)",
-                            srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/2018-04-20_15.28.26--cyan--3x2--960--mid.png",
-                            width: 960,
-                          },
-                          {
-                            height: 427,
-                            media: "(min-width: 40em)",
-                            srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/2018-04-20_15.28.26--cyan--3x2--640--mid.png",
-                            width: 640,
-                          },
-                          {
-                            height: 640,
-                            media: "(min-width: 24em)",
-                            srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/2018-04-20_15.28.26--cyan--3x2--960--mid.png",
-                            width: 960,
-                          },
-                          {
-                            height: 427,
-                            media: "(min-width: 20em)",
-                            srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/2018-04-20_15.28.26--cyan--3x2--640--mid.png",
-                            width: 640,
-                          },
-                        ],
-                        src: "https://res.cloudinary.com/monospaced/image/upload/2018-04-20_15.28.26--cyan--3x2--640--mid.png",
+                        src: "https://res.cloudinary.com/monospaced/image/upload/2011-07-14_23.10.00--yellow--3x1--480--mid.png",
+                        width: 480,
                       }),
                     ].join("")}</div>`,
                   }),
@@ -400,42 +310,42 @@ export default class Brand {
                             height: 426,
                             media: "(min-width: 103em)",
                             srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/v1790177860/2018-04-20_15.28.26--cyan--3x2--640--scan--mid.webp",
+                              "https://res.cloudinary.com/monospaced/image/upload/2018-04-20_15.28.26--cyan--3x2--640--scan--mid.webp",
                             stillSrc:
-                              "https://res.cloudinary.com/monospaced/image/upload/v1790172732/2018-04-20_15.28.26--cyan--3x2--640--mid.png",
+                              "https://res.cloudinary.com/monospaced/image/upload/2018-04-20_15.28.26--cyan--3x2--640--mid.png",
                             width: 640,
                           },
                           {
                             height: 320,
                             media: "(min-width: 40em)",
                             srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/v1790177860/2018-04-20_15.28.26--cyan--3x2--480--scan--mid.webp",
+                              "https://res.cloudinary.com/monospaced/image/upload/2018-04-20_15.28.26--cyan--3x2--480--scan--mid.webp",
                             stillSrc:
-                              "https://res.cloudinary.com/monospaced/image/upload/v1790201532/2018-04-20_15.28.26--cyan--3x2--480--mid.png",
+                              "https://res.cloudinary.com/monospaced/image/upload/2018-04-20_15.28.26--cyan--3x2--480--mid.png",
                             width: 480,
                           },
                           {
                             height: 426,
                             media: "(min-width: 33em)",
                             srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/v1790177860/2018-04-20_15.28.26--cyan--3x2--640--scan--mid.webp",
+                              "https://res.cloudinary.com/monospaced/image/upload/2018-04-20_15.28.26--cyan--3x2--640--scan--mid.webp",
                             stillSrc:
-                              "https://res.cloudinary.com/monospaced/image/upload/v1790172732/2018-04-20_15.28.26--cyan--3x2--640--mid.png",
+                              "https://res.cloudinary.com/monospaced/image/upload/2018-04-20_15.28.26--cyan--3x2--640--mid.png",
                             width: 640,
                           },
                           {
                             height: 320,
                             media: "(min-width: 20em)",
                             srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/v1790177860/2018-04-20_15.28.26--cyan--3x2--480--scan--mid.webp",
+                              "https://res.cloudinary.com/monospaced/image/upload/2018-04-20_15.28.26--cyan--3x2--480--scan--mid.webp",
                             stillSrc:
-                              "https://res.cloudinary.com/monospaced/image/upload/v1790201532/2018-04-20_15.28.26--cyan--3x2--480--mid.png",
+                              "https://res.cloudinary.com/monospaced/image/upload/2018-04-20_15.28.26--cyan--3x2--480--mid.png",
                             width: 480,
                           },
                         ],
-                        src: "https://res.cloudinary.com/monospaced/image/upload/v1790177860/2018-04-20_15.28.26--cyan--3x2--480--scan--mid.webp",
+                        src: "https://res.cloudinary.com/monospaced/image/upload/2018-04-20_15.28.26--cyan--3x2--480--scan--mid.webp",
                         stillSrc:
-                          "https://res.cloudinary.com/monospaced/image/upload/v1790201532/2018-04-20_15.28.26--cyan--3x2--480--mid.png",
+                          "https://res.cloudinary.com/monospaced/image/upload/2018-04-20_15.28.26--cyan--3x2--480--mid.png",
                       }),
                       renderSetImage({
                         adaptive: true,
@@ -446,39 +356,39 @@ export default class Brand {
                             height: 854,
                             media: "(min-width: 103em)",
                             srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/v1790283163/2018-04-20_15.28.26--cyan--3x2--adaptive.svg",
+                              "https://res.cloudinary.com/monospaced/image/upload/2018-04-20_15.28.26--cyan--3x2--adaptive.svg",
                             width: 1280,
                           },
                           {
                             height: 640,
                             media: "(min-width: 46em)",
                             srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/v1790282922/2018-04-20_15.28.26--cyan--3x2--960--adaptive.svg",
+                              "https://res.cloudinary.com/monospaced/image/upload/2018-04-20_15.28.26--cyan--3x2--960--adaptive.svg",
                             width: 960,
                           },
                           {
                             height: 427,
                             media: "(min-width: 40em)",
                             srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/v1790283167/2018-04-20_15.28.26--cyan--3x2--640--adaptive.svg",
+                              "https://res.cloudinary.com/monospaced/image/upload/2018-04-20_15.28.26--cyan--3x2--640--adaptive.svg",
                             width: 640,
                           },
                           {
                             height: 640,
                             media: "(min-width: 24em)",
                             srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/v1790282922/2018-04-20_15.28.26--cyan--3x2--960--adaptive.svg",
+                              "https://res.cloudinary.com/monospaced/image/upload/2018-04-20_15.28.26--cyan--3x2--960--adaptive.svg",
                             width: 960,
                           },
                           {
                             height: 427,
                             media: "(min-width: 20em)",
                             srcSet:
-                              "https://res.cloudinary.com/monospaced/image/upload/v1790283167/2018-04-20_15.28.26--cyan--3x2--640--adaptive.svg",
+                              "https://res.cloudinary.com/monospaced/image/upload/2018-04-20_15.28.26--cyan--3x2--640--adaptive.svg",
                             width: 640,
                           },
                         ],
-                        src: "https://res.cloudinary.com/monospaced/image/upload/v1790283167/2018-04-20_15.28.26--cyan--3x2--640--adaptive.svg",
+                        src: "https://res.cloudinary.com/monospaced/image/upload/2018-04-20_15.28.26--cyan--3x2--640--adaptive.svg",
                       }),
                     ].join("")}</div>`,
                   }),
@@ -492,32 +402,32 @@ export default class Brand {
                           height: 1280,
                           media: "(min-width: 92.75em)",
                           srcSet:
-                            "https://res.cloudinary.com/monospaced/image/upload/v1790200055/Logo_on_photo_treatment_1920.png",
+                            "https://res.cloudinary.com/monospaced/image/upload/Logo_on_photo_treatment_1920.png",
                           width: 1920,
                         },
                         {
                           height: 854,
                           media: "(min-width: 40em)",
                           srcSet:
-                            "https://res.cloudinary.com/monospaced/image/upload/v1790198452/Logo_on_photo_treatment.png",
+                            "https://res.cloudinary.com/monospaced/image/upload/Logo_on_photo_treatment.png",
                           width: 1280,
                         },
                         {
                           height: 640,
                           media: "(min-width: 24em)",
                           srcSet:
-                            "https://res.cloudinary.com/monospaced/image/upload/v1790198540/Logo_on_photo_treatment_960.png",
+                            "https://res.cloudinary.com/monospaced/image/upload/Logo_on_photo_treatment_960.png",
                           width: 960,
                         },
                         {
                           height: 427,
                           media: "(min-width: 20em)",
                           srcSet:
-                            "https://res.cloudinary.com/monospaced/image/upload/v1790198668/Logo_on_photo_treatment_640.png",
+                            "https://res.cloudinary.com/monospaced/image/upload/Logo_on_photo_treatment_640.png",
                           width: 640,
                         },
                       ],
-                      src: "https://res.cloudinary.com/monospaced/image/upload/v1790198668/Logo_on_photo_treatment_640.png",
+                      src: "https://res.cloudinary.com/monospaced/image/upload/Logo_on_photo_treatment_640.png",
                     }),
                   }),
                   renderSetFigure({
@@ -527,28 +437,28 @@ export default class Brand {
                         alt: "Bluesky profile header for Monospaced: a cyan halftone banner, the logomark as the circular avatar, and the handle @monospaced.com.",
                         fit: "fluid",
                         height: 853,
-                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/v1790891754/Web_1.png",
+                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Web_1.png",
                         width: 1280,
                       }),
                       renderSetImage({
                         alt: "Link preview card for monospaced.com, showing the cyan halftone OG image above the site title and description.",
                         fit: "fluid",
                         height: 853,
-                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/v1790891756/Web_2.png",
-                        width: 1280,
-                      }),
-                      renderSetImage({
-                        alt: "A browser's shortcuts row with six site icons; the last is the Monospaced logomark on a brand cyan tile, labelled 'monospaced'",
-                        fit: "fluid",
-                        height: 853,
-                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/v1790891753/Web_3.png",
+                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Web_2.png",
                         width: 1280,
                       }),
                       renderSetImage({
                         alt: "A Google search result for monospaced.com, with the logomark favicon beside the URL and the site description below.",
                         fit: "fluid",
                         height: 853,
-                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/v1790891753/Web_4.png",
+                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Web_3.png",
+                        width: 1280,
+                      }),
+                      renderSetImage({
+                        alt: "A browser's shortcuts row with six site icons; the last is the Monospaced logomark on a brand cyan tile, labelled 'monospaced'",
+                        fit: "fluid",
+                        height: 853,
+                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Web_4.png",
                         width: 1280,
                       }),
                     ].join("")}</div>`,
@@ -557,31 +467,31 @@ export default class Brand {
                     caption: "Mobile",
                     children: `<div class="docs-photo-treatment">${[
                       renderSetImage({
-                        alt: "A phone on an oak table showing the monospaced.com homepage: a cyan halftone image above the strapline and introduction in monospaced type.",
+                        alt: "A phone on an oak table showing the monospaced.com homepage in dark mode: the Monospaced logo in white over a dark cyan halftone photograph of cloud, with the strapline at the foot.",
                         fit: "fluid",
                         height: 960,
-                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/v1790891936/Mobile_1.jpg",
+                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Mobile_1.jpg",
                         width: 1280,
                       }),
                       renderSetImage({
-                        alt: "A phone showing a long-form page on monospaced.com, with headings, a table and lists set in monospaced type on near-black.",
+                        alt: "A phone showing the Set System site in light mode: drawn graphics of a set square, lines of code and a stack of screens, one above another.",
                         fit: "fluid",
                         height: 960,
-                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/v1790972463/Mobile_2.jpg",
+                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Mobile_2.jpg",
                         width: 1280,
                       }),
                       renderSetImage({
-                        alt: "A phone showing the Screen web app with a cyan halftone photograph of cumulonimbus cloud in its loading state.",
+                        alt: "A phone showing an article on monospaced.com in light mode, titled Kitchen sink, with a table and running text set in monospaced type.",
                         fit: "fluid",
                         height: 960,
-                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/v1790891940/Mobile_3.jpg",
+                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Mobile_3.jpg",
                         width: 1280,
                       }),
                       renderSetImage({
-                        alt: "The same phone and web app with the cloud photograph fully loaded.",
+                        alt: "A phone showing the Screen web app in dark mode, with a magenta halftone photograph above a short description of the tool.",
                         fit: "fluid",
                         height: 960,
-                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/v1790972439/Mobile_4.jpg",
+                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Mobile_4.jpg",
                         width: 1280,
                       }),
                     ].join("")}</div>`,
@@ -589,18 +499,18 @@ export default class Brand {
                   renderSetFigure({
                     caption: "Stickers",
                     children: renderSetImage({
-                      alt: "The same phone and web app with the cloud photograph fully loaded.",
+                      alt: "A silver laptop lid on an oak table, covered in Monospaced stickers: the logo, logomark and emblem in cyan colorways, a magenta logomark, a cartoon portrait and a television test card.",
                       height: 960,
-                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/v1787168681/Stickers_j0kqx8.jpg",
+                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Stickers_j0kqx8.jpg",
                       width: 1280,
                     }),
                   }),
                   renderSetFigure({
                     caption: "Posters",
                     children: renderSetImage({
-                      alt: "Two stylised posters representing aspects of the Monospaced visual brand identity hanging in wooden frames on a dark cyan wall",
+                      alt: "Two posters in wooden frames on a dark wall: one with the logomark in cyan between two checkered strips, the other a grid of color swatches above the Monospaced wordmark",
                       height: 960,
-                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/v1787691081/Posters_whvojg.jpg",
+                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Posters_whvojg.jpg",
                       width: 1280,
                     }),
                   }),
