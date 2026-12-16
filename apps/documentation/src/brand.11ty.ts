@@ -87,20 +87,22 @@ export default class Brand {
                   renderSetFigure({
                     caption: "Logomark",
                     children: renderSetImage({
-                      alt: "The logomark alone: a narrow vertical checkerboard of white pixel cells centered on a brand cyan field",
+                      adaptive: true,
+                      alt: "The logomark alone: a narrow vertical checkerboard of pixel cells centered on a brand cyan field",
                       height: 548,
-                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Logomark_sioepa.png",
+                      src: "https://res.cloudinary.com/monospaced/image/upload/Logomark.svg",
                       width: 1280,
                     }),
                   }),
                   renderSetFigure({
                     caption: "Logomark animation",
                     children: renderSetImage({
-                      alt: "The logomark drawing itself in white on black, one pixel cell at a time, in a loop",
+                      adaptive: true,
+                      alt: "The logomark drawing itself, one pixel cell at a time, in a loop",
                       height: 548,
-                      src: "https://res.cloudinary.com/monospaced/image/upload/Logomark.webp",
+                      src: "https://res.cloudinary.com/monospaced/image/upload/Logomark_animated--{scheme}.webp",
                       stillSrc:
-                        "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Logomark_still.png",
+                        "https://res.cloudinary.com/monospaced/image/upload/Logomark_still.svg",
                       width: 1280,
                     }),
                   }),
