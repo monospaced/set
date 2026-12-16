@@ -1,4 +1,5 @@
 import {
+  renderSetAutoplay,
   renderSetBox,
   renderSetContainer,
   renderSetDivider,
@@ -15,6 +16,7 @@ import {
   renderSetSidebar,
   renderSetStack,
   renderSetText,
+  SET_AUTOPLAY_STORAGE_KEY,
   SET_LIGHTSWITCH_STORAGE_KEY,
 } from "@monospaced/set-core";
 
@@ -93,9 +95,17 @@ const buildSidebar = (
     id: "docs-sidebar",
   });
 
+/* Whether a page has anything that autoplays: an animated image, an
+   autoplaying video or a looping graphic. Only those pages get the pause. */
+const autoplays = (html: string): boolean =>
+  /<set-image\b[^>]*\sdata-animated\b|<video\b[^>]*\sautoplay\b|\sdata-loops\b/.test(
+    html,
+  );
+
 const buildHeader = (
   nav: NavData,
   site: SiteData,
+  autoplay: boolean,
   currentUrl?: string,
 ): string => {
   const logo = `<a href="/">${renderSetHeading({ children: site.name, size: "md" })}</a>`;
@@ -114,7 +124,13 @@ const buildHeader = (
           gap: "sm",
           children: [sidebar, logo].join(""),
         }),
-        renderSetLightswitch({ size: "sm" }),
+        renderSetInline({
+          gap: "xs",
+          children: [
+            autoplay ? renderSetAutoplay({ size: "sm" }) : "",
+            renderSetLightswitch({ size: "sm" }),
+          ].join(""),
+        }),
       ].join(""),
     }),
   });
@@ -195,20 +211,23 @@ const renderBasePage = (data: PageData): string => {
     centerMain: data.centerMain,
     children: mainContent,
     footer: buildFooter(footer, site),
-    header: buildHeader(nav, site, data.page?.url),
+    header: buildHeader(nav, site, autoplays(mainContent), data.page?.url),
     headerBackground: "panel",
     headerBorder: "always",
     headerSize: "sm",
     headerSticky: "always",
   });
 
-  /* Stamps a stored lightswitch override onto the root before its content
-     parses, so an overridden theme paints correctly on first load. Must be
-     the root's first child: earlier and the root doesn't exist yet, later
-     and content above it may already have painted in the wrong theme. */
-  const themeBootstrap = `<script>try{var t=localStorage.getItem(${JSON.stringify(
+  /* Stamps a stored lightswitch override and a stored pause onto the root
+     before its content parses, so an overridden theme paints correctly on
+     first load and nothing starts to autoplay. Must be the root's first
+     child: earlier and the root doesn't exist yet, later and content above
+     it may already have painted in the wrong theme. */
+  const themeBootstrap = `<script>try{var r=document.currentScript.closest(".set"),t=localStorage.getItem(${JSON.stringify(
     SET_LIGHTSWITCH_STORAGE_KEY,
-  )});if(t==="light"||t==="dark")document.currentScript.closest(".set").setAttribute("data-set-theme",t)}catch(e){}</script>`;
+  )});if(t==="light"||t==="dark")r.setAttribute("data-set-theme",t);if(localStorage.getItem(${JSON.stringify(
+    SET_AUTOPLAY_STORAGE_KEY,
+  )})==="off")r.setAttribute("data-set-motion","off")}catch(e){}</script>`;
 
   const root = renderSetRoot({
     appOverscrollBehavior: "none",
