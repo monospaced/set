@@ -882,6 +882,12 @@ html {
     }
   }
 
+  /* The subtle background behind a transparent image, so the plate follows
+     the theme while the image stays as it is. */
+  .docs-plate-subtle {
+    background-color: var(--set-color-background-subtle);
+  }
+
   /* Four images that stay two by two at every width. */
   .docs-plate-quad {
     display: grid;

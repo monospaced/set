@@ -67,7 +67,8 @@ export default class Brand {
               colStart: 2,
               colSpan: 10,
               children: `<div style="max-inline-size: 80rem">${renderSetStack({
-                gap: "xl",
+                gap: "md",
+                responsive: true,
                 children: [
                   renderSetFigure({
                     caption: "Logo construction",
@@ -77,7 +78,9 @@ export default class Brand {
                       loop: true,
                       muted: true,
                       playsInline: true,
-                      src: "https://res.cloudinary.com/monospaced/video/upload/Logo_constructions_muqw7c.mp4",
+                      poster:
+                        "https://res.cloudinary.com/monospaced/video/upload/so_9,f_auto,q_auto/Logo_construction.jpg",
+                      src: "https://res.cloudinary.com/monospaced/video/upload/Logo_construction.mp4",
                       width: 1280,
                     }),
                   }),
@@ -113,36 +116,40 @@ export default class Brand {
                   renderSetFigure({
                     caption: "Typeface",
                     children: renderSetImage({
-                      alt: "Type specimen on near-black: the name Berkeley Mono TX-02 above a dashed rule, then 'Hamburgefonstiv' and the digits zero to nine",
+                      adaptive: true,
+                      alt: "Type specimen: the name Berkeley Mono TX-02 above a dashed rule, then 'Hamburgefonstiv' and the digits zero to nine",
                       height: 548,
-                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Typeface_whbldp.png",
+                      src: "https://res.cloudinary.com/monospaced/image/upload/Typeface.svg",
                       width: 1280,
                     }),
                   }),
                   renderSetFigure({
                     caption: "Prose typography",
                     children: renderSetImage({
-                      alt: "A sample sentence set in light monospaced type on near-black: 'Execute gzip benchmarks to analyse quirky dev proxy flaws before building json.'",
+                      adaptive: true,
+                      alt: "A sample sentence set in monospaced type: 'Execute gzip benchmarks to analyse quirky dev proxy flaws before building json.'",
                       height: 548,
-                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Prose_typography_kfovbp.png",
+                      src: "https://res.cloudinary.com/monospaced/image/upload/Prose_typography.svg",
                       width: 1280,
                     }),
                   }),
                   renderSetFigure({
                     caption: "Monospace typography",
                     children: renderSetImage({
+                      adaptive: true,
                       alt: "A code sample distinguishing easily confused glyphs — capital O, zero, capital I, one, and lowercase l — with arrow and comparison ligatures",
                       height: 548,
-                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Monospace_typography.png",
+                      src: "https://res.cloudinary.com/monospaced/image/upload/Monospace_typography.svg",
                       width: 1280,
                     }),
                   }),
                   renderSetFigure({
                     caption: "Iconography",
                     children: renderSetImage({
+                      adaptive: true,
                       alt: "A set of outline interface icons in a grid, drawn at a consistent stroke weight to match Berkeley Mono.",
                       height: 548,
-                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Iconography.png",
+                      src: "https://res.cloudinary.com/monospaced/image/upload/Iconography.svg",
                       width: 1280,
                     }),
                   }),
@@ -195,31 +202,35 @@ export default class Brand {
                     caption: "Interface colors",
                     children: `<div class="docs-plate-quad">${[
                       renderSetImage({
-                        alt: "Four status messages on dark cyan: Info in azure, Success in green, Warning in orange and Error in red, each a tinted panel with a matching icon, title and one-line description.",
+                        adaptive: true,
+                        alt: "Four status messages: Info in azure, Success in green, Warning in orange and Error in red, each a tinted panel with a matching icon, title and one-line description.",
                         fit: "fluid",
                         height: 548,
-                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Interface_colors_1.png",
+                        src: "https://res.cloudinary.com/monospaced/image/upload/Interface_colors_1.svg",
                         width: 1280,
                       }),
                       renderSetImage({
+                        adaptive: true,
                         alt: "Column and pie charts of component instance counts, with each of eight components in a distinct supporting color and a legend beneath.",
                         fit: "fluid",
                         height: 548,
-                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Interface_colors_2.png",
+                        src: "https://res.cloudinary.com/monospaced/image/upload/Interface_colors_2.svg",
                         width: 1280,
                       }),
                       renderSetImage({
+                        adaptive: true,
                         alt: "Three rows of generic avatar icons in circles, tinted through rose, violet and orange in alternating lighter and darker steps.",
                         fit: "fluid",
                         height: 548,
-                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Interface_colors_3.png",
+                        src: "https://res.cloudinary.com/monospaced/image/upload/Interface_colors_3.svg",
                         width: 1280,
                       }),
                       renderSetImage({
+                        adaptive: true,
                         alt: "A JavaScript sample syntax-highlighted in the brand palette: blue keywords, yellow class names, green strings, red constants and a gray italic comment.",
                         fit: "fluid",
                         height: 548,
-                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Interface_colors_4.png",
+                        src: "https://res.cloudinary.com/monospaced/image/upload/Interface_colors_4.svg",
                         width: 1280,
                       }),
                     ].join("")}</div>`,
@@ -446,34 +457,34 @@ export default class Brand {
                   renderSetFigure({
                     caption: "Web",
                     children: `<div class="docs-photo-treatment">${[
-                      renderSetImage({
+                      `<div class="docs-plate-subtle">${renderSetImage({
                         alt: "Bluesky profile header for Monospaced: a cyan halftone banner, the logomark as the circular avatar, and the handle @monospaced.com.",
                         fit: "fluid",
                         height: 853,
                         src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Web_1.png",
                         width: 1280,
-                      }),
-                      renderSetImage({
+                      })}</div>`,
+                      `<div class="docs-plate-subtle">${renderSetImage({
                         alt: "Link preview card for monospaced.com, showing the cyan halftone OG image above the site title and description.",
                         fit: "fluid",
                         height: 853,
                         src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Web_2.png",
                         width: 1280,
-                      }),
-                      renderSetImage({
+                      })}</div>`,
+                      `<div class="docs-plate-subtle">${renderSetImage({
                         alt: "A browser's shortcuts row with six site icons; the last is the Monospaced logomark on a brand cyan tile, labelled 'monospaced'",
                         fit: "fluid",
                         height: 853,
                         src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Web_3.png",
                         width: 1280,
-                      }),
-                      renderSetImage({
+                      })}</div>`,
+                      `<div class="docs-plate-subtle">${renderSetImage({
                         alt: "A Google search result for monospaced.com, with the logomark favicon beside the URL and the site description below.",
                         fit: "fluid",
                         height: 853,
                         src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Web_4.png",
                         width: 1280,
-                      }),
+                      })}</div>`,
                     ].join("")}</div>`,
                   }),
                   renderSetFigure({
