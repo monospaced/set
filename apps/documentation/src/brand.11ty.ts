@@ -457,34 +457,34 @@ export default class Brand {
                   renderSetFigure({
                     caption: "Web",
                     children: `<div class="docs-photo-treatment">${[
-                      renderSetImage({
+                      `<div class="docs-plate-subtle">${renderSetImage({
                         alt: "Bluesky profile header for Monospaced: a cyan halftone banner, the logomark as the circular avatar, and the handle @monospaced.com.",
                         fit: "fluid",
                         height: 853,
                         src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Web_1.png",
                         width: 1280,
-                      }),
-                      renderSetImage({
+                      })}</div>`,
+                      `<div class="docs-plate-subtle">${renderSetImage({
                         alt: "Link preview card for monospaced.com, showing the cyan halftone OG image above the site title and description.",
                         fit: "fluid",
                         height: 853,
                         src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Web_2.png",
                         width: 1280,
-                      }),
-                      renderSetImage({
+                      })}</div>`,
+                      `<div class="docs-plate-subtle">${renderSetImage({
                         alt: "A browser's shortcuts row with six site icons; the last is the Monospaced logomark on a brand cyan tile, labelled 'monospaced'",
                         fit: "fluid",
                         height: 853,
                         src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Web_3.png",
                         width: 1280,
-                      }),
-                      renderSetImage({
+                      })}</div>`,
+                      `<div class="docs-plate-subtle">${renderSetImage({
                         alt: "A Google search result for monospaced.com, with the logomark favicon beside the URL and the site description below.",
                         fit: "fluid",
                         height: 853,
                         src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Web_4.png",
                         width: 1280,
-                      }),
+                      })}</div>`,
                     ].join("")}</div>`,
                   }),
                   renderSetFigure({
