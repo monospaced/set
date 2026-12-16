@@ -1,5 +1,15 @@
 # @monospaced/set-playground
 
+## 0.29.0
+
+### Patch Changes
+
+- Updated dependencies [8d062da]
+- Updated dependencies [2f486ba]
+  - @monospaced/set-core@0.29.0
+  - @monospaced/set-react@0.29.0
+  - @monospaced/set-assets@0.29.0
+
 ## 0.28.2
 
 ### Patch Changes
