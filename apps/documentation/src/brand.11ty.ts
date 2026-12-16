@@ -73,7 +73,6 @@ export default class Brand {
                     caption: "Logo construction",
                     children: renderSetVideo({
                       autoPlay: true,
-                      controls: true,
                       height: 548,
                       loop: true,
                       muted: true,
