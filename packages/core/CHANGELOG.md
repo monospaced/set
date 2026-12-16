@@ -1,5 +1,23 @@
 # @monospaced/set-core
 
+## 0.29.0
+
+### Minor Changes
+
+- 8d062da: Autoplaying animation and video can be paused.
+
+  `Autoplay` is a new control, a sibling to `Lightswitch`: a pause and play button that switches motion off and on for the page and remembers the choice. It is hidden under reduced motion, where nothing autoplays.
+
+  `Root` takes `motion="off"`, which is what `Autoplay` sets. It emits `data-set-motion="off"`: `runSetFrames` holds the still, an animated `Image` shows its still, a `Video` doesn't autoplay, and an animated `Logo` doesn't play. `resolveSetMotion` and `watchSetMotion` let your own graphics follow it.
+
+- 2f486ba: Page has a skip link. It is the first thing in the page to take focus, out of view until it does, and jumps to the main region, so keyboard users can skip the header. Its text is `skipLinkLabel`, "Skip to content" by default.
+
+  `mainId` sets the id of the main region, `main` by default, and the link points at whatever it is. Set `skipLink: false` for a Page that isn't the whole document, such as one of several on a page, and give each its own `mainId`.
+
+### Patch Changes
+
+- @monospaced/set-icons@0.29.0
+
 ## 0.28.2
 
 ### Patch Changes
