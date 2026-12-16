@@ -194,7 +194,7 @@ export default class Brand {
                   }),
                   renderSetFigure({
                     caption: "Interface colors",
-                    children: `<div class="docs-photo-treatment">${[
+                    children: `<div class="docs-plate-quad">${[
                       renderSetImage({
                         alt: "Four status messages on dark cyan: Info in azure, Success in green, Warning in orange and Error in red, each a tinted panel with a matching icon, title and one-line description.",
                         fit: "fluid",
@@ -254,7 +254,7 @@ export default class Brand {
                       renderSetImage({
                         alt: "Magenta halftone photograph of a smiling woman among soap bubbles",
                         fit: "fluid",
-                        height: 480,
+                        height: 412,
                         sources: [
                           {
                             height: 960,
@@ -270,14 +270,21 @@ export default class Brand {
                               "https://res.cloudinary.com/monospaced/image/upload/2006-07-14_23.00.00--magenta--1x1--640--mid.png",
                             width: 640,
                           },
+                          {
+                            height: 480,
+                            media: "(min-width: 40em)",
+                            srcSet:
+                              "https://res.cloudinary.com/monospaced/image/upload/2006-07-14_23.00.00--magenta--1x1--480--mid.png",
+                            width: 480,
+                          },
                         ],
-                        src: "https://res.cloudinary.com/monospaced/image/upload/2006-07-14_23.00.00--magenta--1x1--480--mid.png",
-                        width: 480,
+                        src: "https://res.cloudinary.com/monospaced/image/upload/2006-07-14_23.00.00--magenta--21x9--960--mid.png",
+                        width: 960,
                       }),
                       renderSetImage({
                         alt: "Yellow halftone photograph of weathered wooden boards",
                         fit: "fluid",
-                        height: 160,
+                        height: 240,
                         sources: [
                           {
                             height: 320,
@@ -293,9 +300,16 @@ export default class Brand {
                               "https://res.cloudinary.com/monospaced/image/upload/2011-07-14_23.10.00--yellow--3x1--640--mid.png",
                             width: 640,
                           },
+                          {
+                            height: 160,
+                            media: "(min-width: 40em)",
+                            srcSet:
+                              "https://res.cloudinary.com/monospaced/image/upload/2011-07-14_23.10.00--yellow--3x1--480--mid.png",
+                            width: 480,
+                          },
                         ],
-                        src: "https://res.cloudinary.com/monospaced/image/upload/2011-07-14_23.10.00--yellow--3x1--480--mid.png",
-                        width: 480,
+                        src: "https://res.cloudinary.com/monospaced/image/upload/2011-07-14_23.10.00--yellow--4x1--960--mid.png",
+                        width: 960,
                       }),
                     ].join("")}</div>`,
                   }),
@@ -448,14 +462,14 @@ export default class Brand {
                         width: 1280,
                       }),
                       renderSetImage({
-                        alt: "A Google search result for monospaced.com, with the logomark favicon beside the URL and the site description below.",
+                        alt: "A browser's shortcuts row with six site icons; the last is the Monospaced logomark on a brand cyan tile, labelled 'monospaced'",
                         fit: "fluid",
                         height: 853,
                         src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Web_3.png",
                         width: 1280,
                       }),
                       renderSetImage({
-                        alt: "A browser's shortcuts row with six site icons; the last is the Monospaced logomark on a brand cyan tile, labelled 'monospaced'",
+                        alt: "A Google search result for monospaced.com, with the logomark favicon beside the URL and the site description below.",
                         fit: "fluid",
                         height: 853,
                         src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Web_4.png",
