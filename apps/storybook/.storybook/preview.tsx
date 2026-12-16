@@ -16,12 +16,17 @@ import type { Preview } from "@storybook/web-components-vite";
 import { type ComponentProps, useEffect, useState } from "react";
 
 import {
+  SET_AUTOPLAY_EVENT_CHANGE,
+  SET_AUTOPLAY_STORAGE_KEY,
+} from "../../../packages/core/src/components/autoplay/autoplay";
+import {
   SET_LIGHTSWITCH_EVENT_CHANGE,
   SET_LIGHTSWITCH_STORAGE_KEY,
 } from "../../../packages/core/src/components/lightswitch/lightswitch";
 import { renderSetRoot } from "../../../packages/core/src/components/root/root";
 import { renderSetSurface } from "../../../packages/core/src/components/surface/surface";
 import { isValidHtmlId } from "../../../packages/core/src/helpers/string";
+import { getStoredMotion } from "./motion-preference";
 import { getStoredTheme, getSystemTheme } from "./theme-preference";
 import { darkTheme, lightTheme } from "./themes";
 
@@ -98,6 +103,30 @@ if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
   window
     .matchMedia("(prefers-color-scheme: dark)")
     .addEventListener("change", patchAutoRoots);
+}
+
+/* A pause from the autoplay control holds on every story, so each root is
+   rendered with the stored choice, and roots already on the page follow a
+   change in place: from a control in this iframe, or from another
+   same-origin document through `storage`. */
+if (typeof window !== "undefined") {
+  const patchMotion = () => {
+    const motion = getStoredMotion();
+    for (const root of document.querySelectorAll(".set")) {
+      if (motion) {
+        root.setAttribute("data-set-motion", motion);
+      } else {
+        root.removeAttribute("data-set-motion");
+      }
+    }
+  };
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === SET_AUTOPLAY_STORAGE_KEY || event.key === null) {
+      patchMotion();
+    }
+  });
+  window.addEventListener(SET_AUTOPLAY_EVENT_CHANGE, patchMotion);
 }
 
 /* Docs pages are themed through this container so the docs chrome (title,
@@ -179,6 +208,7 @@ const preview: Preview = {
             brand: context.globals.brand,
             children: storyHtml,
             dir: context.globals.direction,
+            motion: getStoredMotion(),
             theme: withTheme ? resolvedTheme : undefined,
           }),
         );
@@ -196,6 +226,7 @@ const preview: Preview = {
             variant: context.globals.surface,
           }),
           dir: context.globals.direction,
+          motion: getStoredMotion(),
           theme: withTheme ? resolvedTheme : undefined,
         }),
       );

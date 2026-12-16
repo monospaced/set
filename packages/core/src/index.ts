@@ -1,4 +1,5 @@
 import { defineSetAlert } from "./components/alert/alert.js";
+import { defineSetAutoplay } from "./components/autoplay/autoplay.js";
 import { defineSetBanner } from "./components/banner/banner.js";
 import { defineSetImage } from "./components/image/image.js";
 import { defineSetLightswitch } from "./components/lightswitch/lightswitch.js";
@@ -16,6 +17,7 @@ import { defineSetVideo } from "./components/video/video.js";
  */
 export function defineSetComponents(): void {
   defineSetAlert();
+  defineSetAutoplay();
   defineSetBanner();
   defineSetImage();
   defineSetLightswitch();
@@ -38,6 +40,18 @@ export {
   type SetAlertSize,
   type SetAlertTone,
 } from "./components/alert/alert.js";
+export {
+  buildSetAutoplay,
+  defineSetAutoplay,
+  renderSetAutoplay,
+  SET_AUTOPLAY_EVENT_CHANGE,
+  SET_AUTOPLAY_SPEC,
+  SET_AUTOPLAY_STORAGE_KEY,
+  SET_AUTOPLAY_TAG_NAME,
+  type SetAutoplayAppearance,
+  type SetAutoplayProps,
+  type SetAutoplaySize,
+} from "./components/autoplay/autoplay.js";
 export {
   buildSetAvatar,
   getSetInitials,

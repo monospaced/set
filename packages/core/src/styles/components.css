@@ -3,6 +3,7 @@
 
 /* components */
 @import url("../components/alert/alert.css");
+@import url("../components/autoplay/autoplay.css");
 @import url("../components/avatar/avatar.css");
 @import url("../components/banner/banner.css");
 @import url("../components/badge/badge.css");
