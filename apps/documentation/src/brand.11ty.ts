@@ -67,7 +67,8 @@ export default class Brand {
               colStart: 2,
               colSpan: 10,
               children: `<div style="max-inline-size: 80rem">${renderSetStack({
-                gap: "xl",
+                gap: "md",
+                responsive: true,
                 children: [
                   renderSetFigure({
                     caption: "Logo construction",
@@ -77,7 +78,9 @@ export default class Brand {
                       loop: true,
                       muted: true,
                       playsInline: true,
-                      src: "https://res.cloudinary.com/monospaced/video/upload/Logo_constructions_muqw7c.mp4",
+                      poster:
+                        "https://res.cloudinary.com/monospaced/video/upload/so_9,f_auto,q_auto/Logo_construction.jpg",
+                      src: "https://res.cloudinary.com/monospaced/video/upload/Logo_construction.mp4",
                       width: 1280,
                     }),
                   }),
@@ -115,7 +118,7 @@ export default class Brand {
                     children: renderSetImage({
                       alt: "Type specimen on near-black: the name Berkeley Mono TX-02 above a dashed rule, then 'Hamburgefonstiv' and the digits zero to nine",
                       height: 548,
-                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Typeface_whbldp.png",
+                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Typeface.png",
                       width: 1280,
                     }),
                   }),
@@ -124,7 +127,7 @@ export default class Brand {
                     children: renderSetImage({
                       alt: "A sample sentence set in light monospaced type on near-black: 'Execute gzip benchmarks to analyse quirky dev proxy flaws before building json.'",
                       height: 548,
-                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Prose_typography_kfovbp.png",
+                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Prose_typography.png",
                       width: 1280,
                     }),
                   }),
