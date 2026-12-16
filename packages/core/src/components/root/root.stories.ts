@@ -27,6 +27,7 @@ export const Default = {
     dir: undefined,
     id: "",
     lang: "",
+    motion: undefined,
     theme: undefined,
   },
   render: (args: SetRootProps) => renderSetRoot({ ...args }),

@@ -6,6 +6,11 @@ export {
   type AlertDismissHandler,
   type AlertProps,
 } from "./components/alert/alert.js";
+export {
+  Autoplay,
+  type AutoplayChangeHandler,
+  type AutoplayProps,
+} from "./components/autoplay/autoplay.js";
 export { Avatar, type AvatarProps } from "./components/avatar/avatar.js";
 export { Badge, type BadgeProps } from "./components/badge/badge.js";
 export {

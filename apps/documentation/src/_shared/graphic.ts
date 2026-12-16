@@ -100,6 +100,12 @@ const surfaceAttributes = (graphic: DocsGraphic): string => {
   return ` data-set-surface="${context.surface}"${theme}`;
 };
 
+/**
+ * The graphics that keep moving, which their drawings do by giving a frame
+ * period. Marked in the markup so the layout knows the page autoplays.
+ */
+const GRAPHIC_LOOPS: ReadonlySet<DocsGraphic> = new Set(["motion"]);
+
 export const isDocsGraphic = (name: string): name is DocsGraphic =>
   Object.hasOwn(GRAPHIC_LABELS, name);
 
@@ -107,7 +113,7 @@ export const isDocsGraphic = (name: string): name is DocsGraphic =>
 export const GRAPHICS_SCRIPT = `<script type="module" src="/assets/scripts/graphics.js"></script>`;
 
 const renderFrame = (graphic: DocsGraphic, attributes: string): string =>
-  `<div class="docs-graphic" data-graphic="${graphic}" ${attributes}>
+  `<div class="docs-graphic" data-graphic="${graphic}"${GRAPHIC_LOOPS.has(graphic) ? " data-loops" : ""} ${attributes}>
     <canvas${surfaceAttributes(graphic)}></canvas>${GRAPHIC_LAYERS[graphic]?.() ?? ""}
   </div>`;
 

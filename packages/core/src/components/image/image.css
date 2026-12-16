@@ -43,7 +43,7 @@
      * the base; the flip is a single opacity step, so an ambient loop absorbs
      * the phase mismatch. Without JS there is no render-anchored timer to clip
      * the hand-off — the lead simply holds its last frame and the base stays
-     * covered. Under reduced motion the lead is hidden. */
+     * covered. Under reduced motion, or with motion off, the lead is hidden. */
     &[data-sequenced] {
       position: relative;
 
@@ -70,6 +70,11 @@
         [data-layer="lead"] {
           display: none;
         }
+      }
+
+      &:where([data-set-motion="off"], [data-set-motion="off"] *)
+        [data-layer="lead"] {
+        display: none;
       }
     }
 

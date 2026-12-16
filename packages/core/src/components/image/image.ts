@@ -1,5 +1,10 @@
 import { serializeSetNode, type SetNode } from "../../helpers/node.js";
 import { normalizeOptionalHtmlId } from "../../helpers/string.js";
+import {
+  resolveSetMotion,
+  SET_MOTION_ATTRIBUTE,
+  watchSetMotion,
+} from "../../runtime/motion.js";
 import type { SetComponentSpec } from "../../spec.js";
 import type { SetAspectRatio } from "../../types.js";
 
@@ -518,25 +523,77 @@ export function defineSetImage(): void {
   if (customElements.get(SET_IMAGE_TAG_NAME)) return;
 
   const reducedMotionMedia = "(prefers-reduced-motion: reduce)";
+  const noPreferenceMedia = "(prefers-reduced-motion: no-preference)";
+
+  // What a source's media becomes with motion switched off. A still is
+  // limited to reduced motion, so that condition is dropped and the rest,
+  // which picks the size, is kept. A lead's motion source matches nothing.
+  const stillMedia = (media: string): string => {
+    if (media.includes(noPreferenceMedia)) return "not all";
+    if (!media.includes(reducedMotionMedia)) return media;
+    return media
+      .replaceAll(`${reducedMotionMedia} and `, "")
+      .replaceAll(reducedMotionMedia, "all");
+  };
 
   class SetImageElement extends HTMLElement {
+    #media = new WeakMap<HTMLSourceElement, string>();
+    #stopWatching: (() => void) | undefined;
+
     connectedCallback(): void {
-      // Only sequenced images (lead overlays) have anything to enhance; a
-      // paired image has one lead per scheme, so anchor every one.
+      // Only animated images have anything to enhance.
+      if (!this.hasAttribute("data-animated")) return;
+
+      this.#stopWatching?.();
+      this.#stopWatching = watchSetMotion(this, () => {
+        this.#sync();
+      });
+      this.#sync();
+    }
+
+    disconnectedCallback(): void {
+      this.#stopWatching?.();
+      this.#stopWatching = undefined;
+    }
+
+    // A picture picks its source by media query alone, so with motion
+    // switched off the sources' queries are rewritten to pick the stills,
+    // and put back when motion returns. Under reduced motion the queries
+    // already pick the stills.
+    #sync(): void {
+      const off = this.closest(`[${SET_MOTION_ATTRIBUTE}="off"]`) !== null;
+
+      // The leads whose sources changed are loading a different file.
+      const reloading = new Set<Element>();
+      for (const source of this.querySelectorAll("source")) {
+        const media = this.#media.get(source) ?? source.media;
+        this.#media.set(source, media);
+        const next = off ? stillMedia(media) : media;
+        if (source.media === next) continue;
+        source.media = next;
+        const lead = source.closest('[data-layer="lead"]');
+        if (lead) reloading.add(lead);
+      }
+
+      // A sequenced image has a lead overlay to hand off from; a paired
+      // image has one per scheme. Without motion CSS hides the overlays, so
+      // the sequence is left alone, and armed again when motion returns.
       const leads = this.querySelectorAll<HTMLElement>('[data-layer="lead"]');
-      if (leads.length === 0) return;
+      if (!resolveSetMotion(this)) {
+        for (const lead of leads) lead.removeAttribute("data-sequencing");
+        return;
+      }
 
-      // Reduced motion: CSS hides the overlays — leave the sequence alone.
-      const windowRef = this.ownerDocument.defaultView;
-      if (windowRef?.matchMedia?.(reducedMotionMedia).matches) return;
-
-      for (const lead of leads) this.#anchor(lead);
+      for (const lead of leads) {
+        if (lead.hasAttribute("data-sequencing")) continue;
+        this.#anchor(lead, reloading.has(lead));
+      }
     }
 
     // Arm the overlay's hide from playback readiness. The CSS hide only runs
     // once `data-sequencing` is set, so until then the lead holds its last
     // frame — nothing can clip the hand-off before the frames have loaded.
-    #anchor(lead: HTMLElement): void {
+    #anchor(lead: HTMLElement, reloading = false): void {
       const img = lead.querySelector("img");
       if (!img) return;
 
@@ -548,8 +605,9 @@ export function defineSetImage(): void {
       // loading its source — arming then would hide before the frames render
       // and clip a slow load. `naturalWidth` is only non-zero once real pixels
       // have loaded, so gate on it; otherwise wait for the load (or error, so
-      // a broken source still hides).
-      if (img.complete && img.naturalWidth > 0) {
+      // a broken source still hides). A lead that is loading a different file
+      // still reads as complete from the last one, so it always waits.
+      if (!reloading && img.complete && img.naturalWidth > 0) {
         start();
       } else {
         img.addEventListener("load", start, { once: true });

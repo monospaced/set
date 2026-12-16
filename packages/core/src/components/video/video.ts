@@ -1,5 +1,6 @@
 import { serializeSetNode, type SetNode } from "../../helpers/node.js";
 import { normalizeOptionalHtmlId } from "../../helpers/string.js";
+import { resolveSetMotion, watchSetMotion } from "../../runtime/motion.js";
 import type { SetComponentSpec } from "../../spec.js";
 
 export const SET_VIDEO_TAG_NAME = "set-video";
@@ -107,24 +108,21 @@ export function renderSetVideo(props: SetVideoProps): string {
   return serializeSetNode(buildSetVideo(props));
 }
 
-const reducedMotionMedia = "(prefers-reduced-motion: reduce)";
-
 /**
  * Defines the `set-video` custom element runtime.
  *
  * Safe to call multiple times. Existing SSR-rendered `set-video` hosts will
- * upgrade in place. Hosts whose video declares `autoplay` are paused while
- * `(prefers-reduced-motion: reduce)` matches — the `autoplay` attribute is
- * withdrawn so pending playback cannot start — and resume when it stops
- * matching.
+ * upgrade in place. Hosts whose video declares `autoplay` are paused under
+ * reduced motion, or with motion switched off — the `autoplay` attribute is
+ * withdrawn so pending playback cannot start — and resume when motion is
+ * allowed again.
  */
 export function defineSetVideo(): void {
   if (customElements.get(SET_VIDEO_TAG_NAME)) return;
 
   class SetVideoElement extends HTMLElement {
     #autoPlayIntent = false;
-    #mediaQuery: MediaQueryList | undefined;
-    #onMediaChange: (() => void) | undefined;
+    #stopWatching: (() => void) | undefined;
 
     connectedCallback(): void {
       const video = this.querySelector("video");
@@ -133,30 +131,23 @@ export function defineSetVideo(): void {
       this.#autoPlayIntent ||= video.hasAttribute("autoplay");
       if (!this.#autoPlayIntent) return;
 
-      const windowRef = this.ownerDocument.defaultView;
-      if (!windowRef || typeof windowRef.matchMedia !== "function") return;
-
-      this.#mediaQuery = windowRef.matchMedia(reducedMotionMedia);
-      this.#onMediaChange = () => {
+      this.#stopWatching?.();
+      this.#stopWatching = watchSetMotion(this, () => {
         this.#syncPlayback();
-      };
-      this.#mediaQuery.addEventListener("change", this.#onMediaChange);
+      });
       this.#syncPlayback();
     }
 
     disconnectedCallback(): void {
-      if (this.#mediaQuery && this.#onMediaChange) {
-        this.#mediaQuery.removeEventListener("change", this.#onMediaChange);
-      }
-      this.#mediaQuery = undefined;
-      this.#onMediaChange = undefined;
+      this.#stopWatching?.();
+      this.#stopWatching = undefined;
     }
 
     #syncPlayback(): void {
       const video = this.querySelector("video");
-      if (!video || !this.#mediaQuery) return;
+      if (!video) return;
 
-      if (this.#mediaQuery.matches) {
+      if (!resolveSetMotion(this)) {
         video.removeAttribute("autoplay");
         video.pause();
       } else {
@@ -183,7 +174,7 @@ export const SET_VIDEO_SPEC: SetComponentSpec = {
     autoPlay: {
       default: false,
       description:
-        "Starts playback automatically. Browsers only honor this when `muted` is also set. Suspended when the user prefers reduced motion.",
+        "Starts playback automatically. Browsers only honor this when `muted` is also set. Suspended under reduced motion, or with motion switched off.",
       type: { kind: "boolean" },
     },
     controls: {

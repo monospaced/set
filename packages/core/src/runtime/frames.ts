@@ -2,9 +2,7 @@
  * The clock for a graphic that moves in steps: one frame per period, such as
  * a `--set-motion-frame-*` token, counted from a designed still at frame 0.
  */
-import { matchSetMedia } from "../helpers/scheme.js";
-
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+import { resolveSetMotion, watchSetMotion } from "./motion.js";
 
 export interface SetFramesOptions {
   /** Called when the frame changes: draw frame `frame` here. */
@@ -21,7 +19,7 @@ export interface SetFramesOptions {
  * Frame 0 is the designed still: draw it yourself before the clock starts.
  * The clock runs only while the element is on screen, the page is visible
  * and motion is allowed. A pause resumes where it stopped. Under reduced
- * motion it returns to frame 0 and holds there.
+ * motion, or with motion switched off, it returns to frame 0 and holds there.
  *
  * @param element - The element whose visibility gates the clock.
  * @param options - The period and frame callback.
@@ -33,10 +31,10 @@ export function runSetFrames(
 ): () => void {
   const document = element.ownerDocument;
   const view = document.defaultView;
-  const reducedMotion = matchSetMedia(element, REDUCED_MOTION_QUERY);
   if (!view || !(period > 0)) return () => {};
 
   let frame = 0;
+  let motion = resolveSetMotion(element);
   let onScreen = false;
   let request = 0;
   let start: number | undefined;
@@ -53,7 +51,7 @@ export function runSetFrames(
   };
 
   const update = (): void => {
-    if (onScreen && !document.hidden && !reducedMotion?.matches) {
+    if (onScreen && !document.hidden && motion) {
       request ||= view.requestAnimationFrame(tick);
       return;
     }
@@ -61,7 +59,7 @@ export function runSetFrames(
     view.cancelAnimationFrame(request);
     request = 0;
     start = undefined;
-    if (reducedMotion?.matches && frame !== 0) {
+    if (!motion && frame !== 0) {
       frame = 0;
       onFrame(frame);
     }
@@ -73,12 +71,15 @@ export function runSetFrames(
   });
   observer.observe(element);
   document.addEventListener("visibilitychange", update);
-  reducedMotion?.addEventListener("change", update);
+  const stopWatching = watchSetMotion(element, (next) => {
+    motion = next;
+    update();
+  });
 
   return () => {
     observer.disconnect();
     document.removeEventListener("visibilitychange", update);
-    reducedMotion?.removeEventListener("change", update);
+    stopWatching();
     view.cancelAnimationFrame(request);
     request = 0;
   };

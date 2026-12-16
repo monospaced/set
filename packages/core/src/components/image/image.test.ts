@@ -914,6 +914,79 @@ describe("defineSetImage", () => {
     expect(lead.hasAttribute("data-sequencing")).toBe(true);
   });
 
+  it("picks the stills while motion is switched off", async () => {
+    defineSetImage();
+    const root = mountImage(
+      renderSetImage({
+        sources: [
+          {
+            media: "(min-width: 64em)",
+            srcSet: "https://cdn/wide.webp",
+            stillSrc: "https://cdn/wide.svg",
+          },
+        ],
+        src: "https://cdn/animation.webp",
+        stillSrc: "https://cdn/still.svg",
+      }),
+    );
+    const media = (): string[] =>
+      Array.from(root.querySelectorAll("source"), (source) => source.media);
+    const withMotion = media();
+
+    root.setAttribute("data-set-motion", "off");
+    await Promise.resolve();
+    // Each still keeps the query that picks its size; the motion source
+    // after them is never reached.
+    expect(media()).toEqual(["(min-width: 64em)", "all", "(min-width: 64em)"]);
+
+    root.removeAttribute("data-set-motion");
+    await Promise.resolve();
+    expect(media()).toEqual(withMotion);
+  });
+
+  it("leaves the sequence alone while motion is switched off", async () => {
+    defineSetImage();
+
+    const host = document.createElement("div");
+    host.className = "set";
+    host.setAttribute("data-set-motion", "off");
+    host.innerHTML = renderSetImage({
+      leadSrc: "https://cdn/load-scan.webp",
+      src: "https://cdn/scan.webp",
+      stillSrc: "https://cdn/still.svg",
+    });
+    const lead = host.querySelector<HTMLElement>('[data-layer="lead"]');
+    const img = lead?.querySelector("img");
+    const source = lead?.querySelector("source");
+    if (!lead || !img || !source) throw new Error("expected a lead overlay");
+    Object.defineProperty(img, "complete", { configurable: true, value: true });
+    Object.defineProperty(img, "naturalWidth", {
+      configurable: true,
+      value: 10,
+    });
+
+    document.body.replaceChildren(host);
+
+    // The lead's motion source matches nothing, and the hand-off isn't armed.
+    expect(source.media).toBe("not all");
+    expect(lead.hasAttribute("data-sequencing")).toBe(false);
+
+    // Motion returns: the lead loads its frames again, so the hand-off
+    // waits for that load even though the last file reads as complete.
+    host.removeAttribute("data-set-motion");
+    await Promise.resolve();
+    expect(source.media).toBe("(prefers-reduced-motion: no-preference)");
+    expect(lead.hasAttribute("data-sequencing")).toBe(false);
+
+    img.dispatchEvent(new Event("load"));
+    expect(lead.hasAttribute("data-sequencing")).toBe(true);
+
+    // Switched off again, the hand-off is disarmed.
+    host.setAttribute("data-set-motion", "off");
+    await Promise.resolve();
+    expect(lead.hasAttribute("data-sequencing")).toBe(false);
+  });
+
   it("upgrades a non-sequenced image to an inert host", () => {
     defineSetImage();
     const root = mountImage(
