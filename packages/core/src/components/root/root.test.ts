@@ -85,6 +85,21 @@ describe("renderSetRoot", () => {
     expect(root.hasAttribute("data-set-theme")).toBe(false);
   });
 
+  it("renders motion attribute when switched off", () => {
+    const root = mountRoot(
+      renderSetRoot({
+        children: "<p>content</p>",
+        motion: "off",
+      }),
+    );
+    expect(root.getAttribute("data-set-motion")).toBe("off");
+  });
+
+  it("does not render motion attribute when omitted", () => {
+    const root = mountRoot(renderSetRoot({ children: "<p>content</p>" }));
+    expect(root.hasAttribute("data-set-motion")).toBe(false);
+  });
+
   it("renders dir when provided", () => {
     const root = mountRoot(
       renderSetRoot({

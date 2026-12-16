@@ -5,6 +5,7 @@ import type { SetComponentSpec } from "../../spec.js";
 export type SetBrand = "mnsp" | "wrfr";
 export type SetDirection = "ltr" | "rtl";
 export type SetAppOverscrollBehavior = "none";
+export type SetMotion = "off";
 export type SetTheme = "light" | "dark";
 
 export interface SetRootProps {
@@ -22,6 +23,8 @@ export interface SetRootProps {
   id?: string;
   /** Optional BCP47 language tag (e.g. `en-GB`). */
   lang?: string;
+  /** Stops autoplaying animation and video; emits `data-set-motion="off"`. */
+  motion?: SetMotion;
   /** Optional explicit theme variant. */
   theme?: SetTheme;
 }
@@ -40,6 +43,7 @@ export function buildSetRoot({
   dir,
   id,
   lang,
+  motion,
   theme,
 }: SetRootProps): SetNode {
   const normalizedId = normalizeOptionalHtmlId(id);
@@ -53,6 +57,7 @@ export function buildSetRoot({
       "data-app-overscroll-behavior":
         appOverscrollBehavior === "none" ? "none" : undefined,
       "data-set-brand": brand,
+      "data-set-motion": motion === "off" ? "off" : undefined,
       "data-set-theme": theme,
       id: normalizedId,
       lang: lang === "" ? undefined : lang,
@@ -66,7 +71,7 @@ export function buildSetRoot({
  * SSR renderer for the Set root component.
  *
  * Emits a `<div>` with the Set root class, required `data-set-brand`,
- * optional `data-set-theme`, and optional `dir`/`lang` attributes, then injects
+ * optional `data-set-motion` and `data-set-theme`, and optional `dir`/`lang` attributes, then injects
  * the provided HTML content inside.
  *
  * @param props - Root component props.
@@ -115,6 +120,10 @@ export const SET_ROOT_SPEC: SetComponentSpec = {
       description: "BCP47 language tag (e.g. `en-GB`).",
       type: { kind: "string" },
     },
+    motion: {
+      description: "Stops autoplaying animation and video.",
+      type: { kind: "enum", values: ["off"] },
+    },
     theme: {
       description: "Colour theme.",
       type: { kind: "enum", values: ["light", "dark"] },
@@ -143,6 +152,12 @@ export const SET_ROOT_SPEC: SetComponentSpec = {
         attribute: "data-set-brand",
         condition: { kind: "always" },
         value: { kind: "prop", prop: "brand" },
+      },
+      {
+        target: { on: "host" },
+        attribute: "data-set-motion",
+        condition: { kind: "when-equals", prop: "motion", to: "off" },
+        value: { kind: "literal", text: "off" },
       },
       {
         target: { on: "host" },

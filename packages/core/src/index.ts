@@ -339,6 +339,7 @@ export {
   type SetAppOverscrollBehavior,
   type SetBrand,
   type SetDirection,
+  type SetMotion,
   type SetRootProps,
   type SetTheme,
 } from "./components/root/root.js";
@@ -425,6 +426,7 @@ export {
 } from "./runtime/dither.js";
 export type { SetEasing } from "./runtime/easing.js";
 export { runSetFrames, type SetFramesOptions } from "./runtime/frames.js";
+export { resolveSetMotion, watchSetMotion } from "./runtime/motion.js";
 export {
   resolveSetColor,
   resolveSetEasing,

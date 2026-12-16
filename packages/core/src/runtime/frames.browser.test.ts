@@ -17,6 +17,7 @@ const mountGraphic = (top = "0px") => {
 };
 
 afterEach(async () => {
+  document.body.removeAttribute("data-set-motion");
   await emulateMedia([{ name: "prefers-reduced-motion", value: "" }]);
 });
 
@@ -76,6 +77,38 @@ describe("runSetFrames", () => {
     const calls = onFrame.mock.calls.length;
     await wait(100);
     expect(onFrame).toHaveBeenCalledTimes(calls);
+    stop();
+  });
+
+  it("holds the designed still while motion is switched off", async () => {
+    const element = mountGraphic();
+    document.body.setAttribute("data-set-motion", "off");
+    const onFrame = vi.fn();
+    const stop = runSetFrames(element, { onFrame, period: 20 });
+
+    await wait(150);
+    expect(onFrame).not.toHaveBeenCalled();
+    stop();
+  });
+
+  it("returns to frame 0 when motion is switched off, and runs again when it is switched on", async () => {
+    const element = mountGraphic();
+    const onFrame = vi.fn();
+    const stop = runSetFrames(element, { onFrame, period: 20 });
+
+    await wait(100);
+    expect(onFrame).toHaveBeenCalled();
+    document.body.setAttribute("data-set-motion", "off");
+    await nextFrames();
+
+    expect(onFrame).toHaveBeenLastCalledWith(0);
+    const calls = onFrame.mock.calls.length;
+    await wait(100);
+    expect(onFrame).toHaveBeenCalledTimes(calls);
+
+    document.body.removeAttribute("data-set-motion");
+    await wait(100);
+    expect(onFrame.mock.calls.length).toBeGreaterThan(calls);
     stop();
   });
 

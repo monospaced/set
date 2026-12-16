@@ -24,6 +24,7 @@ export function Root(props: RootProps): ReturnType<typeof reactify> {
     dir,
     id,
     lang,
+    motion,
     theme,
     ...rest
   } = props;
@@ -35,6 +36,7 @@ export function Root(props: RootProps): ReturnType<typeof reactify> {
     dir,
     id,
     lang,
+    motion,
     theme,
   });
   return reactify(

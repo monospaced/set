@@ -101,6 +101,7 @@ All UI meets [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/).
 ### Motion
 
 - **Under `prefers-reduced-motion`, nothing moves.** Where the motion carries meaning, a non-moving change, such as a fade, can stand in. Canvas and WebGL don't get this for free: render a designed still. `runSetFrames` holds a stepped graphic on its still under reduced motion.
+- **`Root`'s `motion="off"` stops autoplaying animation and video.** Set's components follow it. A graphic you draw yourself follows it through `runSetFrames` or the `*SetMotion` helpers, and custom CSS through a `[data-set-motion="off"]` ancestor.
 
 ### Imagery
 

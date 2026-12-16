@@ -149,6 +149,10 @@
           animation: none;
         }
       }
+
+      :where([data-set-motion="off"]) & .mark rect:nth-child(n) {
+        animation: none;
+      }
     }
   }
 

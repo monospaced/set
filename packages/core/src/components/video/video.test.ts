@@ -231,6 +231,33 @@ describe("defineSetVideo", () => {
     expect(HTMLMediaElement.prototype.pause).toHaveBeenCalled();
   });
 
+  it("withdraws autoplay while motion is switched off", () => {
+    document.body.innerHTML = `<div class="set" data-set-motion="off">${renderSetVideo(
+      { autoPlay: true, muted: true, src: "/clip.mp4" },
+    )}</div>`;
+    const video = getVideo(document.body);
+
+    expect(video.hasAttribute("autoplay")).toBe(false);
+    expect(HTMLMediaElement.prototype.pause).toHaveBeenCalled();
+  });
+
+  it("follows motion as it is switched off and on", async () => {
+    const root = mountVideo(
+      renderSetVideo({ autoPlay: true, muted: true, src: "/clip.mp4" }),
+    );
+    const video = getVideo(root);
+    expect(video.hasAttribute("autoplay")).toBe(true);
+
+    root.setAttribute("data-set-motion", "off");
+    await Promise.resolve();
+    expect(video.hasAttribute("autoplay")).toBe(false);
+    expect(HTMLMediaElement.prototype.pause).toHaveBeenCalled();
+
+    root.removeAttribute("data-set-motion");
+    await Promise.resolve();
+    expect(video.hasAttribute("autoplay")).toBe(true);
+  });
+
   it("leaves non-autoplay videos untouched", () => {
     mediaQueryMatches = true;
     const root = mountVideo(renderSetVideo({ src: "/clip.mp4" }));
