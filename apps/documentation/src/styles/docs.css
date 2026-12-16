@@ -882,9 +882,17 @@ html {
     }
   }
 
-  /* One large image beside two stacked ones: 3:2, then 1:1 over 3:1. The
-     narrow column is sized so the pair, with the gap between them, is
-     exactly as tall as the large image. */
+  /* Four images that stay two by two at every width. */
+  .docs-plate-quad {
+    display: grid;
+    gap: var(--set-spacing-vertical-300) var(--set-spacing-horizontal-300);
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Three images, stacked until there is room for one large image beside
+     the other two: 3:2, then 1:1 over 3:1. The narrow column is sized so
+     the pair, with the gap between them, is exactly as tall as the large
+     image. */
   .docs-photo-lockup {
     --docs-photo-lockup-gap-block: var(--set-spacing-vertical-300);
     --docs-photo-lockup-gap-inline: var(--set-spacing-horizontal-300);
@@ -892,18 +900,22 @@ html {
     align-items: start;
     display: grid;
     gap: var(--docs-photo-lockup-gap-block) var(--docs-photo-lockup-gap-inline);
-    grid-template-columns:
-      1fr
-      calc(
-        (
-            100% - var(--docs-photo-lockup-gap-inline) - 1.5 *
-              var(--docs-photo-lockup-gap-block)
-          ) /
-          3
-      );
+    grid-template-columns: 1fr;
 
-    > :first-child {
-      grid-row: span 2;
+    @media (width >=40em) {
+      grid-template-columns:
+        1fr
+        calc(
+          (
+              100% - var(--docs-photo-lockup-gap-inline) - 1.5 *
+                var(--docs-photo-lockup-gap-block)
+            ) /
+            3
+        );
+
+      > :first-child {
+        grid-row: span 2;
+      }
     }
   }
 }
