@@ -77,6 +77,7 @@ export default class Brand {
                       height: 548,
                       loop: true,
                       muted: true,
+                      playsInline: true,
                       src: "https://res.cloudinary.com/monospaced/video/upload/Logo_constructions_muqw7c.mp4",
                       width: 1280,
                     }),
@@ -92,13 +93,12 @@ export default class Brand {
                   }),
                   renderSetFigure({
                     caption: "Logomark animation",
-                    children: renderSetVideo({
-                      autoPlay: true,
-                      controls: true,
+                    children: renderSetImage({
+                      alt: "The logomark drawing itself in white on black, one pixel cell at a time, in a loop",
                       height: 548,
-                      loop: true,
-                      muted: true,
-                      src: "https://res.cloudinary.com/monospaced/video/upload/Logomark_xval0a.mp4",
+                      src: "https://res.cloudinary.com/monospaced/image/upload/Logomark.webp",
+                      stillSrc:
+                        "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/Logomark_still.png",
                       width: 1280,
                     }),
                   }),
