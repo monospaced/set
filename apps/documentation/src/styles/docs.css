@@ -134,6 +134,20 @@ html {
     margin: auto;
     position: absolute;
 
+    /* One logo per scheme, each shown only in its own. */
+    &[data-scheme="light"] {
+      display: var(--set-effect-display-scheme-light, block);
+    }
+
+    &[data-scheme="dark"] {
+      display: var(--set-effect-display-scheme-dark, none);
+    }
+
+    /* The wrapper that locks the logo's theme adds no box of its own. */
+    > [data-set-content-theme] {
+      display: contents;
+    }
+
     .docs-graphic:not([data-drawn]) > & {
       display: none;
     }

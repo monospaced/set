@@ -64,31 +64,39 @@ const GRAPHIC_LABELS: Record<DocsGraphic, string> = {
  * canvas shouldn't redraw: Brand's logo, with its boot animation.
  */
 const GRAPHIC_LAYERS: Partial<Record<DocsGraphic, () => string>> = {
-  // Locked to the dark theme, as a Surface's `contentTheme` locks its
-  // content, so the logo's neutral is white on the cyan in either theme.
+  // The logo's neutral is white on the light theme's cyan and black on the
+  // dark theme's, the reverse of the page, so there is one logo per scheme,
+  // each locked to the other theme as a Surface's `contentTheme` locks its
+  // content. Only the one for the current scheme is shown.
   brand: () =>
-    `<div class="docs-graphic-logo" data-set-surface="default" data-set-content-theme="dark">${renderSetLogo(
-      {
-        animated: true,
-        label: "Monospaced",
-        size: "fill",
-        tone: "neutral",
-      },
-    )}</div>`,
+    (
+      [
+        ["light", "dark"],
+        ["dark", "light"],
+      ] as const
+    )
+      .map(
+        ([scheme, contentTheme]) =>
+          `<div class="docs-graphic-logo" data-scheme="${scheme}"><div data-set-surface="default" data-set-content-theme="${contentTheme}">${renderSetLogo(
+            {
+              animated: true,
+              label: "Monospaced",
+              size: "fill",
+              tone: "neutral",
+            },
+          )}</div></div>`,
+      )
+      .join(""),
 };
 
 /**
  * Canvases set on a Set surface, as a Surface component sets its content,
- * so the drawing reads its tokens there: Brand locked to the light theme, so
- * its cyan field stays the light theme's brand cyan, the same as the logo
- * images below it. Only the canvas is locked, so until it draws, the frame
- * behind it shows the page's own subtle background.
+ * so the drawing reads its tokens there. None at present: Brand's cyan field
+ * follows the page's theme.
  */
 const GRAPHIC_SURFACES: Partial<
   Record<DocsGraphic, { contentTheme?: "dark" | "light"; surface: string }>
-> = {
-  brand: { contentTheme: "light", surface: "default" },
-};
+> = {};
 
 /** A graphic's surface, as attributes. */
 const surfaceAttributes = (graphic: DocsGraphic): string => {
