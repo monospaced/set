@@ -13,7 +13,7 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: `${specToComponentDescription(SET_AUTOPLAY_SPEC)}\n\nA pause here holds on every page, until it is played again.`,
+        component: specToComponentDescription(SET_AUTOPLAY_SPEC),
       },
     },
   },
