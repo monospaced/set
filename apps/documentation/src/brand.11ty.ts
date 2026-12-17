@@ -243,7 +243,7 @@ export default class Brand {
                       renderSetImage({
                         alt: "Cyan halftone photograph of a city seen from above, with a railway cutting through dense rooftops",
                         fit: "fluid",
-                        height: 640,
+                        height: 960,
                         sources: [
                           {
                             height: 1280,
@@ -259,8 +259,15 @@ export default class Brand {
                               "https://res.cloudinary.com/monospaced/image/upload/2016-05-14_17.55.53--cyan--3x2--mid.png",
                             width: 1280,
                           },
+                          {
+                            height: 640,
+                            media: "(min-width: 40em)",
+                            srcSet:
+                              "https://res.cloudinary.com/monospaced/image/upload/2016-05-14_17.55.53--cyan--3x2--960--mid.png",
+                            width: 960,
+                          },
                         ],
-                        src: "https://res.cloudinary.com/monospaced/image/upload/2016-05-14_17.55.53--cyan--3x2--960--mid.png",
+                        src: "https://res.cloudinary.com/monospaced/image/upload/2016-05-14_17.55.53--cyan--1x1--960--mid.png",
                         width: 960,
                       }),
                       renderSetImage({
@@ -430,13 +437,15 @@ export default class Brand {
                   renderSetFigure({
                     caption: "Logo on photo treatment",
                     children: renderSetImage({
-                      alt: "Monospaced logo in white on a cyan halftone photograph of cumulonimbus clouds",
+                      alt: "Monospaced logo in white over a changing series of cyan halftone photographs: cloud, a curtain, bare branches and city buildings",
                       fit: "fluid",
                       sources: [
                         {
                           height: 1280,
                           media: "(min-width: 92.75em)",
                           srcSet:
+                            "https://res.cloudinary.com/monospaced/image/upload/Logo_on_photo_treatment_animated_1920.webp",
+                          stillSrc:
                             "https://res.cloudinary.com/monospaced/image/upload/Logo_on_photo_treatment_1920.png",
                           width: 1920,
                         },
@@ -444,6 +453,8 @@ export default class Brand {
                           height: 854,
                           media: "(min-width: 40em)",
                           srcSet:
+                            "https://res.cloudinary.com/monospaced/image/upload/Logo_on_photo_treatment_animated.webp",
+                          stillSrc:
                             "https://res.cloudinary.com/monospaced/image/upload/Logo_on_photo_treatment.png",
                           width: 1280,
                         },
@@ -451,6 +462,8 @@ export default class Brand {
                           height: 640,
                           media: "(min-width: 24em)",
                           srcSet:
+                            "https://res.cloudinary.com/monospaced/image/upload/Logo_on_photo_treatment_animated_960.webp",
+                          stillSrc:
                             "https://res.cloudinary.com/monospaced/image/upload/Logo_on_photo_treatment_960.png",
                           width: 960,
                         },
@@ -458,11 +471,15 @@ export default class Brand {
                           height: 427,
                           media: "(min-width: 20em)",
                           srcSet:
+                            "https://res.cloudinary.com/monospaced/image/upload/Logo_on_photo_treatment_animated_640.webp",
+                          stillSrc:
                             "https://res.cloudinary.com/monospaced/image/upload/Logo_on_photo_treatment_640.png",
                           width: 640,
                         },
                       ],
-                      src: "https://res.cloudinary.com/monospaced/image/upload/Logo_on_photo_treatment_640.png",
+                      src: "https://res.cloudinary.com/monospaced/image/upload/Logo_on_photo_treatment_animated_640.webp",
+                      stillSrc:
+                        "https://res.cloudinary.com/monospaced/image/upload/Logo_on_photo_treatment_640.png",
                     }),
                   }),
                   renderSetFigure({
