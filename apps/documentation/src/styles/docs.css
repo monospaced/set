@@ -912,7 +912,8 @@ html {
   /* Three images, stacked until there is room for one large image beside
      the other two: 3:2, then 1:1 over 3:1. The narrow column is sized so
      the pair, with the gap between them, is exactly as tall as the large
-     image. */
+     image. Stacked they are 1:1, 21:9 and 4:1, close to the same shares of
+     the whole. */
   .docs-photo-lockup {
     --docs-photo-lockup-gap-block: var(--set-spacing-vertical-300);
     --docs-photo-lockup-gap-inline: var(--set-spacing-horizontal-300);
