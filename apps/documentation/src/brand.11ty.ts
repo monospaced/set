@@ -419,6 +419,15 @@ export default class Brand {
                     ].join("")}</div>`,
                   }),
                   renderSetFigure({
+                    caption: "Drawn graphics",
+                    children: `<div class="docs-photo-treatment">${[
+                      renderGraphic("floppy"),
+                      renderGraphic("teapot"),
+                      renderGraphic("typestract"),
+                      renderGraphic("separations"),
+                    ].join("")}</div>`,
+                  }),
+                  renderSetFigure({
                     caption: "Logo on photo treatment",
                     children: renderSetImage({
                       alt: "Monospaced logo in white on a cyan halftone photograph of cumulonimbus clouds",

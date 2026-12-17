@@ -18,12 +18,16 @@ export type DocsGraphic =
   | "design"
   | "develop"
   | "effect"
+  | "floppy"
   | "imagery"
   | "layout"
   | "motion"
   | "radius"
+  | "separations"
   | "skills"
   | "spacing"
+  | "teapot"
+  | "typestract"
   | "typography";
 
 /**
@@ -46,15 +50,23 @@ const GRAPHIC_LABELS: Record<DocsGraphic, string> = {
     "Lines of code drawn as blocks on a grid of character cells, indented by their nesting, the names among them in cyan.",
   effect:
     "A large square lifted off the page, its soft shadow drawn as a dither.",
+  floppy:
+    "A five and a quarter inch floppy disk sliding out of a clear cyan sleeve: a square black jacket with a cyan label, a round hub window and the slot the drive reads through.",
   imagery: "A sun setting over water, drawn in a two-level dither.",
   layout: "Planes of ink and dithered tone on a twelve-column grid.",
   motion:
     "Blocks stepping back and forth across a grid of dots on an ease-in-out curve.",
   radius: "Two vast rounded squares, one corner of each in view.",
+  separations:
+    "A cube printed as three plates of colored dots, cyan, magenta and yellow, slightly out of register so each ink shows on its own at the edges, with a register mark at either side.",
   skills:
     "A stack of punched computer cards, an ink one on top of two cyan ones, its rectangular holes showing the cyan through them.",
   spacing:
     "One square repeated on a grid, the gaps growing through Set's spacing scale toward the centre.",
+  teapot:
+    "A teapot, the standard test object of early computer graphics, turning on the spot: shaded in square pixels of two cyans, with a dithered shadow.",
+  typestract:
+    "An abstract figure typed in single characters: three leaning sheets stepping down the page, hyphens in black and bars in cyan, making crosses where one is typed over another.",
   typography:
     'A giant "Aa" made of small letter a\'s, heavy inside and thin outside.',
 };
@@ -112,7 +124,7 @@ const surfaceAttributes = (graphic: DocsGraphic): string => {
  * The graphics that keep moving, which their drawings do by giving a frame
  * period. Marked in the markup so the layout knows the page autoplays.
  */
-const GRAPHIC_LOOPS: ReadonlySet<DocsGraphic> = new Set(["motion"]);
+const GRAPHIC_LOOPS: ReadonlySet<DocsGraphic> = new Set(["motion", "teapot"]);
 
 export const isDocsGraphic = (name: string): name is DocsGraphic =>
   Object.hasOwn(GRAPHIC_LABELS, name);
