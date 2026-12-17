@@ -3,7 +3,7 @@
  * `data.brand.*`.
  */
 export default {
-  strapline: "The Monospaced visual identity, always evolving.",
+  strapline: "The Monospaced visual identity.",
   title: "Brand",
 } as const;
 
