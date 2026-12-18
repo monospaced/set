@@ -126,6 +126,16 @@ export default class Brand {
                     }),
                   }),
                   renderSetFigure({
+                    caption: "Display typography",
+                    children: renderSetImage({
+                      adaptive: true,
+                      alt: "The word Heading set large in semibold, condensed monospaced type, filling the width of the plate",
+                      height: 548,
+                      src: "https://res.cloudinary.com/monospaced/image/upload/Display_typography.svg",
+                      width: 1280,
+                    }),
+                  }),
+                  renderSetFigure({
                     caption: "Prose typography",
                     children: renderSetImage({
                       adaptive: true,
