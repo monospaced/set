@@ -223,9 +223,13 @@ export default class Index {
                 rowStart: 1,
                 rowStartNarrow: 2,
                 rowStartWide: 1,
-                // Not Text, which can't take its fluid size.
+                // Not Text, which can't take its fluid size. The name links
+                // to Monospaced, without its possessive.
                 children: `<div class="docs-home-strapline">
-                  <p class="text">${escapeHtml(site.description)}</p>
+                  <p class="text">${escapeHtml(site.description).replace(
+                    site.organization,
+                    `<a href="https://monospaced.com">${site.organization}</a>`,
+                  )}</p>
                 </div>`,
               }),
             ].join(""),
