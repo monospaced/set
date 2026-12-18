@@ -239,24 +239,17 @@ html {
       }
     }
 
-    /* The link in the strapline keeps the text color, as Set's link cyan
-       has no contrast over the photograph, and is marked by an underline
-       in that color, so the line has the text's contrast. No visited
-       color: it reads the same before and after. */
+    /* Text-colored: Set's link cyan has no contrast over the photograph. */
     .text a {
       color: inherit;
       text-decoration-line: underline;
 
-      /* A hairline that grows with the type: 1px at the strapline's
-         smallest size, step 400's 20px. */
+      /* 1px at the strapline's smallest size, 20px. */
       text-decoration-thickness: 0.05em;
       text-underline-offset: var(
         --set-typography-prose-link-hover-decoration-offset
       );
 
-      /* The underline moves on hover and stays there when pressed, as the
-         name takes the interactive color. It goes under the focus ring,
-         which marks the link instead. */
       @media (any-hover: hover) {
         &:hover {
           text-underline-offset: var(
