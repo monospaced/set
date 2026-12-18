@@ -225,7 +225,10 @@ export default class Index {
                 rowStartWide: 1,
                 // Not Text, which can't take its fluid size.
                 children: `<div class="docs-home-strapline">
-                  <p class="text">${escapeHtml(site.description)}</p>
+                  <p class="text">${escapeHtml(site.description).replace(
+                    site.organization,
+                    `<a href="https://monospaced.com">${site.organization}</a>`,
+                  )}</p>
                 </div>`,
               }),
             ].join(""),

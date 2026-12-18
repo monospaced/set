@@ -239,6 +239,37 @@ html {
       }
     }
 
+    /* Text-colored: Set's link cyan has no contrast over the photograph. */
+    .text a {
+      color: inherit;
+      text-decoration-line: underline;
+
+      /* 1px at the strapline's smallest size, 20px. */
+      text-decoration-thickness: 0.05em;
+      text-underline-offset: var(
+        --set-typography-prose-link-hover-decoration-offset
+      );
+
+      @media (any-hover: hover) {
+        &:hover {
+          text-underline-offset: var(
+            --set-typography-prose-link-active-decoration-offset
+          );
+        }
+      }
+
+      &:active {
+        color: var(--set-color-interactive-default);
+        text-underline-offset: var(
+          --set-typography-prose-link-active-decoration-offset
+        );
+      }
+
+      &:focus-visible {
+        text-decoration-line: none;
+      }
+    }
+
     /* Beside the title, centred so it overflows evenly when taller. */
     @container (min-inline-size: 57em) {
       block-size: calc(
