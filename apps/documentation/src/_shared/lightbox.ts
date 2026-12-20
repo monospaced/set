@@ -3,6 +3,7 @@ import {
   renderSetContainer,
   renderSetImage,
   renderSetInline,
+  type SetButtonProps,
   type SetImageProps,
 } from "@monospaced/set-core";
 
@@ -23,9 +24,20 @@ export const renderLightboxImage = (
     full && renderSetImage({ ...props, ...full }),
   );
 
+const renderBarButton = (
+  props: Pick<SetButtonProps, "icon" | "iconMirrored" | "id" | "label">,
+): string =>
+  renderSetButton({
+    ...props,
+    appearance: "text",
+    labelVisibility: "hidden",
+    size: "sm",
+    tone: "neutral",
+  });
+
 /**
- * The lightbox and its script, once per page. Its close button is laid out as
- * the page header is, so it opens exactly over the lightswitch.
+ * The lightbox and its script, once per page. Its bar is laid out as the page
+ * header is, so the close button opens exactly over the lightswitch.
  */
 export const renderLightbox = (): string =>
   `<dialog class="docs-lightbox">
@@ -34,16 +46,29 @@ export const renderLightbox = (): string =>
       gutter: "narrow",
       maxInlineSize: "none",
       children: renderSetInline({
+        gap: "xs",
         justify: "end",
-        children: renderSetButton({
-          appearance: "text",
-          icon: "close",
-          label: "Close",
-          labelVisibility: "hidden",
-          size: "sm",
-          tone: "neutral",
-        }),
+        children: [
+          renderBarButton({
+            icon: "arrow-left",
+            iconMirrored: "rtl",
+            id: "docs-lightbox-previous",
+            label: "Previous",
+          }),
+          renderBarButton({
+            icon: "arrow-right",
+            iconMirrored: "rtl",
+            id: "docs-lightbox-next",
+            label: "Next",
+          }),
+          renderBarButton({
+            icon: "close",
+            id: "docs-lightbox-close",
+            label: "Close",
+          }),
+        ].join(""),
       }),
     })}</div>
+    <p class="status visually-hidden" role="status"></p>
   </dialog>
   <script type="module" src="/assets/scripts/lightbox.js"></script>`;

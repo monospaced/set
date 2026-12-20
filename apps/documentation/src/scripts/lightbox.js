@@ -1,11 +1,21 @@
 /**
  * Docs lightbox: puts a button over each `.docs-lightbox-item`, which opens a
- * copy of its media in the page's one dialog.
+ * copy of its media in the page's one dialog. The arrow buttons and keys go
+ * through every item on the page, in order, stopping at either end.
  */
 import { mountGraphic } from "./graphics.js";
 
 const dialog = document.querySelector(".docs-lightbox");
+const bar = dialog.querySelector(".bar");
 const stage = dialog.querySelector(".stage");
+const status = dialog.querySelector(".status");
+const closeButton = document.getElementById("docs-lightbox-close");
+const nextButton = document.getElementById("docs-lightbox-next");
+const previousButton = document.getElementById("docs-lightbox-previous");
+
+/** Each item with its label, its trigger and, once made, its slide. */
+const entries = [];
+let current = 0;
 
 /** The item's larger version if it has one, otherwise a copy of its media. */
 const createSlide = (item) => {
@@ -37,57 +47,111 @@ const clearStage = () => {
   }
 };
 
-const enhance = (item, label) => {
-  let slide;
+const show = (index) => {
+  const entry = entries[index];
+  const { height, width } = entry.item.getBoundingClientRect();
 
-  const open = () => {
-    const { height, width } = item.getBoundingClientRect();
-    const isNew = !slide;
-    slide ??= createSlide(item);
-    slide.style.setProperty("--docs-lightbox-ratio", String(width / height));
+  current = index;
+  entry.slide ??= createSlide(entry.item);
+  entry.slide.style.setProperty(
+    "--docs-lightbox-ratio",
+    String(width / height),
+  );
 
-    clearStage();
-    slide.hidden = false;
-    if (!slide.isConnected) stage.append(slide);
-    dialog.setAttribute("aria-label", label);
-    dialog.showModal();
+  clearStage();
+  entry.slide.hidden = false;
+  if (!entry.slide.isConnected) stage.append(entry.slide);
 
-    const graphic = slide.querySelector(".docs-graphic");
-    if (isNew && graphic) {
-      delete graphic.dataset.drawn;
-      mountGraphic(graphic);
-    }
-  };
+  dialog.setAttribute("aria-label", entry.label);
+  previousButton.disabled = index === 0;
+  nextButton.disabled = index === entries.length - 1;
 
-  const trigger = document.createElement("button");
-  trigger.className = "trigger";
-  trigger.type = "button";
-  trigger.setAttribute("aria-haspopup", "dialog");
-  const text = document.createElement("span");
-  text.className = "visually-hidden";
-  text.textContent = `Enlarge ${label}`;
-  trigger.append(text);
-  trigger.addEventListener("click", open);
-  item.append(trigger);
+  const graphic = entry.slide.querySelector(".docs-graphic");
+  if (graphic && !entry.mounted) {
+    entry.mounted = true;
+    delete graphic.dataset.drawn;
+    mountGraphic(graphic);
+  }
+
+  // Made ahead, so their images are loading before they're asked for.
+  for (const neighbor of [entries[index - 1], entries[index + 1]]) {
+    if (neighbor) neighbor.slide ??= createSlide(neighbor.item);
+  }
+};
+
+const open = (index) => {
+  status.textContent = "";
+  show(index);
+  dialog.showModal();
+  closeButton.focus();
+};
+
+const step = (offset) => {
+  const entry = entries[current + offset];
+  if (!entry) return;
+
+  show(current + offset);
+  status.textContent = entry.label;
+
+  // A disabled button can't keep the focus.
+  if (previousButton.disabled && document.activeElement === previousButton) {
+    nextButton.focus();
+  } else if (nextButton.disabled && document.activeElement === nextButton) {
+    previousButton.focus();
+  }
+
+  // The page follows along behind, ready for the lightbox to close.
+  entry.item.scrollIntoView({ block: "center" });
 };
 
 for (const figure of document.querySelectorAll("figure")) {
   const caption = figure.querySelector("figcaption")?.textContent.trim() ?? "";
   const items = [...figure.querySelectorAll(".docs-lightbox-item")];
 
-  items.forEach((item, index) => {
-    enhance(
-      item,
+  for (const [position, item] of items.entries()) {
+    const index = entries.length;
+    const label =
       items.length > 1
-        ? `${caption}, ${index + 1} of ${items.length}`
-        : caption,
-    );
-  });
+        ? `${caption}, ${position + 1} of ${items.length}`
+        : caption;
+
+    const trigger = document.createElement("button");
+    trigger.className = "trigger";
+    trigger.type = "button";
+    trigger.setAttribute("aria-haspopup", "dialog");
+    const text = document.createElement("span");
+    text.className = "visually-hidden";
+    text.textContent = `Enlarge ${label}`;
+    trigger.append(text);
+    trigger.addEventListener("click", () => open(index));
+    item.append(trigger);
+
+    entries.push({ item, label, trigger });
+  }
 }
 
-// Anywhere closes it, the close button included.
-dialog.addEventListener("click", () => dialog.close());
+previousButton.addEventListener("click", () => step(-1));
+nextButton.addEventListener("click", () => step(1));
+closeButton.addEventListener("click", () => dialog.close());
+
+// Anywhere but the bar, where a click may be a near miss for a button.
+dialog.addEventListener("click", (event) => {
+  if (!bar.contains(event.target)) dialog.close();
+});
+
+dialog.addEventListener("keydown", (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+
+  event.preventDefault();
+  const forward =
+    getComputedStyle(dialog).direction === "rtl" ? "ArrowLeft" : "ArrowRight";
+  step(event.key === forward ? 1 : -1);
+});
+
 // The event comes late, so the dialog may already be open again.
 dialog.addEventListener("close", () => {
-  if (!dialog.open) clearStage();
+  if (dialog.open) return;
+  clearStage();
+  entries[current].trigger.focus({ preventScroll: true });
 });
