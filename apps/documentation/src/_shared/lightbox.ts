@@ -11,8 +11,8 @@ import {
 
 /**
  * Media that opens in the page's lightbox. `full` is what to show there when
- * a copy of the media itself would be too small a file. `label` names media
- * outside a figure, which has no caption to name it.
+ * a copy of the media itself would be too small a file. `label` names the
+ * media there in place of its figure's caption, or where it has no figure.
  */
 export const renderLightboxItem = (
   media: string,
@@ -20,15 +20,19 @@ export const renderLightboxItem = (
 ): string =>
   `<div class="docs-lightbox-item"${label ? ` data-label="${escapeHtml(label)}"` : ""}><div class="media">${media}</div>${full ? `<template>${full}</template>` : ""}</div>`;
 
-/** An image that opens in the lightbox, with any props that change there. */
+/**
+ * An image that opens in the lightbox, with any props that change there and
+ * its own label, as for `renderLightboxItem`.
+ */
 export const renderLightboxImage = (
   props: SetImageProps,
   full?: Partial<SetImageProps>,
+  label?: string,
 ): string =>
-  renderLightboxItem(
-    renderSetImage(props),
-    full && { full: renderSetImage({ ...props, ...full }) },
-  );
+  renderLightboxItem(renderSetImage(props), {
+    full: full && renderSetImage({ ...props, ...full }),
+    label,
+  });
 
 const renderBarButton = (
   props: Pick<SetButtonProps, "icon" | "iconMirrored" | "id" | "label">,

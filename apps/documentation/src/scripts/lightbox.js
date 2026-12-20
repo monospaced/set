@@ -112,15 +112,15 @@ const step = (offset) => {
 };
 
 /**
- * An item's caption, from its figure or its own label, and a label that adds
- * its place in the figure.
+ * An item's caption, its own or its figure's, and a label that adds its place
+ * in a figure whose caption it shares.
  */
 const getNames = (item) => {
+  const own = item.dataset.label;
+  if (own) return { caption: own, label: own };
+
   const figure = item.closest("figure");
-  if (!figure) {
-    const caption = item.dataset.label ?? "";
-    return { caption, label: caption };
-  }
+  if (!figure) return { caption: "", label: "" };
 
   const caption = figure.querySelector("figcaption")?.textContent.trim() ?? "";
   const items = [...figure.querySelectorAll(".docs-lightbox-item")];

@@ -437,6 +437,7 @@ export default class Brand {
                             },
                           ],
                         },
+                        "Animated photo treatment",
                       ),
                       renderLightboxImage(
                         {
@@ -507,6 +508,7 @@ export default class Brand {
                             },
                           ],
                         },
+                        "Adaptive photo treatment",
                       ),
                     ].join("")}</div>`,
                   }),
@@ -724,7 +726,7 @@ export default class Brand {
                     }),
                   }),
                   renderSetFigure({
-                    caption: "Posters",
+                    caption: "Poster",
                     children: `<div class="docs-plate-stack">${[
                       renderLightboxImage({
                         alt: "Two posters in wooden frames on a dark wall: one sets the word Monospaced ten times, with a bold run of letters stepping along it line by line, the other a tall grid of spectrum color swatches, in the proportion of the logomark, above the name Monospaced set in type",
