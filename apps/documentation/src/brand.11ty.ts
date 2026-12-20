@@ -116,44 +116,37 @@ export default class Brand {
                   //   }),
                   // }),
                   renderSetFigure({
-                    caption: "Typeface",
-                    children: renderSetImage({
-                      adaptive: true,
-                      alt: "Type specimen: the name Berkeley Mono TX-02 above a dashed rule, then 'Hamburgefonstiv' and the digits zero to nine",
-                      height: 548,
-                      src: "https://res.cloudinary.com/monospaced/image/upload/Typeface.svg",
-                      width: 1280,
-                    }),
-                  }),
-                  renderSetFigure({
-                    caption: "Display typography",
-                    children: renderSetImage({
-                      adaptive: true,
-                      alt: "The word Heading set large in semibold, condensed monospaced type, filling the width of the plate",
-                      height: 548,
-                      src: "https://res.cloudinary.com/monospaced/image/upload/Display_typography.svg",
-                      width: 1280,
-                    }),
-                  }),
-                  renderSetFigure({
-                    caption: "Prose typography",
-                    children: renderSetImage({
-                      adaptive: true,
-                      alt: "A sample sentence set in monospaced type: 'Execute gzip benchmarks to analyse quirky dev proxy flaws before building json.'",
-                      height: 548,
-                      src: "https://res.cloudinary.com/monospaced/image/upload/Prose_typography.svg",
-                      width: 1280,
-                    }),
-                  }),
-                  renderSetFigure({
-                    caption: "Monospace typography",
-                    children: renderSetImage({
-                      adaptive: true,
-                      alt: "A code sample distinguishing easily confused glyphs — capital O, zero, capital I, one, and lowercase l — with arrow and comparison ligatures",
-                      height: 548,
-                      src: "https://res.cloudinary.com/monospaced/image/upload/Monospace_typography.svg",
-                      width: 1280,
-                    }),
+                    caption: "Typography",
+                    children: `<div class="docs-photo-treatment">${[
+                      renderSetImage({
+                        adaptive: true,
+                        alt: "Type specimen: the name Berkeley Mono TX-02 above a dashed rule, then 'Hamburgefonstiv' and the digits zero to nine",
+                        height: 548,
+                        src: "https://res.cloudinary.com/monospaced/image/upload/Typeface.svg",
+                        width: 1280,
+                      }),
+                      renderSetImage({
+                        adaptive: true,
+                        alt: "A sample sentence set in monospaced type: 'Execute gzip benchmarks to analyse quirky dev proxy flaws before building json.'",
+                        height: 548,
+                        src: "https://res.cloudinary.com/monospaced/image/upload/Prose_typography.svg",
+                        width: 1280,
+                      }),
+                      renderSetImage({
+                        adaptive: true,
+                        alt: "The word Heading set large in semibold, condensed monospaced type, filling the width of the plate",
+                        height: 548,
+                        src: "https://res.cloudinary.com/monospaced/image/upload/Display_typography.svg",
+                        width: 1280,
+                      }),
+                      renderSetImage({
+                        adaptive: true,
+                        alt: "A code sample distinguishing easily confused glyphs — capital O, zero, capital I, one, and lowercase l — with arrow and comparison ligatures",
+                        height: 548,
+                        src: "https://res.cloudinary.com/monospaced/image/upload/Monospace_typography.svg",
+                        width: 1280,
+                      }),
+                    ].join("")}</div>`,
                   }),
                   renderSetFigure({
                     caption: "Iconography",
@@ -559,6 +552,39 @@ export default class Brand {
                     ].join("")}</div>`,
                   }),
                   renderSetFigure({
+                    caption: "Tablet",
+                    children: `<div class="docs-photo-treatment">${[
+                      renderSetImage({
+                        alt: "A tablet showing the Screen web app in light mode, with a wide magenta halftone photograph above a short description of the tool.",
+                        fit: "fluid",
+                        height: 960,
+                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/c_limit,w_1280/Tablet_1.jpg",
+                        width: 1280,
+                      }),
+                      renderSetImage({
+                        alt: "A tablet showing an article on monospaced.com in dark mode, with paragraphs and links set in monospaced type.",
+                        fit: "fluid",
+                        height: 960,
+                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/c_limit,w_1280/Tablet_2.jpg",
+                        width: 1280,
+                      }),
+                      renderSetImage({
+                        alt: "A tablet showing the Set component Storybook in dark mode: a sidebar listing components, beside a drawn graphic of electronic chips joined by cyan circuit traces.",
+                        fit: "fluid",
+                        height: 960,
+                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/c_limit,w_1280/Tablet_3.jpg",
+                        width: 1280,
+                      }),
+                      renderSetImage({
+                        alt: "A tablet on an oak table showing the monospaced.com homepage in light mode: the Monospaced logo in black over a cyan halftone photograph of cloud, with the strapline at the foot.",
+                        fit: "fluid",
+                        height: 960,
+                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/c_limit,w_1280/Tablet_4.jpg",
+                        width: 1280,
+                      }),
+                    ].join("")}</div>`,
+                  }),
+                  renderSetFigure({
                     caption: "Stickers",
                     children: renderSetImage({
                       alt: "A silver laptop lid on an oak table, covered in Monospaced stickers: the logo and logomark in cyan, a magenta logomark, a strip of four logomark colorways, a set square, a stack of punch cards, a dithered cube, a cartoon portrait and a television test card.",
@@ -569,12 +595,20 @@ export default class Brand {
                   }),
                   renderSetFigure({
                     caption: "Posters",
-                    children: renderSetImage({
-                      alt: "Two posters in wooden frames on a dark wall: one sets the word Monospaced ten times, with a bold run of three letters stepping along it line by line, the other a tall grid of spectrum color swatches, in the proportion of the logomark, above the name Monospaced set in type",
-                      height: 960,
-                      src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/c_limit,w_2560/Posters_whvojg.jpg",
-                      width: 1280,
-                    }),
+                    children: `<div class="docs-plate-stack">${[
+                      renderSetImage({
+                        alt: "Two posters in wooden frames on a dark wall: one sets the word Monospaced ten times, with a bold run of letters stepping along it line by line, the other a tall grid of spectrum color swatches, in the proportion of the logomark, above the name Monospaced set in type",
+                        height: 960,
+                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/c_limit,w_2560/Poster_pair.jpg",
+                        width: 1280,
+                      }),
+                      renderSetImage({
+                        alt: "A poster in a wooden frame on a dark wall: a cyan halftone photograph of a sailing boat on calm water, under the letters Mnspcd set large across the top",
+                        height: 960,
+                        src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/c_limit,w_2560/Poster.jpg",
+                        width: 1280,
+                      }),
+                    ].join("")}</div>`,
                   }),
                 ].join(""),
               })}</div>`,
