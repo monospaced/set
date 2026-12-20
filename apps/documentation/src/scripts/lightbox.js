@@ -104,30 +104,34 @@ const step = (offset) => {
   entry.item.scrollIntoView({ block: "center" });
 };
 
-for (const figure of document.querySelectorAll("figure")) {
+/** An item's own label, or its figure's caption and its place in the figure. */
+const getLabel = (item) => {
+  const figure = item.closest("figure");
+  if (!figure) return item.dataset.label ?? "";
+
   const caption = figure.querySelector("figcaption")?.textContent.trim() ?? "";
   const items = [...figure.querySelectorAll(".docs-lightbox-item")];
+  return items.length > 1
+    ? `${caption}, ${items.indexOf(item) + 1} of ${items.length}`
+    : caption;
+};
 
-  for (const [position, item] of items.entries()) {
-    const index = entries.length;
-    const label =
-      items.length > 1
-        ? `${caption}, ${position + 1} of ${items.length}`
-        : caption;
+for (const item of document.querySelectorAll(".docs-lightbox-item")) {
+  const index = entries.length;
+  const label = getLabel(item);
 
-    const trigger = document.createElement("button");
-    trigger.className = "trigger";
-    trigger.type = "button";
-    trigger.setAttribute("aria-haspopup", "dialog");
-    const text = document.createElement("span");
-    text.className = "visually-hidden";
-    text.textContent = `Enlarge ${label}`;
-    trigger.append(text);
-    trigger.addEventListener("click", () => open(index));
-    item.append(trigger);
+  const trigger = document.createElement("button");
+  trigger.className = "trigger";
+  trigger.type = "button";
+  trigger.setAttribute("aria-haspopup", "dialog");
+  const text = document.createElement("span");
+  text.className = "visually-hidden";
+  text.textContent = `Enlarge ${label}`;
+  trigger.append(text);
+  trigger.addEventListener("click", () => open(index));
+  item.append(trigger);
 
-    entries.push({ item, label, trigger });
-  }
+  entries.push({ item, label, trigger });
 }
 
 previousButton.addEventListener("click", () => step(-1));

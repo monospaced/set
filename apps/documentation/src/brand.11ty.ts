@@ -64,7 +64,7 @@ export default class Brand {
                     responsive: true,
                     size: "lg",
                   }),
-                  renderGraphic("brand"),
+                  renderLightboxItem(renderGraphic("brand"), { label: "Logo" }),
                 ].join(""),
               }),
             }),

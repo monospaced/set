@@ -979,6 +979,7 @@ html {
 
   /* Media with a button over it that opens it in the lightbox. */
   .docs-lightbox-item {
+    max-inline-size: var(--set-layout-container-max-width-default);
     position: relative;
 
     .trigger {
