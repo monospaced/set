@@ -62,6 +62,11 @@ const show = (index) => {
   entry.slide.hidden = false;
   if (!entry.slide.isConnected) stage.append(entry.slide);
 
+  // With motion off the video has lost its autoplay, and keeps its still.
+  for (const video of entry.slide.querySelectorAll("video[autoplay]")) {
+    video.currentTime = 0;
+  }
+
   dialog.setAttribute("aria-label", entry.label);
   previousButton.disabled = index === 0;
   nextButton.disabled = index === entries.length - 1;
