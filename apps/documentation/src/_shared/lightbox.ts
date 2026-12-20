@@ -4,6 +4,7 @@ import {
   renderSetContainer,
   renderSetImage,
   renderSetInline,
+  renderSetText,
   type SetButtonProps,
   type SetImageProps,
 } from "@monospaced/set-core";
@@ -51,25 +52,38 @@ export const renderLightbox = (): string =>
       gutter: "narrow",
       maxInlineSize: "none",
       children: renderSetInline({
-        gap: "xs",
-        justify: "end",
+        gap: "sm",
+        justify: "between",
+        nowrap: true,
         children: [
-          renderBarButton({
-            icon: "arrow-left",
-            iconMirrored: "rtl",
-            id: "docs-lightbox-previous",
-            label: "Previous",
-          }),
-          renderBarButton({
-            icon: "arrow-right",
-            iconMirrored: "rtl",
-            id: "docs-lightbox-next",
-            label: "Next",
-          }),
-          renderBarButton({
-            icon: "close",
-            id: "docs-lightbox-close",
-            label: "Close",
+          `<div class="caption">${renderSetText({
+            as: "p",
+            children: "",
+            id: "docs-lightbox-caption",
+            size: "sm",
+          })}</div>`,
+          renderSetInline({
+            gap: "xs",
+            nowrap: true,
+            children: [
+              renderBarButton({
+                icon: "arrow-left",
+                iconMirrored: "rtl",
+                id: "docs-lightbox-previous",
+                label: "Previous",
+              }),
+              renderBarButton({
+                icon: "arrow-right",
+                iconMirrored: "rtl",
+                id: "docs-lightbox-next",
+                label: "Next",
+              }),
+              renderBarButton({
+                icon: "close",
+                id: "docs-lightbox-close",
+                label: "Close",
+              }),
+            ].join(""),
           }),
         ].join(""),
       }),

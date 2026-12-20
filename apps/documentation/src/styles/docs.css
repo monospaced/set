@@ -1022,6 +1022,12 @@ html {
       position: absolute;
     }
 
+    /* One line tall, as the buttons are, so a caption that wraps keeps its
+       first line beside them and runs on below the bar. */
+    .caption {
+      block-size: var(--set-spacing-vertical-700);
+    }
+
     .stage {
       align-items: center;
       block-size: 100%;

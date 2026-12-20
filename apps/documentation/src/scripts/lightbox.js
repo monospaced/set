@@ -9,11 +9,12 @@ const dialog = document.querySelector(".docs-lightbox");
 const bar = dialog.querySelector(".bar");
 const stage = dialog.querySelector(".stage");
 const status = dialog.querySelector(".status");
+const captionText = document.getElementById("docs-lightbox-caption");
 const closeButton = document.getElementById("docs-lightbox-close");
 const nextButton = document.getElementById("docs-lightbox-next");
 const previousButton = document.getElementById("docs-lightbox-previous");
 
-/** Each item with its label, its trigger and, once made, its slide. */
+/** Each item with its names, its trigger and, once made, its slide. */
 const entries = [];
 let current = 0;
 
@@ -67,6 +68,7 @@ const show = (index) => {
     video.currentTime = 0;
   }
 
+  captionText.textContent = entry.caption;
   dialog.setAttribute("aria-label", entry.label);
   previousButton.disabled = index === 0;
   nextButton.disabled = index === entries.length - 1;
@@ -109,21 +111,29 @@ const step = (offset) => {
   entry.item.scrollIntoView({ block: "center" });
 };
 
-/** An item's own label, or its figure's caption and its place in the figure. */
-const getLabel = (item) => {
+/**
+ * An item's caption, from its figure or its own label, and a label that adds
+ * its place in the figure.
+ */
+const getNames = (item) => {
   const figure = item.closest("figure");
-  if (!figure) return item.dataset.label ?? "";
+  if (!figure) {
+    const caption = item.dataset.label ?? "";
+    return { caption, label: caption };
+  }
 
   const caption = figure.querySelector("figcaption")?.textContent.trim() ?? "";
   const items = [...figure.querySelectorAll(".docs-lightbox-item")];
-  return items.length > 1
-    ? `${caption}, ${items.indexOf(item) + 1} of ${items.length}`
-    : caption;
+  const label =
+    items.length > 1
+      ? `${caption}, ${items.indexOf(item) + 1} of ${items.length}`
+      : caption;
+  return { caption, label };
 };
 
 for (const item of document.querySelectorAll(".docs-lightbox-item")) {
   const index = entries.length;
-  const label = getLabel(item);
+  const { caption, label } = getNames(item);
 
   const trigger = document.createElement("button");
   trigger.className = "trigger";
@@ -136,7 +146,7 @@ for (const item of document.querySelectorAll(".docs-lightbox-item")) {
   trigger.addEventListener("click", () => open(index));
   item.append(trigger);
 
-  entries.push({ item, label, trigger });
+  entries.push({ caption, item, label, trigger });
 }
 
 previousButton.addEventListener("click", () => step(-1));
