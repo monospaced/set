@@ -526,6 +526,7 @@ export default class Brand {
                     children: renderLightboxImage({
                       alt: "Monospaced logo in white over a changing series of cyan halftone photographs: cloud, a curtain, bare branches and city buildings",
                       fit: "fluid",
+                      height: 640,
                       sources: [
                         {
                           height: 1280,
@@ -545,28 +546,11 @@ export default class Brand {
                             "https://res.cloudinary.com/monospaced/image/upload/Logo_on_photo_treatment.png",
                           width: 1280,
                         },
-                        {
-                          height: 640,
-                          media: "(min-width: 24em)",
-                          srcSet:
-                            "https://res.cloudinary.com/monospaced/image/upload/Logo_on_photo_treatment_animated_960.webp",
-                          stillSrc:
-                            "https://res.cloudinary.com/monospaced/image/upload/Logo_on_photo_treatment_960.png",
-                          width: 960,
-                        },
-                        {
-                          height: 427,
-                          media: "(min-width: 20em)",
-                          srcSet:
-                            "https://res.cloudinary.com/monospaced/image/upload/Logo_on_photo_treatment_animated_640.webp",
-                          stillSrc:
-                            "https://res.cloudinary.com/monospaced/image/upload/Logo_on_photo_treatment_640.png",
-                          width: 640,
-                        },
                       ],
-                      src: "https://res.cloudinary.com/monospaced/image/upload/Logo_on_photo_treatment_animated_640.webp",
+                      src: "https://res.cloudinary.com/monospaced/image/upload/Logo_on_photo_treatment_animated_960.webp",
                       stillSrc:
-                        "https://res.cloudinary.com/monospaced/image/upload/Logo_on_photo_treatment_640.png",
+                        "https://res.cloudinary.com/monospaced/image/upload/Logo_on_photo_treatment_960.png",
+                      width: 960,
                     }),
                   }),
                   renderSetFigure({
