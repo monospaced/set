@@ -1,7 +1,8 @@
 /**
  * Docs lightbox: puts a button over each `.docs-lightbox-item`, which opens a
- * copy of its media in the page's one dialog. The arrow buttons and keys go
- * through every item on the page, in order, stopping at either end.
+ * copy of its media in the page's one dialog. The arrow buttons, the arrow
+ * keys and swiping go through every item on the page, in order, stopping at
+ * either end.
  */
 import { mountGraphic } from "./graphics.js";
 
@@ -13,6 +14,9 @@ const captionText = document.getElementById("docs-lightbox-caption");
 const closeButton = document.getElementById("docs-lightbox-close");
 const nextButton = document.getElementById("docs-lightbox-next");
 const previousButton = document.getElementById("docs-lightbox-previous");
+
+/** How far a finger moves before it counts as a swipe, in CSS pixels. */
+const SWIPE_DISTANCE = 40;
 
 /** Each item with its names, its trigger and, once made, its slide. */
 const entries = [];
@@ -111,6 +115,13 @@ const step = (offset) => {
   entry.item.scrollIntoView({ block: "center" });
 };
 
+/** Goes to the item on that side, which depends on the writing direction. */
+const stepToward = (side) => {
+  const forward =
+    getComputedStyle(dialog).direction === "rtl" ? "left" : "right";
+  step(side === forward ? 1 : -1);
+};
+
 /**
  * An item's caption, its own or its figure's, and a label that adds its place
  * in a figure whose caption it shares.
@@ -163,10 +174,35 @@ dialog.addEventListener("keydown", (event) => {
   if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
 
   event.preventDefault();
-  const forward =
-    getComputedStyle(dialog).direction === "rtl" ? "ArrowLeft" : "ArrowRight";
-  step(event.key === forward ? 1 : -1);
+  stepToward(event.key === "ArrowRight" ? "right" : "left");
 });
+
+let swipeStart;
+
+const onTouchStart = ({ touches }) => {
+  // A second finger is a pinch, and a zoomed page needs its own panning.
+  const zoomed = (window.visualViewport?.scale ?? 1) > 1.05;
+  swipeStart =
+    touches.length === 1 && !zoomed
+      ? { x: touches[0].clientX, y: touches[0].clientY }
+      : undefined;
+};
+
+// Steps as soon as the finger has gone far enough, and once per touch.
+const onTouchMove = ({ touches }) => {
+  if (!swipeStart) return;
+
+  const x = touches[0].clientX - swipeStart.x;
+  const y = touches[0].clientY - swipeStart.y;
+  if (Math.hypot(x, y) < SWIPE_DISTANCE) return;
+
+  swipeStart = undefined;
+  // Swiping left pulls in the item on the right.
+  if (Math.abs(x) > Math.abs(y)) stepToward(x < 0 ? "right" : "left");
+};
+
+dialog.addEventListener("touchstart", onTouchStart, { passive: true });
+dialog.addEventListener("touchmove", onTouchMove, { passive: true });
 
 // The event comes late, so the dialog may already be open again.
 dialog.addEventListener("close", () => {
