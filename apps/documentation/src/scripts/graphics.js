@@ -150,8 +150,12 @@ const mount = async (host) => {
   }
 };
 
-for (const host of document.querySelectorAll(".docs-graphic[data-graphic]")) {
+/** Draws a graphic, or hides its frame if it can't be drawn. */
+export const mountGraphic = (host) =>
   mount(host).catch(() => {
     host.hidden = true;
   });
+
+for (const host of document.querySelectorAll(".docs-graphic[data-graphic]")) {
+  mountGraphic(host);
 }

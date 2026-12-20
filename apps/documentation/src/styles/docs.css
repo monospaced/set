@@ -976,4 +976,78 @@ html {
       }
     }
   }
+
+  /* Media with a button over it that opens it in the lightbox. */
+  .docs-lightbox-item {
+    position: relative;
+
+    .trigger {
+      background: none;
+      border: none;
+      cursor: zoom-in;
+      inset: 0;
+      padding: 0;
+      position: absolute;
+
+      &:focus-visible {
+        z-index: 1;
+      }
+    }
+  }
+
+  .docs-lightbox {
+    background-color: var(--set-color-background-default);
+    block-size: 100%;
+    border: none;
+    color: var(--set-color-foreground-default);
+    cursor: zoom-out;
+    inline-size: 100%;
+    max-block-size: none;
+    max-inline-size: none;
+    padding: 0;
+
+    &[open] {
+      animation: docs-lightbox-in var(--set-motion-duration-150)
+        var(--set-motion-easing-ease-out);
+    }
+
+    .bar {
+      align-content: center;
+      block-size: var(--set-layout-page-header-block-size-current);
+      display: grid;
+      inset-block-start: 0;
+      inset-inline: 0;
+      position: absolute;
+    }
+
+    .stage {
+      align-items: center;
+      block-size: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* As wide as the lightbox, up to the size the media is made for, or as
+       wide as its full height allows. */
+    .slide {
+      --docs-lightbox-ratio: 1;
+
+      inline-size: min(
+        100%,
+        80rem,
+        (100dvb - 2 * var(--set-layout-page-header-block-size-current)) *
+          var(--docs-lightbox-ratio)
+      );
+    }
+  }
+}
+
+html:has(.docs-lightbox[open]) {
+  overflow: hidden;
+}
+
+@keyframes docs-lightbox-in {
+  from {
+    opacity: 0;
+  }
 }
