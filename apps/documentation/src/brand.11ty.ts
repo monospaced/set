@@ -85,7 +85,7 @@ export default class Brand {
                         muted: true,
                         playsInline: true,
                         poster:
-                          "https://res.cloudinary.com/monospaced/video/upload/so_9,f_auto,q_auto/Logo_construction.jpg",
+                          "https://res.cloudinary.com/monospaced/video/upload/so_18,f_auto,q_auto/Logo_construction.jpg",
                         src: "https://res.cloudinary.com/monospaced/video/upload/Logo_construction.mp4",
                         width: 1280,
                       }),
@@ -623,7 +623,7 @@ export default class Brand {
                       ),
                       renderLightboxImage(
                         {
-                          alt: "A phone showing an article on monospaced.com in light mode, titled Kitchen sink, with a table and running text set in monospaced type.",
+                          alt: "A phone showing an article on monospaced.com in light mode: paragraphs of running text set in monospaced type, with links in cyan.",
                           fit: "fluid",
                           height: 960,
                           src: "https://res.cloudinary.com/monospaced/image/upload/f_auto,q_auto/c_limit,w_1280/Mobile_3.jpg",
