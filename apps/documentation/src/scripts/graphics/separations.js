@@ -25,6 +25,9 @@ const CELL = 6;
 const CUBE = { half: 13, upright: 14 };
 // How far out of register each plate prints, in cells.
 const SHIFTS = { cyan: [0, 0], magenta: [4, 2], yellow: [-3, 4] };
+// Yellow slips down and left, under the cube, where only the top's point
+// would reach past the edge, as a stray cell or two: it prints within.
+const WITHIN = new Set(["yellow"]);
 // The faces, top, left and right: each one's share of cells printed, from
 // the lit face to the one in shade, and the inks that share them, each up
 // to a part of that share.
@@ -81,7 +84,11 @@ export default {
     for (let row = 0; row < rows; row += 1) {
       for (let column = 0; column < columns; column += 1) {
         const threshold = BAYER[(row % 4) * 4 + (column % 4)];
+        const inside =
+          face(column + 0.5 - middle.x, row + 0.5 - middle.y, half, upright) >=
+          0;
         for (const ink of ["yellow", "magenta", "cyan"]) {
+          if (WITHIN.has(ink) && !inside) continue;
           const [across, down] = SHIFTS[ink];
           const side = face(
             column + 0.5 - across - middle.x,
