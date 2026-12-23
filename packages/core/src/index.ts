@@ -370,6 +370,7 @@ export {
   buildSetSpinner,
   renderSetSpinner,
   SET_SPINNER_SPEC,
+  type SetSpinnerLabelVisibility,
   type SetSpinnerProps,
   type SetSpinnerSize,
   type SetSpinnerTone,

@@ -23,6 +23,7 @@ export const Default = {
   args: {
     id: "",
     label: "",
+    labelVisibility: "hidden",
     size: "md",
     tone: "default",
   } satisfies SetSpinnerProps,
