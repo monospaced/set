@@ -45,6 +45,9 @@ export function sizeSetCanvas(
   { aspectRatio, maxWidth = 4096, onResize }: SetCanvasSizeOptions,
 ): () => void {
   const view = canvas.ownerDocument.defaultView;
+  // The buffer may already be the right size, copied with a cloned canvas or
+  // set in markup, but nothing has been drawn in it yet.
+  let sized = false;
 
   const resize = (device?: { blockSize: number; inlineSize: number }): void => {
     const cssWidth = canvas.clientWidth;
@@ -64,8 +67,9 @@ export function sizeSetCanvas(
     const height = aspectRatio
       ? Math.round(width / aspectRatio)
       : (exact?.blockSize ?? Math.round(cssHeight * ratio));
-    if (width === canvas.width && height === canvas.height) return;
+    if (sized && width === canvas.width && height === canvas.height) return;
 
+    sized = true;
     canvas.width = width;
     canvas.height = height;
     onResize({ height, ratio: width / cssWidth, width });
