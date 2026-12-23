@@ -19,7 +19,7 @@ activity: {
 },
 ```
 
-HTML props are typed `string`, like escaped text, so their JSDoc says HTML: `/** Panel content, as HTML. */`. Don't add warnings about trusted or sanitized content: the README covers that once.
+HTML props and plain text props are both typed `string`, so the JSDoc says when a prop takes HTML: `/** Panel content, as HTML. */`. Don't add warnings about trusted or sanitized content: the README covers that once.
 
 When a prop's behavior changes, update its SPEC entry. Change the JSDoc only if it's no longer accurate.
 
