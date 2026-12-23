@@ -20,17 +20,17 @@ export interface SetSidebarProps {
   aboveNotebook?: SetSidebarAboveNotebook;
   /** Size of the trigger and collapse buttons.  @default "md" */
   buttonSize?: SetButtonSize;
-  /** Content region markup rendered inside `.content`. Caller sanitizes untrusted content. */
+  /** Content region, as HTML. */
   children?: string;
   /** Accessible label for the runtime collapse/close button. @default "Collapse sidebar" */
   collapseLabel?: string;
-  /** Optional footer region markup. Caller sanitizes untrusted content. */
+  /** Footer region, as HTML. */
   footer?: string;
-  /** Optional header region markup. Caller sanitizes untrusted content. */
+  /** Header region, as HTML. */
   header?: string;
-  /** DOM id applied to the host. The inner panel id is derived as `${id}-panel` and referenced by the trigger via `aria-controls`. */
+  /** DOM id. */
   id: string;
-  /** Surface context. Emits `data-set-surface` on the inner panel when provided. */
+  /** Surface context. */
   surface?: SetPanelSurfaceVariant;
   /** Accessible label for the component-owned trigger. @default "Open sidebar" */
   triggerLabel?: string;

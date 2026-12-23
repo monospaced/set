@@ -14,9 +14,9 @@ export interface SetRadioItem {
    * @default false
    */
   disabled?: boolean;
-  /** Radio option label (escaped before render). */
+  /** Radio option label. */
   label: string;
-  /** Option value (submitted value and selection key). */
+  /** Option value. */
   value: string;
 }
 
@@ -25,13 +25,13 @@ export interface SetRadiosProps {
   description?: string;
   /** Group disabled state. @default false */
   disabled?: boolean;
-  /** Group id used for group and per-item description id derivation. */
+  /** DOM id. */
   id: string;
-  /** Group invalid state. Ignored when `disabled`. @default false */
+  /** Invalid state. @default false */
   invalid?: boolean;
-  /** Radio options. Must include at least 2 options. */
+  /** Radio options. */
   radios: SetRadioItem[];
-  /** Group legend text (escaped before render). */
+  /** Group legend text. */
   legend: string;
   /** Shared radio name applied to all options. */
   name: string;
@@ -41,7 +41,7 @@ export interface SetRadiosProps {
   required?: boolean;
   /** Size variant for all radios in the group. @default "md" */
   size?: SetControlSize;
-  /** Selected option value. When unmatched, no option is checked. */
+  /** Selected option value. */
   value?: string;
 }
 
@@ -231,7 +231,8 @@ export const SET_RADIOS_SPEC: SetComponentSpec = {
       type: { kind: "boolean" },
     },
     radios: {
-      description: "Options shown in the group.",
+      description:
+        "Options shown in the group. At least two, each with a unique value.",
       required: true,
       type: {
         kind: "array",
@@ -284,7 +285,8 @@ export const SET_RADIOS_SPEC: SetComponentSpec = {
       type: { kind: "enum", values: ["sm", "md"] },
     },
     value: {
-      description: "Currently selected value.",
+      description:
+        "Currently selected value. No option is selected when it matches none of them.",
       type: { kind: "string" },
     },
   },

@@ -6,13 +6,13 @@ import type { SetControlSize } from "../../types.js";
 export interface SetSwitchProps {
   /** Checked state. @default false */
   checked?: boolean;
-  /** Helper text rendered after the label. Requires `id`. */
+  /** Helper text after the label. */
   description?: string;
   /** Disabled state. @default false */
   disabled?: boolean;
-  /** DOM id applied to the underlying input. Required when `description` is provided. */
+  /** DOM id applied to the underlying input. */
   id?: string;
-  /** Label text content (escaped before render). */
+  /** Label text. */
   label: string;
   /** Form field name. */
   name?: string;
@@ -138,7 +138,7 @@ export const SET_SWITCH_SPEC: SetComponentSpec = {
       type: { kind: "boolean" },
     },
     id: {
-      description: "DOM id.",
+      description: "DOM id applied to the underlying input.",
       requiredWhen: "`description` is provided",
       type: { kind: "string" },
     },

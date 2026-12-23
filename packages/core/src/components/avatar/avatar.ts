@@ -32,24 +32,26 @@ const COLOR_HASH = [
 ] as const;
 
 export interface SetAvatarProps {
-  /** Optional explicit accessible label. Used before `name` fallback text. */
+  /** Accessible label. */
   alt?: string;
-  /** Emits `aria-hidden="true"` on the wrapper when true. @default false */
+  /** Hides the avatar from assistive technology. @default false */
   ariaHidden?: boolean;
-  /** Icon fallback identity when `src`, `initials`, and `name` are absent.
-   * @default "person" */
+  /**
+   * Type of subject the avatar represents.
+   * @default "person"
+   */
   entity?: SetAvatarEntity;
-  /** Avatar background color token. If omitted and `name` exists, color is hash-derived (01..09). */
+  /** Background color. */
   color?: SetAvatarColor;
   /** DOM id. */
   id?: string;
-  /** Explicit initials override. Trimmed and whitespace-collapsed; alphabetic only, 1-3 characters. */
+  /** Initials to display. */
   initials?: string;
-  /** Full name used for accessible-label fallback and initials derivation. */
+  /** Full name. */
   name?: string;
   /** Avatar size. @default "md" */
   size?: SetAvatarSize;
-  /** Image source URL. Empty/whitespace is treated as missing. */
+  /** Image source URL. */
   src?: string;
 }
 
@@ -231,7 +233,8 @@ export const SET_AVATAR_SPEC: SetComponentSpec = {
     },
     entity: {
       default: "person",
-      description: "Type of subject the avatar represents.",
+      description:
+        "Type of subject the avatar represents. Sets the fallback icon when there is no image, initials or name.",
       type: {
         kind: "enum",
         values: ["bot", "organization", "person", "team"],

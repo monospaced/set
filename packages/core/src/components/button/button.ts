@@ -32,10 +32,7 @@ export interface SetButtonProps {
    * @default "outline"
    */
   appearance?: SetButtonAppearance;
-  /**
-   * Controlled element id for disclosure-style button interactions.
-   * Ignored when `disclosure` is false or omitted.
-   */
+  /** DOM id of the element this button controls. */
   controls?: string;
   /**
    * Disables interaction.
@@ -43,8 +40,7 @@ export interface SetButtonProps {
    */
   disabled?: boolean;
   /**
-   * Emits `aria-expanded="false"` for disclosure-style button interactions.
-   * SSR renderers are expected to update the attribute at runtime if state changes.
+   * Marks the button as a disclosure toggle.
    * @default false
    */
   disclosure?: boolean;
@@ -58,18 +54,17 @@ export interface SetButtonProps {
   id?: string;
   /** Optional icon name. */
   icon?: SetIconName;
-  /** Optional icon mirroring mode. Ignored when `icon` is omitted. */
+  /** Icon mirroring mode. */
   iconMirrored?: SetIconMirrorMode;
   /**
-   * Icon placement when icon is present.
+   * Icon placement relative to the label.
    * @default "start"
    */
   iconPlacement?: SetButtonPlacement;
-  /** Accessible name text rendered as content (escaped before render). */
+  /** Accessible label. */
   label: string;
   /**
-   * Controls whether the visible label is shown alongside the icon.
-   * Non-visible values require `icon`.
+   * Label visibility treatment.
    * @default "visible"
    */
   labelVisibility?: SetButtonLabelVisibility;
@@ -308,7 +303,7 @@ export const SET_BUTTON_SPEC: SetComponentSpec = {
     disclosure: {
       default: false,
       description:
-        "Marks the button as a disclosure toggle for another element.",
+        'Marks the button as a disclosure toggle for another element. It renders collapsed, with `aria-expanded="false"`; update the attribute when the element opens or closes.',
       type: { kind: "boolean" },
     },
     form: {

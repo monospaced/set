@@ -11,7 +11,7 @@ export interface SetStackProps {
   align?: SetStackAlign;
   /** Element tag. @default "div" */
   as?: SetStackAs;
-  /** Trusted inner HTML. */
+  /** Inner HTML. */
   children?: string;
   /** Spacing gap size. @default "md" */
   gap?: SetStackGap;

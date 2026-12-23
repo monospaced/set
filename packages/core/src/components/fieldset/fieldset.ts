@@ -4,19 +4,19 @@ import type { SetComponentSpec } from "../../spec.js";
 import type { SetInlineSize } from "../../types.js";
 
 export interface SetFieldsetProps {
-  /** Trusted inner HTML. */
+  /** Inner HTML. */
   children?: string;
-  /** Group description below the legend. When `invalid`, put the error message here. */
+  /** Group description below the legend. */
   description?: string;
   /** Disabled state. @default false */
   disabled?: boolean;
-  /** Fieldset id used for description id derivation. */
+  /** DOM id. */
   id: string;
   /** Inline-size behavior. @default "full" */
   inlineSize?: SetInlineSize;
-  /** Invalid state. Ignored when `disabled`. @default false */
+  /** Invalid state. @default false */
   invalid?: boolean;
-  /** Fieldset legend text (escaped before render). */
+  /** Legend text. */
   legend: string;
 }
 

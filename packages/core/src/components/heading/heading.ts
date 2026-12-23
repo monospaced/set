@@ -16,21 +16,21 @@ export type SetHeadingSize =
   | "display-lg";
 
 export interface SetHeadingProps {
-  /** Heading content. */
+  /** Heading content, as HTML. */
   children: string;
   /** Text alignment. @default "start" */
   align?: SetAlign;
   /** DOM id. */
   id?: string;
-  /** Semantic heading level; omit to render a `span`. */
+  /** Semantic heading level. */
   level?: SetHeadingLevel;
   /** Enables visited-state styling for links inside the heading. @default true */
   linkVisited?: boolean;
   /** Enables optical alignment for left sidebearing-heavy glyphs. @default false */
   opticalAlign?: boolean;
-  /** Enables breakpoint-responsive heading scale. No effect on display sizes, which are fluid. @default false */
+  /** Enables breakpoint-responsive heading scale. @default false */
   responsive?: boolean;
-  /** Heading size. Display sizes scale fluidly with their container from the 3xl floor to their cap. @default "md" */
+  /** Heading size. @default "md" */
   size?: SetHeadingSize;
 }
 

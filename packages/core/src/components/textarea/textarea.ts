@@ -6,31 +6,31 @@ import type { SetControlSize, SetInlineSize } from "../../types.js";
 export type SetTextareaResize = "vertical" | "none";
 
 export interface SetTextareaProps {
-  /** Autocomplete hint; `false` emits `autocomplete="off"`. */
+  /** Autocomplete hint. */
   autocomplete?: string | false;
-  /** Helper text after the textarea. When `invalid`, put the error message here. */
+  /** Helper text after the textarea. */
   description?: string;
   /** Disabled state. @default false */
   disabled?: boolean;
-  /** Textarea id; used for `textarea[id]` and `label[for]`. */
+  /** DOM id applied to the textarea. */
   id: string;
-  /** Invalid state. Ignored when `disabled` or `readOnly`. @default false */
+  /** Invalid state. @default false */
   invalid?: boolean;
-  /** Label text content (escaped before render). */
+  /** Label text. */
   label: string;
   /** Field name attribute. */
   name?: string;
-  /** Read-only state. Ignored when `disabled`. @default false */
+  /** Read-only state. @default false */
   readOnly?: boolean;
   /** Required state. @default false */
   required?: boolean;
   /** Resize behavior. @default "vertical" */
   resize?: SetTextareaResize;
-  /** Number of visible text rows. Must be an integer >= 2. @default 2 */
+  /** Number of visible text rows. @default 2 */
   rows?: number;
   /** Size variant. @default "md" */
   size?: SetControlSize;
-  /** Spellcheck behavior. Omitted by default. */
+  /** Spellcheck behavior. */
   spellcheck?: boolean;
   /** Current value. */
   value?: string;
@@ -222,7 +222,7 @@ export const SET_TEXTAREA_SPEC: SetComponentSpec = {
     },
     rows: {
       default: 2,
-      description: "Number of visible rows.",
+      description: "Number of visible rows. Must be an integer of 2 or more.",
       type: { kind: "number", min: 2, max: 10, integer: true },
     },
     size: {

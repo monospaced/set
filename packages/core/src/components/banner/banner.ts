@@ -13,20 +13,20 @@ export const SET_BANNER_EVENT_DISMISS = "set-banner-dismiss";
 const dismissibleLabelDefault = "Dismiss banner";
 
 export interface SetBannerProps {
-  /** URL for an optional secondary link action rendered inline within the message.
-   * Must be provided together with `actionLabel`. */
+  /** URL for the inline link action. */
   actionHref?: string;
-  /** Text label for an optional secondary link action rendered inline within the message.
-   * Must be provided together with `actionHref`. */
+  /** Text label for the inline link action. */
   actionLabel?: string;
   /** Whether the runtime custom element should inject a dismiss control. @default true */
   dismissible?: boolean;
-  /** Accessible label for the runtime dismiss control. Ignored when not dismissible.
-   * @default "Dismiss banner" */
+  /**
+   * Accessible label for the dismiss control.
+   * @default "Dismiss banner"
+   */
   dismissibleLabel?: string;
   /** DOM id. */
   id?: string;
-  /** Banner body text (escaped before render). */
+  /** Banner body text. */
   message: string;
   /** Semantic message intent. */
   tone?: SetBannerTone;

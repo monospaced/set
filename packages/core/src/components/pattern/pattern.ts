@@ -20,7 +20,7 @@ export interface SetPatternProps {
   aspectRatio?: SetAspectRatio;
   /** Block size in pixels. */
   blockSize?: number;
-  /** Trusted inner HTML. */
+  /** Inner HTML. */
   children?: string;
   /** DOM id. */
   id?: string;

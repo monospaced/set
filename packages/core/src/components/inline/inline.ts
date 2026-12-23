@@ -13,7 +13,7 @@ export interface SetInlineProps {
   as?: SetInlineAs;
   /** Cross-axis alignment. @default "center" */
   align?: SetInlineAlign;
-  /** Trusted inner HTML. */
+  /** Inner HTML. */
   children?: string;
   /** Spacing gap size. @default "md" */
   gap?: SetInlineGap;

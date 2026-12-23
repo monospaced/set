@@ -10,11 +10,11 @@ export interface SetRangeProps {
   description?: string;
   /** Disabled state. @default false */
   disabled?: boolean;
-  /** Range id; used for input/output/label wiring. */
+  /** DOM id applied to the input. */
   id: string;
   /** Inline-size behavior. @default "full" */
   inlineSize?: SetInlineSize;
-  /** Label text content (escaped before render). */
+  /** Label text. */
   label: string;
   /** Maximum value. */
   max?: number;

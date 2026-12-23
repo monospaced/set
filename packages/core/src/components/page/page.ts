@@ -10,23 +10,23 @@ export type SetPageHeaderSize = "sm" | "md" | "lg";
 export type SetPageHeaderSticky = "always" | "belowNotebook";
 
 export interface SetPageProps {
-  /** Optional banner region markup rendered before the header. Caller sanitizes untrusted content. */
+  /** Banner region, as HTML. */
   banner?: string;
-  /** Centers the main region within the page shell. Emits `data-center-main` only when true. @default false */
+  /** Centers the main region within the page shell. @default false */
   centerMain?: boolean;
-  /** Main region markup rendered inside the page-owned `<main>`. Caller sanitizes untrusted content. */
+  /** Main region, as HTML. */
   children?: string;
-  /** Header region markup. Caller sanitizes untrusted content. */
+  /** Header region, as HTML. */
   header: string;
   /** Header background. @default "default" */
   headerBackground?: SetPageHeaderBackground;
-  /** Bottom border on the header. `"scroll"` requires `headerSticky`. */
+  /** Bottom border on the header. */
   headerBorder?: SetPageHeaderBorder;
   /** Theme lock for header content. */
   headerContentTheme?: SetTheme;
-  /** Header size. Reserves a minimum block size on the header. @default "md" */
+  /** Header size. @default "md" */
   headerSize?: SetPageHeaderSize;
-  /** Sticky header behavior. Emits `data-header-sticky` when provided. */
+  /** Sticky header behavior. */
   headerSticky?: SetPageHeaderSticky;
   /** Header surface context. */
   headerSurface?: SetSurfaceVariant;
@@ -38,7 +38,7 @@ export interface SetPageProps {
   skipLink?: boolean;
   /** Skip link text. @default "Skip to content" */
   skipLinkLabel?: string;
-  /** Footer region markup. Caller sanitizes untrusted content. */
+  /** Footer region, as HTML. */
   footer: string;
 }
 
@@ -194,7 +194,7 @@ export const SET_PAGE_SPEC: SetComponentSpec = {
     },
     headerBorder: {
       description:
-        "Bottom border on the header, in the header's own surface. `'always'` is persistent; `'scroll'` fades in only when a sticky header is stuck (browsers without `container-type: scroll-state` fall back to always-on).",
+        "Bottom border on the header, in the header's own surface. `'always'` is persistent; `'scroll'` needs `headerSticky` and fades in only while the header is stuck (browsers without `container-type: scroll-state` fall back to always-on).",
       type: { kind: "enum", values: ["always", "scroll"] },
     },
     headerContentTheme: {

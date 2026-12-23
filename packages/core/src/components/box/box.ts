@@ -13,7 +13,7 @@ export interface SetBoxProps {
   background?: SetBoxBackground;
   /** Subtle border. @default false */
   border?: boolean;
-  /** Trusted inner HTML. */
+  /** Inner HTML. */
   children?: string;
   /** DOM id. */
   id?: string;

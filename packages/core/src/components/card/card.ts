@@ -6,19 +6,19 @@ import { buildSetIcon } from "../icon/icon.js";
 import type { SetPanelSurfaceVariant } from "../surface/surface.js";
 
 export interface SetCardProps {
-  /** Description HTML content. Caller sanitizes untrusted content. */
+  /** Card description, as HTML. */
   description: string;
-  /** Optional heading level for the title. Omit to render a `div.title`. */
+  /** Semantic heading level for the title. */
   headingLevel?: SetHeadingLevel;
-  /** Optional link destination for the title. Adds a trailing arrow icon when `note` is also provided. */
+  /** Link destination for the title. */
   href?: string;
   /** DOM id. */
   id?: string;
-  /** Optional note HTML content. Caller sanitizes untrusted content. */
+  /** Card note, as HTML. */
   note?: string;
-  /** Surface context. Emits `data-set-surface` when provided. */
+  /** Surface context. */
   surface?: SetPanelSurfaceVariant;
-  /** Card title text content (escaped before render). */
+  /** Card title. */
   title: string;
 }
 
@@ -154,7 +154,8 @@ export const SET_CARD_SPEC: SetComponentSpec = {
       type: { kind: "enum", values: [1, 2, 3, 4, 5, 6] },
     },
     href: {
-      description: "Link destination for the `title`.",
+      description:
+        "Link destination for the `title`. Adds a trailing arrow icon to the `note` when there is one.",
       type: { kind: "string" },
     },
     id: {

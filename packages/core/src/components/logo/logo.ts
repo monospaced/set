@@ -12,7 +12,7 @@ export type SetLogoVariant =
   "primary" | "secondary" | "typographic" | "graphic";
 
 export interface SetLogoProps {
-  /** Plays the logo's boot animation. Primary and graphic only; other variants render static. @default false */
+  /** Plays the logo's boot animation. @default false */
   animated?: boolean;
   /** DOM id. */
   id?: string;

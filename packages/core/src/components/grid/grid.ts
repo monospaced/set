@@ -8,18 +8,18 @@ export type SetGridResponsiveRowGap = "md" | "lg" | "xl";
 export type SetGridTrack = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
 
 export interface SetGridProps {
-  /** Trusted inner HTML (typically grid items). */
+  /** Inner HTML. */
   children?: string;
   /** Gap behavior. @default "default" */
   gap?: SetGridGap;
   /** DOM id. */
   id?: string;
-  /** Responsive row gap. Overrides the row axis of `gap`. */
+  /** Responsive row gap. */
   responsiveRowGap?: SetGridResponsiveRowGap;
 }
 
 export interface SetGridItemProps {
-  /** Trusted inner HTML. */
+  /** Inner HTML. */
   children?: string;
   /** Align-self. */
   align?: SetAlign;
