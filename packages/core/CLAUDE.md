@@ -21,4 +21,6 @@ activity: {
 
 HTML props are typed `string`, like escaped text, so their JSDoc says HTML: `/** Panel content, as HTML. */`. Don't add warnings about trusted or sanitized content: the README covers that once.
 
-When you change a prop's behavior, update the SPEC. Update the JSDoc only if what the prop is has changed. Before finishing, check that every fact in the JSDoc is also in the SPEC, then cut the JSDoc to one sentence. Props with no SPEC entry, such as those of `renderSetPosterImage`, keep what they need in the JSDoc.
+When a prop's behavior changes, update its SPEC entry. Change the JSDoc only if it's no longer accurate.
+
+Props with no SPEC entry, such as those of `renderSetPosterImage`, keep their detail in the JSDoc.
