@@ -43,6 +43,24 @@ describe("sizeSetCanvas", () => {
     stop();
   });
 
+  it("calls back at once when the buffer is already the right size", async () => {
+    await setDensity(1);
+    const canvas = mountCanvas("200px");
+    canvas.width = 200;
+    canvas.height = 100;
+    const onResize = vi.fn();
+    const stop = sizeSetCanvas(canvas, { onResize });
+
+    expect(onResize).toHaveBeenCalledWith({
+      height: 100,
+      ratio: 1,
+      width: 200,
+    });
+    await nextFrames();
+    expect(onResize).toHaveBeenCalledTimes(1);
+    stop();
+  });
+
   it("sets the height from an aspect ratio", async () => {
     await setDensity(1);
     const canvas = mountCanvas("320px");
