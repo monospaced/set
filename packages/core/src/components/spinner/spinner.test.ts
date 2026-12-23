@@ -61,6 +61,34 @@ describe("renderSetSpinner", () => {
     expect(hiddenLabel.textContent).toBe("Loading");
   });
 
+  it("renders a visible status label", () => {
+    const root = mountSpinner(
+      renderSetSpinner({ label: "Thinking…", labelVisibility: "visible" }),
+    );
+    const spinner = root.querySelector(".set-spinner") as HTMLElement;
+
+    expect(spinner.getAttribute("role")).toBe("status");
+    expect(spinner.getAttribute("data-label-visibility")).toBe("visible");
+    expect(spinner.querySelector(".label")?.textContent).toBe("Thinking…");
+    expect(spinner.querySelector(".visually-hidden")).toBeNull();
+  });
+
+  it("ignores labelVisibility without a label", () => {
+    expect(renderSetSpinner({ labelVisibility: "visible" })).toBe(
+      renderSetSpinner(),
+    );
+  });
+
+  it("ignores labelVisibility at the fill size", () => {
+    expect(
+      renderSetSpinner({
+        label: "Thinking…",
+        labelVisibility: "visible",
+        size: "fill",
+      }),
+    ).toBe(renderSetSpinner({ label: "Thinking…", size: "fill" }));
+  });
+
   it("escapes the status label", () => {
     const root = mountSpinner(
       renderSetSpinner({ label: `<strong>Loading</strong>` }),
