@@ -5,7 +5,7 @@ import type { SetComponentSpec } from "../../spec.js";
 export type SetExpanderSize = "sm" | "md" | "lg";
 
 export interface SetExpanderProps {
-  /** Optional id of the controlled element (emitted as `aria-controls`). */
+  /** DOM id of the controlled element. */
   controlsId?: string;
   /** Expanded state. @default false */
   expanded?: boolean;

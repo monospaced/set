@@ -6,15 +6,15 @@ import type { SetControlSize } from "../../types.js";
 export interface SetCheckboxProps {
   /** Checked state. @default false */
   checked?: boolean;
-  /** Helper text after the label. When `invalid`, put the error message here. Requires `id`. */
+  /** Helper text after the label. */
   description?: string;
   /** Disabled state. @default false */
   disabled?: boolean;
-  /** DOM id applied to the underlying input. Required when `description` is provided. */
+  /** DOM id applied to the underlying input. */
   id?: string;
-  /** Invalid state. Ignored when `disabled`. @default false */
+  /** Invalid state. @default false */
   invalid?: boolean;
-  /** Label text content (escaped before render). */
+  /** Label text. */
   label: string;
   /** Form field name. */
   name?: string;
@@ -148,7 +148,7 @@ export const SET_CHECKBOX_SPEC: SetComponentSpec = {
       type: { kind: "boolean" },
     },
     id: {
-      description: "DOM id.",
+      description: "DOM id applied to the underlying input.",
       requiredWhen: "`description` is provided",
       type: { kind: "string" },
     },

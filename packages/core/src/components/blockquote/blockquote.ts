@@ -9,13 +9,13 @@ export type SetBlockquoteSize = "md" | "lg";
 export interface SetBlockquoteProps {
   /** Text alignment. @default "start" */
   align?: SetAlign;
-  /** Trusted attribution HTML. */
+  /** Attribution, as HTML. */
   attribution: string;
   /** DOM id. */
   id?: string;
   /** Applies max measure constraints for long-form readability. @default true */
   measured?: boolean;
-  /** Trusted quote HTML. */
+  /** Quote content, as HTML. */
   quote: string;
   /** Enables breakpoint-responsive type sizing. @default false */
   responsive?: boolean;

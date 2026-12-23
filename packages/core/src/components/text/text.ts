@@ -8,17 +8,17 @@ export type SetTextSize = "xs" | "sm" | "md" | "lg";
 export type SetTextTone = "default" | "muted";
 
 export interface SetTextProps {
-  /** Text content. Supports inline markup such as `<em>`, `<strong>`, `<a>`, `<code>`, `<cite>`, etc. */
+  /** Text content, as HTML. */
   children: string;
   /** Element tag. @default "span" */
   as?: SetTextAs;
-  /** Text alignment. Ignored when `as` is `span`. @default "start" */
+  /** Text alignment. @default "start" */
   align?: SetAlign;
   /** DOM id. */
   id?: string;
   /** Enables visited-state styling for links inside text. @default true */
   linkVisited?: boolean;
-  /** Applies max measure constraints for long-form readability. Ignored when `as` is `span`. @default true */
+  /** Applies max measure constraints for long-form readability. @default true */
   measured?: boolean;
   /** Applies monospaced word spacing throughout. @default false */
   monospaced?: boolean;

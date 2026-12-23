@@ -77,11 +77,11 @@ export function renderSetPosterImage(
 }
 
 interface SetPosterBaseProps {
-  /** Foreground HTML content above the media. Caller sanitizes untrusted content. */
+  /** Foreground content, as HTML. */
   children?: string;
   /** DOM id. */
   id?: string;
-  /** Surface context. Emits `data-set-surface` when provided. */
+  /** Surface context. */
   surface?: SetPosterSurface;
 }
 
@@ -90,13 +90,13 @@ export type SetPosterProps = SetPosterBaseProps &
     | {
         /** Absolute theme lock for foreground content over non-themeable media. */
         contentTheme?: SetTheme;
-        /** Background media; build with `renderSetPosterImage`. */
+        /** Background media from `renderSetPosterImage`. */
         media: SetPosterMedia;
       }
     | {
         /** Adaptive media follows the ambient scheme; a lock is incoherent. */
         contentTheme?: never;
-        /** Adaptive background media; build with `renderSetPosterImage`. */
+        /** Adaptive background media from `renderSetPosterImage`. */
         media: SetPosterAdaptiveMedia;
       }
   );

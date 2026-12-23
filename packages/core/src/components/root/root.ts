@@ -9,13 +9,13 @@ export type SetMotion = "off";
 export type SetTheme = "light" | "dark";
 
 export interface SetRootProps {
-  /** Marks this root as the owning app root; emits `data-app-root` when true. @default false */
+  /** Marks this root as the app root. @default false */
   appRoot?: boolean;
-  /** Opts into `overscroll-behavior: none` integration hooks; emits `data-app-overscroll-behavior="none"`. */
+  /** Disables overscroll bounce. */
   appOverscrollBehavior?: SetAppOverscrollBehavior;
   /** Brand variant applied to the root wrapper. @default "mnsp" */
   brand?: SetBrand;
-  /** Inner HTML content. Caller sanitizes untrusted content. */
+  /** Inner HTML. */
   children: string;
   /** Optional explicit text direction. */
   dir?: SetDirection;
@@ -23,7 +23,7 @@ export interface SetRootProps {
   id?: string;
   /** Optional BCP47 language tag (e.g. `en-GB`). */
   lang?: string;
-  /** Stops autoplaying animation and video; emits `data-set-motion="off"`. */
+  /** Stops autoplaying animation and video. */
   motion?: SetMotion;
   /** Optional explicit theme variant. */
   theme?: SetTheme;

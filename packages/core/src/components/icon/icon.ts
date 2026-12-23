@@ -17,15 +17,15 @@ export type SetIconSize = "2xs" | "xs" | "sm" | "md" | "lg" | "fill";
 export const SET_ICON_NAMES: SetIconName[] = [...ICON_NAMES];
 
 export interface SetIconProps {
-  /** Emits `aria-hidden="true"` when true. @default true */
+  /** Hides the icon from assistive technology. @default true */
   ariaHidden?: boolean;
-  /** DOM id. Required when `ariaHidden` is false. */
+  /** DOM id. */
   id?: string;
-  /** SVG title text. Required when `ariaHidden` is false. */
+  /** SVG title text. */
   title?: string;
   /** Set icon name. */
   name: SetIconName;
-  /** Horizontal mirroring behavior. Omit for no mirroring. */
+  /** Horizontal mirroring behavior. */
   mirrored?: SetIconMirrorMode;
   /** Size variant. @default "md" */
   size?: SetIconSize;

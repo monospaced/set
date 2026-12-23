@@ -38,7 +38,7 @@ export interface SetDitherProps {
   aspectRatio?: SetAspectRatio;
   /** Block size in pixels. */
   blockSize?: number;
-  /** Trusted inner HTML. */
+  /** Inner HTML. */
   children?: string;
   /** Dither density, 0–100. @default 50 */
   density?: number;

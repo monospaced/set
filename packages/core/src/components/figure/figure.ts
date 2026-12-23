@@ -7,9 +7,9 @@ import { buildSetText } from "../text/text.js";
 export interface SetFigureProps {
   /** Alignment within available space. @default "start" */
   align?: SetAlign;
-  /** Trusted caption HTML. */
+  /** Caption, as HTML. */
   caption: string;
-  /** Trusted media HTML (typically a `renderSetImage` result). */
+  /** Media, as HTML. */
   children: string;
   /** DOM id. */
   id?: string;
@@ -99,7 +99,7 @@ export const SET_FIGURE_SPEC: SetComponentSpec = {
       type: { kind: "html" },
     },
     children: {
-      description: "Media rendered inside the figure.",
+      description: "Media rendered inside the figure, such as an Image.",
       required: true,
       type: { kind: "html" },
     },

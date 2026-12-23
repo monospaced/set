@@ -14,22 +14,22 @@ export type SetNavSize = "sm" | "md";
 const scrollLockAttr = "data-set-scroll-locked";
 
 export interface SetNavItem {
-  /** Emits `aria-current` with this value. */
+  /** Current-item state. */
   current?: SetNavCurrent;
   /** Link destination. */
   href: string;
-  /** Link label (escaped before render). */
+  /** Link label. */
   label: string;
 }
 
 export interface SetNavProps {
-  /** Collapsible nav behavior. Emits `data-collapsible` as a structural hook for runtime enhancement. */
+  /** Collapsible nav behavior. */
   collapsible?: SetNavCollapsible;
-  /** ID applied to `.content`; also used as expander `aria-controls`. Required when `collapsible` is set. */
+  /** DOM id of the collapsible content region. */
   contentId?: string;
-  /** Accessible label for the runtime expander button when `collapsible` is set. */
+  /** Accessible label for the expander button. */
   expanderLabel?: string;
-  /** Expander placement when collapsible. @default "start" */
+  /** Expander placement. @default "start" */
   expanderPosition?: SetNavExpanderPosition;
   /** DOM id. */
   id?: string;
@@ -354,7 +354,8 @@ export const SET_NAV_SPEC: SetComponentSpec = {
     expanderPosition: {
       default: "start",
       description:
-        "Which edge of the row the nav sits at while it is collapsed: `start` when it is the first item in its row, `end` when it is the last. Ignored unless `collapsible` is set.",
+        "Which edge of the row the nav sits at while it is collapsed: `start` when it is the first item in its row, `end` when it is the last.",
+      ignoredWhen: "`collapsible` is omitted",
       type: { kind: "enum", values: ["start", "end"] },
     },
     id: {

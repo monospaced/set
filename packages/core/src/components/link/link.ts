@@ -12,12 +12,11 @@ export type SetLinkTone = "default" | "neutral";
 
 export interface SetLinkProps {
   /**
-   * Visual appearance. Defaults to the plain link style (`"text"`); set
-   * `"outline"` or `"solid"` for button-like treatments.
+   * Visual appearance.
    * @default "text"
    */
   appearance?: SetLinkAppearance;
-  /** Emits `aria-current` with this value. */
+  /** Current-item state. */
   current?: SetLinkCurrent;
   /** Optional `download` attribute (`true` or suggested filename). */
   download?: boolean | string;
@@ -25,32 +24,30 @@ export interface SetLinkProps {
   href: string;
   /** DOM id. */
   id?: string;
-  /** Optional icon markup rendered alongside the label. Caller sanitizes untrusted content. */
+  /** Icon markup, as HTML. */
   icon?: string;
   /**
-   * Icon placement when icon is present.
+   * Icon placement relative to the label.
    * @default "start"
    */
   iconPlacement?: SetLinkPlacement;
-  /** Accessible label text rendered as content (escaped before render). */
+  /** Accessible label. */
   label: string;
   /**
-   * Controls whether the visible label is shown alongside the icon.
-   * Non-visible values require `icon`.
+   * Label visibility treatment.
    * @default "visible"
    */
   labelVisibility?: SetLinkLabelVisibility;
-  /** Optional explicit `rel` value. Ignored when `download` is set. */
+  /** Explicit `rel` value. */
   rel?: string;
   /** Size variant. @default "md" */
   size?: SetLinkSize;
-  /** Optional link target. Ignored when `download` is set. */
+  /** Link target. */
   target?: SetLinkTarget;
   /** Tone variant. @default "default" */
   tone?: SetLinkTone;
   /**
-   * Underline variant; emits `data-underline` only when true.
-   * Ignored when `appearance` is not `"text"`.
+   * Underlines the link.
    * @default false
    */
   underline?: boolean;

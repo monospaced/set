@@ -56,7 +56,7 @@ export interface SetImageSource {
 export interface SetImageProps {
   /** Show the light or dark variant to match the surrounding scheme. @default false */
   adaptive?: boolean;
-  /** Alternative text. Empty string is valid and used by default. @default "" */
+  /** Alternative text. @default "" */
   alt?: string;
   /** Aspect ratio applied to the wrapper. */
   aspectRatio?: SetImageAspectRatio;
@@ -68,11 +68,11 @@ export interface SetImageProps {
   height?: number;
   /** DOM id. */
   id?: string;
-  /** Emit `loading="lazy"` on the image. @default false */
+  /** Defers loading until the image is near the viewport. @default false */
   lazy?: boolean;
-  /** Intro overlay that plays once, then reveals `src`, when `animated`. */
+  /** Intro overlay that plays once, then reveals `src`. */
   leadSrc?: string;
-  /** Emit `fetchpriority="high"` and suppress `loading="lazy"`. @default false */
+  /** Marks the image as high priority for fetch. @default false */
   priority?: boolean;
   /** Focal gravity for the cover crop. @default "C" */
   gravity?: SetImageGravity;
@@ -84,7 +84,7 @@ export interface SetImageProps {
   sources?: SetImageSource[];
   /** Candidate sources for the fallback `<img>` (HTML `img[srcset]` format). */
   srcSet?: string;
-  /** Reduced-motion still; providing it marks the image as animated. */
+  /** Reduced-motion still. */
   stillSrc?: string;
   /** Image source URL. */
   src: string;
@@ -688,7 +688,8 @@ export const SET_IMAGE_SPEC: SetComponentSpec = {
     },
     priority: {
       default: false,
-      description: "Marks the image as high priority for fetch.",
+      description:
+        "Marks the image as high priority for fetch. Overrides `lazy`.",
       type: { kind: "boolean" },
     },
     sizes: {

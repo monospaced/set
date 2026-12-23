@@ -6,7 +6,7 @@ import type { SetAlign } from "../../types.js";
 export type SetProseHangingPunctuation = "always" | "notebook";
 
 export interface SetProseProps {
-  /** Trusted inner HTML. */
+  /** Inner HTML. */
   children: string;
   /** Text alignment. @default "start" */
   align?: SetAlign;

@@ -10,7 +10,7 @@ export interface SetBadgeProps {
   floating?: boolean;
   /** DOM id. */
   id?: string;
-  /** Badge text content. Escaped as plain text. */
+  /** Badge text. */
   label: string;
   /** Badge size. @default "md" */
   size?: SetBadgeSize;

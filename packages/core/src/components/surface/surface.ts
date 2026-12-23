@@ -13,7 +13,7 @@ export type SetPanelSurfaceVariant = Extract<
 >;
 
 export interface SetSurfaceProps {
-  /** Trusted inner HTML. */
+  /** Inner HTML. */
   children: string;
   /** Absolute theme lock for content rendered inside the surface. */
   contentTheme?: SetTheme;

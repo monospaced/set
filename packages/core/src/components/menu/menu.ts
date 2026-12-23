@@ -18,16 +18,16 @@ export type SetMenuAlign = "start" | "end";
 export interface SetMenuItem {
   /** Disables selection for this item. */
   disabled?: boolean;
-  /** Optional authored identifier surfaced in the choose event payload. */
+  /** Identifier surfaced in the choose event payload. */
   id?: string;
-  /** Visible item label text. Escaped before render. */
+  /** Visible item label text. */
   label: string;
 }
 
 export interface SetMenuProps {
   /** Popup alignment relative to the trigger. @default "start" */
   align?: SetMenuAlign;
-  /** DOM id applied to the host. Trigger and popup ids are derived as `${id}-button` and `${id}-popup`. */
+  /** DOM id. */
   id: string;
   /** Action items rendered inside the popup menu. */
   items: SetMenuItem[];
@@ -41,7 +41,7 @@ export interface SetMenuProps {
   triggerIconMirrored?: SetIconMirrorMode;
   /** Icon placement within the trigger button. @default "start" */
   triggerIconPlacement?: SetButtonPlacement;
-  /** Accessible and visible trigger label text. Escaped before render. */
+  /** Accessible and visible trigger label text. */
   triggerLabel: string;
   /** Trigger label visibility treatment. @default "visible" */
   triggerLabelVisibility?: SetButtonLabelVisibility;

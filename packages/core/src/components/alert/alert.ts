@@ -18,19 +18,19 @@ export type SetAlertTone = "info" | "success" | "warning" | "error";
 export interface SetAlertProps {
   /** Whether the runtime custom element should inject a dismiss control. @default false */
   dismissible?: boolean;
-  /** Accessible label for the runtime dismiss control. Ignored when not dismissible. @default "Dismiss alert" */
+  /** Accessible label for the dismiss control. @default "Dismiss alert" */
   dismissibleLabel?: string;
   /** DOM id. */
   id?: string;
   /** Inline-size behavior. @default "full" */
   inlineSize?: SetInlineSize;
-  /** Alert body text (escaped before render). */
+  /** Alert body text. */
   message: string;
   /** Size variant. @default "md" */
   size?: SetAlertSize;
   /** Semantic message intent. */
   tone?: SetAlertTone;
-  /** Optional short heading/title text (escaped before render). */
+  /** Optional short heading/title text. */
   title?: string;
 }
 

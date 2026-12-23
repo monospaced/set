@@ -7,31 +7,31 @@ export type SetInputType =
   "text" | "email" | "password" | "tel" | "url" | "numeric";
 
 export interface SetInputProps {
-  /** Autocomplete hint; `false` emits `autocomplete="off"`. */
+  /** Autocomplete hint. */
   autocomplete?: string | false;
-  /** Helper text after the input. When `invalid`, put the error message here. */
+  /** Helper text after the input. */
   description?: string;
   /** Disabled state. @default false */
   disabled?: boolean;
-  /** Input id; used for `input[id]` and `label[for]`. */
+  /** DOM id applied to the input. */
   id: string;
-  /** Invalid state. Ignored when `disabled` or `readOnly`. @default false */
+  /** Invalid state. @default false */
   invalid?: boolean;
-  /** Label text content (escaped before render). */
+  /** Label text. */
   label: string;
   /** Field name attribute. */
   name?: string;
   /** Pattern attribute. */
   pattern?: string;
-  /** Read-only state. Ignored when `disabled`. @default false */
+  /** Read-only state. @default false */
   readOnly?: boolean;
   /** Required state. @default false */
   required?: boolean;
   /** Size variant. @default "md" */
   size?: SetControlSize;
-  /** Spellcheck behavior. Defaults to `false` for `type="numeric"` unless explicit. */
+  /** Spellcheck behavior. */
   spellcheck?: boolean;
-  /** Input type; `numeric` maps to `type="text"` with `inputmode="numeric"`. @default "text" */
+  /** Input type. @default "text" */
   type?: SetInputType;
   /** Current value. */
   value?: string;
@@ -236,12 +236,14 @@ export const SET_INPUT_SPEC: SetComponentSpec = {
       type: { kind: "enum", values: ["sm", "md"] },
     },
     spellcheck: {
-      description: "Enables browser spellchecking.",
+      description:
+        "Enables browser spellchecking. Off by default when `type` is `numeric`.",
       type: { kind: "boolean" },
     },
     type: {
       default: "text",
-      description: "Input type.",
+      description:
+        "Input type. `numeric` renders a text input with a numeric keypad.",
       type: {
         kind: "enum",
         values: ["text", "email", "password", "tel", "url", "numeric"],

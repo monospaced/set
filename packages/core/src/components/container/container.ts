@@ -6,13 +6,13 @@ export type SetContainerGutter = "default" | "narrow" | "none";
 export type SetContainerMaxInlineSize = "default" | "wide" | "none";
 
 export interface SetContainerProps {
-  /** Trusted inner HTML. */
+  /** Inner HTML. */
   children?: string;
   /** Inline gutter behavior. @default "default" */
   gutter?: SetContainerGutter;
   /** DOM id. */
   id?: string;
-  /** Max-inline-size behavior. Effect is only visible on wider viewports. @default "default" */
+  /** Maximum content width. @default "default" */
   maxInlineSize?: SetContainerMaxInlineSize;
 }
 

@@ -5,7 +5,7 @@ import type { SetInlineSize } from "../../types.js";
 import { buildSetIcon } from "../icon/icon.js";
 
 export interface SetDetailsProps {
-  /** Content markup inside the details panel. Caller sanitizes untrusted content. */
+  /** Panel content, as HTML. */
   children?: string;
   /** DOM id. */
   id?: string;
@@ -13,7 +13,7 @@ export interface SetDetailsProps {
   inlineSize?: SetInlineSize;
   /** Whether the details is initially open. @default false */
   open?: boolean;
-  /** Summary text content. Escaped before render. */
+  /** Summary text. */
   summary: string;
 }
 
