@@ -66,6 +66,10 @@ html {
     .preview[style^="max-inline-size"] {
       background-color: var(--set-color-foreground-default);
       outline: none;
+
+      @media (forced-colors: active) {
+        background-color: CanvasText;
+      }
     }
 
     .meta {
@@ -506,6 +510,10 @@ html {
       background-color: var(--set-color-foreground-default);
       border-radius: var(--set-radius-2xs);
       inline-size: var(--set-spacing-horizontal-1000);
+
+      @media (forced-colors: active) {
+        background-color: CanvasText;
+      }
     }
 
     /* Metric, horizontal: one character cell, with its sidebearings and cap
@@ -642,6 +650,10 @@ html {
       .docs-spacing [data-axis="horizontal"] & {
         block-size: var(--set-spacing-vertical-1000);
       }
+
+      @media (forced-colors: active) {
+        background-color: CanvasText;
+      }
     }
   }
 
@@ -668,23 +680,39 @@ html {
       aspect-ratio: 1 / 1;
       background-color: var(--set-color-foreground-default);
       border-radius: var(--set-radius-2xs);
+
+      @media (forced-colors: active) {
+        background-color: CanvasText;
+      }
     }
 
     .block-bar {
       background-color: var(--set-color-foreground-default);
       border-radius: var(--set-radius-2xs);
       inline-size: var(--set-spacing-horizontal-1000);
+
+      @media (forced-colors: active) {
+        background-color: CanvasText;
+      }
     }
 
     .inline-bar {
       background-color: var(--set-color-foreground-default);
       block-size: var(--set-spacing-vertical-1000);
       border-radius: var(--set-radius-2xs);
+
+      @media (forced-colors: active) {
+        background-color: CanvasText;
+      }
     }
 
     .divider-bar {
       background-color: var(--set-color-foreground-default);
       border-radius: var(--set-radius-2xs);
+
+      @media (forced-colors: active) {
+        background-color: CanvasText;
+      }
     }
 
     .preview[style*="--docs-focus-ring-offset"] {
@@ -721,6 +749,10 @@ html {
       aspect-ratio: 1 / 1;
       background-color: var(--set-color-foreground-default);
       border-radius: var(--set-radius-2xs);
+
+      @media (forced-colors: active) {
+        background-color: CanvasText;
+      }
     }
   }
 
@@ -755,6 +787,10 @@ html {
       aspect-ratio: 1 / 1;
       background-color: var(--set-color-foreground-default);
       block-size: var(--set-spacing-vertical-1000);
+
+      @media (forced-colors: active) {
+        background-color: CanvasText;
+      }
     }
   }
 
@@ -798,6 +834,10 @@ html {
       background-color: var(--set-color-foreground-default);
       block-size: var(--set-spacing-vertical-1000);
       border-radius: var(--set-radius-2xs);
+
+      @media (forced-colors: active) {
+        background-color: CanvasText;
+      }
     }
 
     /* Display arrives inline from the scheme token, so the box only renders
@@ -807,6 +847,10 @@ html {
       background-color: var(--set-color-foreground-default);
       block-size: var(--set-spacing-vertical-1000);
       border-radius: var(--set-radius-2xs);
+
+      @media (forced-colors: active) {
+        background-color: CanvasText;
+      }
     }
 
     /* The inset/outset arrive as custom props set inline on the preview. */
@@ -869,6 +913,10 @@ html {
       inset-inline-start: 0;
       position: absolute;
       transform: translate(0, -50%);
+
+      @media (forced-colors: active) {
+        background-color: CanvasText;
+      }
     }
 
     /* The transition lives only in the end state, so the reset (end
