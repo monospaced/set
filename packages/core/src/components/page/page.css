@@ -73,8 +73,9 @@
       .set-page[data-header-border="always"] > &,
       .set-page[data-header-border="scroll"] > & {
         &::after {
-          background-color: var(--set-color-border-subtle);
-          block-size: var(--set-layout-border-width-default);
+          block-size: 0;
+          border-block-end: var(--set-layout-border-width-default) solid
+            var(--set-color-border-subtle);
           content: "";
           inset-block-end: 0;
           inset-inline: 0;

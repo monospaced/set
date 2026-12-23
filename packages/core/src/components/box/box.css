@@ -2,16 +2,12 @@
   :where(.set) .set-box {
     --set-box-border-radius: var(--set-radius-2xs);
     --set-box-color-background: var(--set-color-background-default);
-    --set-box-color-border: transparent;
     --set-box-padding-block: var(--set-spacing-vertical-700);
     --set-box-padding-inline: var(--set-spacing-horizontal-700);
 
     background-color: var(--set-box-color-background);
     border-radius: var(--set-box-border-radius);
     color: var(--set-color-foreground-default);
-    outline: var(--set-layout-border-width-default) solid
-      var(--set-box-color-border);
-    outline-offset: calc(-1 * var(--set-layout-border-width-default));
     padding-block: var(--set-box-padding-block);
     padding-inline: var(--set-box-padding-inline);
 
@@ -24,7 +20,9 @@
     }
 
     &[data-border] {
-      --set-box-color-border: var(--set-color-border-subtle);
+      outline: var(--set-layout-border-width-default) solid
+        var(--set-color-border-subtle);
+      outline-offset: calc(-1 * var(--set-layout-border-width-default));
     }
 
     &[data-padding-block="2xs"] {
