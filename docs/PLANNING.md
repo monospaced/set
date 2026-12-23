@@ -14,10 +14,6 @@ What we could be working on next.
 
 Everything we could attempt given sufficient time and resources.
 
-### Audit `forced-colors` support
-
-Haven't checked this in a while it may have regressed.
-
 ### GLSL dither
 
 Add the Bayer thresholds to core's dither helpers as a GLSL function.
