@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 
 import { describeSpecConsistency } from "../../test/spec.js";
 import {
-  applySetDetailsActivity,
   renderSetDetails,
   SET_DETAILS_SPEC,
   type SetDetailsProps,
@@ -137,20 +136,6 @@ describe("details activity", () => {
       ).toBe(", busy");
     },
   );
-
-  it("toggles activity on a rendered details without changing open", () => {
-    const root = mountDetails(
-      renderSetDetails({ activity: "idle", open: true, summary: "Summary" }),
-    );
-    const details = root.querySelector(".set-details") as HTMLElement;
-
-    applySetDetailsActivity(details, "busy");
-    expect(details.getAttribute("data-activity")).toBe("busy");
-    expect(details.hasAttribute("open")).toBe(true);
-
-    applySetDetailsActivity(details, null);
-    expect(details.hasAttribute("data-activity")).toBe(false);
-  });
 });
 
 describeSpecConsistency<SetDetailsProps>({

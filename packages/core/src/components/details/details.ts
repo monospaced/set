@@ -108,23 +108,6 @@ export function renderSetDetails(props: SetDetailsProps): string {
   return serializeSetNode(buildSetDetails(props));
 }
 
-/**
- * Toggles a rendered details' activity state at runtime (pass `null` to clear).
- *
- * The spinner and status appear only when the details was rendered with
- * `activity` set.
- *
- * @param element - A rendered `.set-details` element.
- * @param activity - Target state, or `null` to remove the affordance.
- */
-export function applySetDetailsActivity(
-  element: Element,
-  activity?: SetDetailsActivity | null,
-): void {
-  if (activity) element.setAttribute("data-activity", activity);
-  else element.removeAttribute("data-activity");
-}
-
 /** Declarative details contract mirror for tooling, docs, and adapters. */
 export const SET_DETAILS_SPEC: SetComponentSpec = {
   name: "details",

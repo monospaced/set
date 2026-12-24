@@ -133,7 +133,6 @@ export {
   type SetContainerProps,
 } from "./components/container/container.js";
 export {
-  applySetDetailsActivity,
   buildSetDetails,
   renderSetDetails,
   SET_DETAILS_SPEC,
