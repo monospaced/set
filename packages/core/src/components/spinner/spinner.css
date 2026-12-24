@@ -73,7 +73,12 @@
 
     &[data-size="fill"] {
       block-size: 100%;
+
+      /* Without a parent height, 100% resolves to auto and the contained
+         width would be 0. This gives it the default size instead. */
+      contain-intrinsic-inline-size: calc(var(--set-spinner-size) / 2);
       inline-size: auto;
+      min-inline-size: 0;
     }
 
     &[data-label-visibility="visible"] {
