@@ -4,6 +4,7 @@ import type { SetComponentSpec } from "../../spec.js";
 import type { SetAlign } from "../../types.js";
 
 export type SetProseHangingPunctuation = "always" | "notebook";
+export type SetProseTone = "default" | "muted";
 
 export interface SetProseProps {
   /** Inner HTML. */
@@ -22,6 +23,8 @@ export interface SetProseProps {
   monospaced?: boolean;
   /** Enables breakpoint-responsive body scale. @default false */
   responsive?: boolean;
+  /** Tone variant. @default "default" */
+  tone?: SetProseTone;
 }
 
 /**
@@ -39,6 +42,7 @@ export function buildSetProse({
   measured = true,
   monospaced,
   responsive,
+  tone = "default",
 }: SetProseProps): SetNode {
   const normalizedId = normalizeOptionalHtmlId(id);
 
@@ -53,6 +57,7 @@ export function buildSetProse({
       "data-measured": measured,
       "data-monospaced": monospaced,
       "data-responsive": responsive,
+      "data-tone": tone === "muted" ? "muted" : undefined,
       id: normalizedId,
     },
     children: [{ kind: "raw", html: children }],
@@ -116,6 +121,11 @@ export const SET_PROSE_SPEC: SetComponentSpec = {
       description: "Scales body text across breakpoints.",
       type: { kind: "boolean" },
     },
+    tone: {
+      default: "default",
+      description: "Semantic tone.",
+      type: { kind: "enum", values: ["default", "muted"] },
+    },
   },
   events: {},
   rules: {
@@ -156,6 +166,12 @@ export const SET_PROSE_SPEC: SetComponentSpec = {
         target: { on: "host" },
         attribute: "data-responsive",
         condition: { kind: "when-truthy", prop: "responsive" },
+      },
+      {
+        target: { on: "host" },
+        attribute: "data-tone",
+        condition: { kind: "when-equals", prop: "tone", to: "muted" },
+        value: { kind: "literal", text: "muted" },
       },
       {
         target: { on: "host" },

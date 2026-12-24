@@ -344,6 +344,7 @@ export const Default = {
     measured: true,
     monospaced: false,
     responsive: false,
+    tone: "default",
     children: processMarkdown(markdown),
   } satisfies SetProseProps,
   render: (args: SetProseProps) => renderSetProse({ ...args }),

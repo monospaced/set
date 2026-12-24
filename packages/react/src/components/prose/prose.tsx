@@ -25,6 +25,7 @@ export function Prose(props: ProseProps): ReturnType<typeof reactify> {
     measured,
     monospaced,
     responsive,
+    tone,
     ...rest
   } = props;
   const node = buildSetProse({
@@ -36,6 +37,7 @@ export function Prose(props: ProseProps): ReturnType<typeof reactify> {
     measured,
     monospaced,
     responsive,
+    tone,
   });
   return reactify(
     node,

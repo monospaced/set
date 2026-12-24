@@ -2,6 +2,7 @@
   :where(.set) .set-prose {
     --set-prose-font: var(--set-typography-text-body-md-font);
     --set-prose-font-sm: var(--set-typography-text-body-sm-font);
+    --set-prose-heading-color: var(--set-color-foreground-default);
 
     color: var(--set-color-foreground-prose);
     font: var(--set-prose-font);
@@ -26,6 +27,12 @@
     &[data-responsive] {
       --set-prose-font: var(--set-typography-text-body-responsive-md-font);
       --set-prose-font-sm: var(--set-typography-text-body-responsive-sm-font);
+    }
+
+    &[data-tone="muted"] {
+      --set-prose-heading-color: var(--set-color-foreground-muted-text);
+
+      color: var(--set-color-foreground-muted-text);
     }
 
     & a {
@@ -338,7 +345,7 @@
         );
       }
 
-      color: var(--set-color-foreground-default);
+      color: var(--set-prose-heading-color);
       font: var(--set-prose-heading-font);
       font-stretch: var(--set-prose-heading-font-stretch);
       font-variation-settings: var(
@@ -578,7 +585,7 @@
       }
 
       ol > &:has(> h2)::before {
-        color: var(--set-color-foreground-default);
+        color: var(--set-prose-heading-color);
         font-size: var(--set-typography-type-step-700-font-size);
         line-height: var(--set-typography-type-step-700-line-height);
       }
@@ -617,7 +624,7 @@
       }
 
       ol > &:has(> h3:first-child)::before {
-        color: var(--set-color-foreground-default);
+        color: var(--set-prose-heading-color);
         font-size: var(--set-typography-type-step-500-font-size);
         line-height: var(--set-typography-type-step-500-line-height);
       }

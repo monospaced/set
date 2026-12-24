@@ -36,6 +36,12 @@
       .marker {
         color: var(--set-color-interactive-neutral-default);
         display: inline-flex;
+        flex: none;
+        inline-size: var(--set-layout-icon-size-sm);
+        justify-content: center;
+      }
+
+      .marker .set-icon {
         transition: transform var(--set-motion-duration-100)
           var(--set-motion-easing-ease-in-out);
 
@@ -47,6 +53,36 @@
           transform: rotate(90deg);
         }
       }
+
+      .marker .set-spinner,
+      .status {
+        display: none;
+      }
+    }
+
+    &[data-activity="busy"] .summary {
+      .marker .set-icon {
+        display: none;
+      }
+
+      .marker .set-spinner {
+        display: inline-block;
+      }
+
+      /* stylelint-disable unit-disallowed-list -- visually-hidden sr-only pattern; 1px / -1px values are hack values, not design values */
+      .status {
+        block-size: 1px;
+        border: none;
+        clip-path: inset(50%);
+        display: revert;
+        inline-size: 1px;
+        margin: -1px;
+        overflow: hidden;
+        padding: 0;
+        position: absolute;
+        white-space: nowrap;
+      }
+      /* stylelint-enable unit-disallowed-list */
     }
 
     .content {

@@ -110,6 +110,34 @@ describe("renderSetDetails", () => {
   });
 });
 
+describe("details activity", () => {
+  it("emits no activity affordance when activity is omitted", () => {
+    const root = mountDetails(renderSetDetails({ summary: "Summary" }));
+    const details = root.querySelector(".set-details") as HTMLElement;
+
+    expect(details.hasAttribute("data-activity")).toBe(false);
+    expect(details.querySelector(".set-spinner")).toBeNull();
+    expect(details.querySelector(".status")).toBeNull();
+  });
+
+  it.each(["idle", "busy"] as const)(
+    "renders the spinner and status when activity is %s",
+    (activity) => {
+      const root = mountDetails(
+        renderSetDetails({ activity, summary: "Summary" }),
+      );
+      const details = root.querySelector(".set-details") as HTMLElement;
+
+      expect(details.getAttribute("data-activity")).toBe(activity);
+      expect(details.querySelector(".marker .set-icon")).toBeTruthy();
+      expect(details.querySelector(".marker .set-spinner")).toBeTruthy();
+      expect(
+        details.querySelector(".summary")?.lastElementChild?.textContent,
+      ).toBe(", busy");
+    },
+  );
+});
+
 describeSpecConsistency<SetDetailsProps>({
   baseProps: { summary: "Summary" },
   renderer: renderSetDetails,

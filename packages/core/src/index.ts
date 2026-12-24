@@ -136,6 +136,7 @@ export {
   buildSetDetails,
   renderSetDetails,
   SET_DETAILS_SPEC,
+  type SetDetailsActivity,
   type SetDetailsProps,
 } from "./components/details/details.js";
 export {
@@ -329,6 +330,7 @@ export {
   SET_PROSE_SPEC,
   type SetProseHangingPunctuation,
   type SetProseProps,
+  type SetProseTone,
 } from "./components/prose/prose.js";
 export {
   buildSetRadios,

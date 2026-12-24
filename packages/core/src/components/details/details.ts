@@ -3,8 +3,13 @@ import { normalizeOptionalHtmlId } from "../../helpers/string.js";
 import type { SetComponentSpec } from "../../spec.js";
 import type { SetInlineSize } from "../../types.js";
 import { buildSetIcon } from "../icon/icon.js";
+import { buildSetSpinner } from "../spinner/spinner.js";
+
+export type SetDetailsActivity = "idle" | "busy";
 
 export interface SetDetailsProps {
+  /** Activity-indicator state. */
+  activity?: SetDetailsActivity;
   /** Panel content, as HTML. */
   children?: string;
   /** DOM id. */
@@ -24,6 +29,7 @@ export interface SetDetailsProps {
  * @returns IR node for a details element.
  */
 export function buildSetDetails({
+  activity,
   children,
   id,
   open,
@@ -38,6 +44,7 @@ export function buildSetDetails({
     attrs: {
       class: "set-details",
       open,
+      "data-activity": activity || undefined,
       "data-inline-size": inlineSize === "fit" ? "fit" : undefined,
       id: normalizedId,
     },
@@ -57,6 +64,7 @@ export function buildSetDetails({
                 name: "chevron-right",
                 size: "sm",
               }),
+              ...(activity ? [buildSetSpinner({ size: "sm" })] : []),
             ],
           },
           {
@@ -65,6 +73,16 @@ export function buildSetDetails({
             attrs: {},
             children: [{ kind: "text", value: summary }],
           },
+          ...(activity
+            ? [
+                {
+                  kind: "element",
+                  tag: "span",
+                  attrs: { class: "status" },
+                  children: [{ kind: "text", value: ", busy" }],
+                } satisfies SetNode,
+              ]
+            : []),
         ],
       },
       {
@@ -105,6 +123,11 @@ export const SET_DETAILS_SPEC: SetComponentSpec = {
     ],
   },
   props: {
+    activity: {
+      description:
+        'Opts into the activity indicator and sets its state. `idle` renders the spinner and a hidden ", busy" status without showing them; `busy` swaps the marker for the spinner and appends ", busy" to the summary\'s accessible name. The details can still be opened and closed while busy. Any live-region announcement is the consumer\'s responsibility.',
+      type: { kind: "enum", values: ["idle", "busy"] },
+    },
     children: {
       description: "Content revealed when the details is open.",
       type: { kind: "html" },
@@ -132,6 +155,12 @@ export const SET_DETAILS_SPEC: SetComponentSpec = {
   events: {},
   rules: {
     attributes: [
+      {
+        target: { on: "host" },
+        attribute: "data-activity",
+        condition: { kind: "when-provided", prop: "activity" },
+        value: { kind: "prop", prop: "activity" },
+      },
       {
         target: { on: "host" },
         attribute: "data-inline-size",
