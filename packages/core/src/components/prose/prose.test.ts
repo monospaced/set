@@ -95,6 +95,22 @@ describe("renderSetProse", () => {
     expect(explicitProse.hasAttribute("data-responsive")).toBe(true);
   });
 
+  it("omits default tone and emits muted tone", () => {
+    const defaultRoot = mountProse(
+      renderSetProse({ children: "Body", tone: "default" }),
+    );
+    expect(getByText(defaultRoot, "Body").hasAttribute("data-tone")).toBe(
+      false,
+    );
+
+    const mutedRoot = mountProse(
+      renderSetProse({ children: "Body", tone: "muted" }),
+    );
+    expect(getByText(mutedRoot, "Body").getAttribute("data-tone")).toBe(
+      "muted",
+    );
+  });
+
   it("renders trusted HTML content", () => {
     const root = mountProse(
       renderSetProse({

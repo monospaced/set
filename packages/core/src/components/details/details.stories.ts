@@ -23,6 +23,7 @@ export default meta;
 
 export const Default = {
   args: {
+    activity: undefined,
     children: '<div class="example-content"></div>',
     id: "",
     inlineSize: "fit",
