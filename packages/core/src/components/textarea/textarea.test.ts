@@ -98,6 +98,41 @@ describe("renderSetTextarea", () => {
     expect(verticalField?.getAttribute("data-resize")).toBeNull();
   });
 
+  it("emits data-auto-grow and the row count only when autoGrow is true", () => {
+    const growRoot = mountTextarea(
+      renderSetTextarea({
+        autoGrow: true,
+        id: "message",
+        label: "Message",
+        rows: 4,
+      }),
+    );
+    const growField = growRoot.querySelector<HTMLElement>(".set-textarea");
+    expect(growField?.hasAttribute("data-auto-grow")).toBe(true);
+    expect(growField?.style.getPropertyValue("--set-textarea-rows")).toBe("4");
+
+    const fixedRoot = mountTextarea(
+      renderSetTextarea({ id: "message", label: "Message", rows: 4 }),
+    );
+    const fixedField = fixedRoot.querySelector(".set-textarea");
+    expect(fixedField?.hasAttribute("data-auto-grow")).toBe(false);
+    expect(fixedField?.hasAttribute("style")).toBe(false);
+  });
+
+  it("ignores inlineSize when autoGrow is true", () => {
+    const root = mountTextarea(
+      renderSetTextarea({
+        autoGrow: true,
+        id: "message",
+        inlineSize: "fit",
+        label: "Message",
+      }),
+    );
+    const field = root.querySelector(".set-textarea");
+
+    expect(field?.hasAttribute("data-inline-size")).toBe(false);
+  });
+
   it("renders description and wires aria-describedby", () => {
     const root = mountTextarea(
       renderSetTextarea({

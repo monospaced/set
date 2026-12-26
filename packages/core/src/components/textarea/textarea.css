@@ -4,6 +4,7 @@
     --set-textarea-min-block-size: calc(
       var(--set-spacing-vertical-800) + var(--set-textarea-leading)
     );
+    --set-textarea-rows: 2;
 
     display: flex;
     flex-direction: column;
@@ -95,6 +96,22 @@
 
       [data-size="sm"] & {
         padding-block: var(--set-spacing-vertical-200);
+      }
+
+      [data-auto-grow] & {
+        @supports (field-sizing: content) {
+          field-sizing: content;
+          min-block-size: max(
+            var(--set-textarea-min-block-size),
+            calc(
+              var(--set-textarea-min-block-size) - 2 *
+                var(--set-textarea-leading) + var(--set-textarea-rows) * 1lh
+            )
+          );
+
+          /* A dragged height is fixed, which would stop the growth. */
+          resize: none;
+        }
       }
     }
 
