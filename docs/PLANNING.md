@@ -55,7 +55,6 @@ Consider 80% icon opacity when paired with text.
 - `Status/Toast` (dismissible, timer)
 - `Structure/Accordion` (JS for exclusive)
 - `Structure/Breadcrumb` (JS responsive)
-- `Structure/Code` (copy to clipboard)
 - `Structure/Tabs` (JS required, a11y)
 - `Structure/Table` (data table with numeric alignment and monospaced spacing)
 

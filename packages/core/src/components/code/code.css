@@ -1,0 +1,27 @@
+@layer set.components {
+  :where(.set) .set-code {
+    display: block;
+    font: var(--set-typography-text-body-md-font);
+    max-inline-size: var(--set-typography-measure-default);
+    position: relative;
+
+    [data-part="copy"] {
+      display: flex;
+      inset-block-start: var(--set-spacing-vertical-300);
+      inset-inline-end: var(--set-spacing-horizontal-500);
+      position: absolute;
+    }
+
+    [data-part="copy"] .status {
+      /* stylelint-disable unit-disallowed-list -- visually-hidden sr-only pattern; 1px / -1px values are hack values, not design values */
+      block-size: 1px;
+      clip-path: inset(50%);
+      inline-size: 1px;
+      margin: -1px;
+      overflow: hidden;
+      position: absolute;
+      white-space: nowrap;
+      /* stylelint-enable unit-disallowed-list */
+    }
+  }
+}
