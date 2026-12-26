@@ -167,8 +167,7 @@ export function defineSetCode(): void {
 export const SET_CODE_SPEC: SetComponentSpec = {
   name: "code",
   category: "structure",
-  description:
-    "Use `code` to present a block of code with a button to copy it.",
+  description: "Use `code` to present a syntax-highlighted snippet.",
   output: { element: SET_CODE_TAG_NAME, class: "set-code" },
   content: { kind: "html", prop: "children" },
   props: {

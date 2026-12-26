@@ -27,15 +27,15 @@ const meta = {
 export default meta;
 
 const children = processMarkdown(`\`\`\`js
-// src/display/gutters.js
+// src/format-price.js
 
-function updateGutters(cm) {
-  const { gutters } = cm.display;
-  const { gutters: specs, lineNumbers, firstLineNumber, lineNumberFormatter } = cm.options;
+const formatter = new Intl.NumberFormat("en-GB", {
+  style: "currency",
+  currency: "GBP",
+});
 
-  removeChildren(gutters);
-
-  return specs.length > 0;
+export function formatPrice(pence) {
+  return formatter.format(pence / 100);
 }
 \`\`\``);
 
