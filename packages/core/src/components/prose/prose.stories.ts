@@ -349,3 +349,23 @@ export const Default = {
   } satisfies SetProseProps,
   render: (args: SetProseProps) => renderSetProse({ ...args }),
 };
+
+const diff = `\`\`\`diff
+--- a/gutters.js
++++ b/gutters.js
+@@ -1,6 +1,7 @@
+ function updateGutters(cm) {
+-  var gutters = cm.display.gutters;
+-
++  const { gutters } = cm.display;
++  const { gutters: specs, lineNumbers, firstLineNumber, lineNumberFormatter } = cm.options;
++
+   removeChildren(gutters);
+ }
+\`\`\`
+`;
+
+export const Diff = {
+  args: { children: processMarkdown(diff) } satisfies SetProseProps,
+  render: (args: SetProseProps) => renderSetProse(args),
+};
