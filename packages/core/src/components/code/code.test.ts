@@ -59,6 +59,8 @@ describe("renderSetCode", () => {
 
 describe("defineSetCode", () => {
   it("adds one copy control, and keeps it when moved", () => {
+    // Installs the clipboard stub that jsdom lacks.
+    userEvent.setup();
     const code = mountCode(renderSetCode({ children, copyLabel: "Copy it" }));
     document.body.append(code);
 
