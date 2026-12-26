@@ -1,6 +1,7 @@
 import { defineSetAlert } from "./components/alert/alert.js";
 import { defineSetAutoplay } from "./components/autoplay/autoplay.js";
 import { defineSetBanner } from "./components/banner/banner.js";
+import { defineSetCode } from "./components/code/code.js";
 import { defineSetImage } from "./components/image/image.js";
 import { defineSetLightswitch } from "./components/lightswitch/lightswitch.js";
 import { defineSetMenu } from "./components/menu/menu.js";
@@ -19,6 +20,7 @@ export function defineSetComponents(): void {
   defineSetAlert();
   defineSetAutoplay();
   defineSetBanner();
+  defineSetCode();
   defineSetImage();
   defineSetLightswitch();
   defineSetMenu();
@@ -124,6 +126,14 @@ export {
   SET_CHECKBOX_SPEC,
   type SetCheckboxProps,
 } from "./components/checkbox/checkbox.js";
+export {
+  buildSetCode,
+  defineSetCode,
+  renderSetCode,
+  SET_CODE_SPEC,
+  SET_CODE_TAG_NAME,
+  type SetCodeProps,
+} from "./components/code/code.js";
 export {
   buildSetContainer,
   renderSetContainer,

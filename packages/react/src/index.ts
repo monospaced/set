@@ -30,6 +30,7 @@ export {
   Checkbox,
   type CheckboxProps,
 } from "./components/checkbox/checkbox.js";
+export { Code, type CodeProps } from "./components/code/code.js";
 export {
   Container,
   type ContainerProps,
