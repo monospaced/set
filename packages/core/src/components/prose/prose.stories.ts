@@ -77,10 +77,13 @@ Now a nested list
 
 Here's some code samples
 
-\`\`\`
-define foo() {
-  print "bar";
-}
+\`\`\`diff
+@@ -1,3 +1,4 @@
+ define foo() {
+-  print "bar";
++  print "baz";
++  print "qux";
+ }
 \`\`\`
 
 \`\`\`js
@@ -348,24 +351,4 @@ export const Default = {
     children: processMarkdown(markdown),
   } satisfies SetProseProps,
   render: (args: SetProseProps) => renderSetProse({ ...args }),
-};
-
-const diff = `\`\`\`diff
---- a/gutters.js
-+++ b/gutters.js
-@@ -1,6 +1,7 @@
- function updateGutters(cm) {
--  var gutters = cm.display.gutters;
--
-+  const { gutters } = cm.display;
-+  const { gutters: specs, lineNumbers, firstLineNumber, lineNumberFormatter } = cm.options;
-+
-   removeChildren(gutters);
- }
-\`\`\`
-`;
-
-export const Diff = {
-  args: { children: processMarkdown(diff) } satisfies SetProseProps,
-  render: (args: SetProseProps) => renderSetProse(args),
 };
