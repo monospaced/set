@@ -1,5 +1,23 @@
 # @monospaced/set-core
 
+## 0.30.0
+
+### Minor Changes
+
+- 35d6700: `Details` can show that its content is in progress. Set `activity: "busy"` to swap the marker for a spinner; the details can still be opened and closed. Render with `activity: "idle"` to switch state at runtime by setting `data-activity`.
+- 35d6700: `Prose` has a `tone` prop, `"default"` or `"muted"`, matching `Text`.
+- 8833635: `Spinner` can show its label. Set `labelVisibility: "visible"` to put the label beside the spinner, for states such as "Thinking…" in a chat. The default is still `"hidden"`.
+- 937c1a5: `Textarea` can grow with its content. Set `autoGrow` to size its height to the text, starting from `rows`. `inlineSize` is ignored, so the textarea is always full width. Browsers without `field-sizing` support keep the fixed height and the resize handle.
+
+### Patch Changes
+
+- e7572dc: `Box` draws its outline only when `border` is set. Without a border, it drew a transparent outline, which forced colors mode showed as a border.
+- dbc7227: `sizeSetCanvas` always calls `onResize` when it starts, even when the canvas's buffer is already the right size, such as a cloned canvas or one sized in markup. It skipped the call, so such a canvas was never drawn and showed black.
+- e7572dc: `Page`'s header border shows in forced colors mode. It was drawn as a background, which forced colors mode removes, and is now drawn as a border.
+- eaf4c56: Prop documentation is clearer. Editor hints are one short sentence each, and the component specs, which Storybook shows, now hold the details some hints had to themselves, such as `Input` turning spellcheck off for `type="numeric"`.
+- 3d11abb: `Spinner` at `size: "fill"` no longer disappears when its parent has no set height. It falls back to the `md` size.
+- @monospaced/set-icons@0.30.0
+
 ## 0.29.0
 
 ### Minor Changes
