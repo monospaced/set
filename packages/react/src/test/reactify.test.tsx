@@ -2,7 +2,7 @@ import { act, createRef, type Ref } from "react";
 import { createRoot } from "react-dom/client";
 import { describe, expect, it } from "vitest";
 
-import { Checkbox, Input, Range, Switch, Textarea } from "../index.js";
+import { Checkbox, Dither, Input, Range, Switch, Textarea } from "../index.js";
 
 function mount(node: React.ReactNode): {
   container: HTMLElement;
@@ -202,6 +202,31 @@ describe("form-control event-handler routing", () => {
     const input = container.querySelector("input.input") as HTMLInputElement;
     expect(reactProps(input).autoFocus).toBe(true);
     expect(reactProps(wrapper).autoFocus).toBeUndefined();
+    unmount();
+  });
+});
+
+describe("inline styles", () => {
+  it("applies the custom property core sets", () => {
+    const { container, unmount } = mount(
+      <Textarea autoGrow id="message" label="Message" rows={4} />,
+    );
+    const field = container.querySelector<HTMLElement>(".set-textarea");
+    expect(field?.style.getPropertyValue("--set-textarea-rows")).toBe("4");
+    unmount();
+  });
+
+  it("applies every custom property when core sets several", () => {
+    const { container, unmount } = mount(
+      <Dither blockSize={32} inlineSize={64} />,
+    );
+    const dither = container.querySelector<HTMLElement>(".set-dither");
+    expect(dither?.style.getPropertyValue("--set-dither-block-size")).toBe(
+      "2rem",
+    );
+    expect(dither?.style.getPropertyValue("--set-dither-inline-size")).toBe(
+      "4rem",
+    );
     unmount();
   });
 });

@@ -46,6 +46,22 @@ export type NativeAttrsFor<E extends Element> = Omit<
 };
 
 /**
+ * React takes `style` as an object. Core's inline styles hold only custom
+ * properties, whose names React uses as they are.
+ */
+function toReactStyle(style: string): Record<string, string> {
+  return Object.fromEntries(
+    style.split(";").map((declaration) => {
+      const colon = declaration.indexOf(":");
+      return [
+        declaration.slice(0, colon).trim(),
+        declaration.slice(colon + 1).trim(),
+      ];
+    }),
+  );
+}
+
+/**
  * Convert a Set IR attr record into React props. `false` is kept
  * for HTML boolean attrs (so React sees `checked={false}` as controlled,
  * not absent) but dropped for `data-*`/`aria-*` (matches SSR omit). `true`
@@ -61,6 +77,10 @@ function toReactProps(
       value === false &&
       (key.startsWith("data-") || key.startsWith("aria-"))
     ) {
+      continue;
+    }
+    if (key === "style" && typeof value === "string") {
+      out.style = toReactStyle(value);
       continue;
     }
     const reactKey = ATTR_NAME_MAP[key] ?? key;

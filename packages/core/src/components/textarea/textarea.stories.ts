@@ -29,6 +29,7 @@ export default meta;
 
 export const Default = {
   args: {
+    autoGrow: false,
     autocomplete: "off",
     description: "Description",
     disabled: false,

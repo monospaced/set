@@ -6,6 +6,8 @@ import type { SetControlSize, SetInlineSize } from "../../types.js";
 export type SetTextareaResize = "vertical" | "none";
 
 export interface SetTextareaProps {
+  /** Whether the textarea grows with its content. @default false */
+  autoGrow?: boolean;
   /** Autocomplete hint. */
   autocomplete?: string | false;
   /** Helper text after the textarea. */
@@ -45,6 +47,7 @@ export interface SetTextareaProps {
  * @returns IR node for a labeled textarea field wrapper.
  */
 export function buildSetTextarea({
+  autoGrow,
   autocomplete,
   description,
   disabled,
@@ -134,9 +137,12 @@ export function buildSetTextarea({
     tag: "div",
     attrs: {
       class: "set-textarea",
+      "data-auto-grow": autoGrow ? "" : undefined,
       "data-resize": resize === "none" ? "none" : undefined,
       "data-size": size,
-      "data-inline-size": inlineSize === "fit" ? "fit" : undefined,
+      "data-inline-size": !autoGrow && inlineSize === "fit" ? "fit" : undefined,
+      // Content sizing ignores the rows attribute, so CSS needs the count.
+      style: autoGrow ? `--set-textarea-rows: ${rows}` : undefined,
     },
     children,
   };
@@ -167,6 +173,12 @@ export const SET_TEXTAREA_SPEC: SetComponentSpec = {
     ],
   },
   props: {
+    autoGrow: {
+      default: false,
+      description:
+        "Grows the textarea's height to fit its content, starting from `rows`. Browsers without `field-sizing` support keep the fixed height and the `resize` behavior.",
+      type: { kind: "boolean" },
+    },
     autocomplete: {
       description: "Browser autocomplete hint. Pass `false` to disable.",
       type: {
@@ -218,6 +230,7 @@ export const SET_TEXTAREA_SPEC: SetComponentSpec = {
     resize: {
       default: "vertical",
       description: "How the user can resize the textarea.",
+      ignoredWhen: "`autoGrow` is true",
       type: { kind: "enum", values: ["vertical", "none"] },
     },
     rows: {
@@ -241,6 +254,7 @@ export const SET_TEXTAREA_SPEC: SetComponentSpec = {
     inlineSize: {
       default: "full",
       description: "How the textarea fills its container.",
+      ignoredWhen: "`autoGrow` is true",
       type: { kind: "enum", values: ["full", "fit"] },
     },
   },
@@ -256,8 +270,25 @@ export const SET_TEXTAREA_SPEC: SetComponentSpec = {
       {
         target: { on: "host" },
         attribute: "data-inline-size",
-        condition: { kind: "when-equals", prop: "inlineSize", to: "fit" },
+        condition: {
+          kind: "all",
+          of: [
+            { kind: "when-equals", prop: "inlineSize", to: "fit" },
+            { kind: "not", of: { kind: "when-truthy", prop: "autoGrow" } },
+          ],
+        },
         value: { kind: "literal", text: "fit" },
+      },
+      {
+        target: { on: "host" },
+        attribute: "data-auto-grow",
+        condition: { kind: "when-truthy", prop: "autoGrow" },
+      },
+      {
+        target: { on: "host" },
+        attribute: "style",
+        condition: { kind: "when-truthy", prop: "autoGrow" },
+        value: { kind: "template", pattern: "--set-textarea-rows: {rows}" },
       },
       {
         target: { on: "host" },
