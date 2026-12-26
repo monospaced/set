@@ -116,6 +116,16 @@ function updateGutters(cm) {
 const total = price * quantity + tax;
 \`\`\`
 
+\`\`\`diff
+@@ -1,4 +1,4 @@
+ function updateGutters(cm) {
+-  var gutters = cm.display.gutters,
+-      specs = cm.options.gutters;
++  const { gutters } = cm.display;
++  const { gutters: specs } = cm.options;
+   removeChildren(gutters);
+\`\`\`
+
 ##### An \`h5\` heading
 
 Images can be specified like so

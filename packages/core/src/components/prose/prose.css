@@ -194,6 +194,10 @@
       }
 
       & code {
+        --set-prose-code-padding-inline: calc(
+          var(--set-typography-metric-default-cell-width) * 2
+        );
+
         background-color: var(--set-color-base16-00);
         border-radius: var(--set-radius-md);
         box-shadow: var(--set-effect-shadow-default);
@@ -210,9 +214,7 @@
         overflow-x: auto;
         overscroll-behavior-inline: none;
         padding-block: var(--set-typography-metric-default-cell-height);
-        padding-inline: calc(
-          var(--set-typography-metric-default-cell-width) * 2
-        );
+        padding-inline: var(--set-prose-code-padding-inline);
         position: relative;
         text-align: start;
 
@@ -244,7 +246,6 @@
         }
 
         & .hljs-bullet,
-        & .hljs-deletion,
         & .hljs-name,
         & .hljs-selector-tag,
         & .hljs-template-variable,
@@ -272,7 +273,6 @@
           font-weight: var(--set-typography-font-weight-bold);
         }
 
-        & .hljs-addition,
         & .hljs-code,
         & .hljs-string,
         & .hljs-title.class_.inherited__ {
@@ -295,7 +295,6 @@
           color: var(--set-color-base16-0d);
         }
 
-        & .diff .hljs-meta,
         & .hljs-emphasis,
         & .hljs-keyword,
         & .hljs-template-tag,
@@ -319,6 +318,39 @@
         & .hljs-meta .hljs-keyword,
         & .hljs-meta-keyword {
           font-weight: var(--set-typography-font-weight-bold);
+        }
+
+        &.language-diff .hljs-meta {
+          color: var(--set-color-base16-0e);
+        }
+
+        /* inline-block, since display: block doubles the newline between lines */
+        & .hljs-addition,
+        & .hljs-deletion {
+          border-inline-start: var(--set-layout-border-width-thick) solid;
+          box-sizing: border-box;
+          color: var(--set-color-base16-05);
+          display: inline-block;
+          margin-inline: calc(var(--set-prose-code-padding-inline) * -1);
+          min-inline-size: calc(
+            100% + var(--set-prose-code-padding-inline) * 2
+          );
+          padding-inline: calc(
+              var(--set-prose-code-padding-inline) -
+                var(--set-layout-border-width-thick)
+            )
+            var(--set-prose-code-padding-inline);
+          vertical-align: top;
+        }
+
+        & .hljs-addition {
+          background-color: var(--set-color-intent-success-subtle);
+          border-color: var(--set-color-intent-success-default);
+        }
+
+        & .hljs-deletion {
+          background-color: var(--set-color-intent-danger-subtle);
+          border-color: var(--set-color-intent-danger-default);
         }
 
         /* stylelint-enable selector-class-pattern */
