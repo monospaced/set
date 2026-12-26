@@ -1,5 +1,28 @@
 # @monospaced/set-react
 
+## 0.30.0
+
+### Minor Changes
+
+- 35d6700: `Details` can show that its content is in progress. Set `activity: "busy"` to swap the marker for a spinner; the details can still be opened and closed. Render with `activity: "idle"` to switch state at runtime by setting `data-activity`.
+- 35d6700: `Prose` has a `tone` prop, `"default"` or `"muted"`, matching `Text`.
+- 8833635: `Spinner` can show its label. Set `labelVisibility: "visible"` to put the label beside the spinner, for states such as "Thinking…" in a chat. The default is still `"hidden"`.
+- 937c1a5: `Textarea` can grow with its content. Set `autoGrow` to size its height to the text, starting from `rows`. `inlineSize` is ignored, so the textarea is always full width. Browsers without `field-sizing` support keep the fixed height and the resize handle.
+
+### Patch Changes
+
+- 937c1a5: `Image` with `width` or `height`, and `Dither` and `Pattern` with `blockSize` or `inlineSize`, no longer throw in React. Their inline styles were passed as a string, which React rejects.
+- Updated dependencies [e7572dc]
+- Updated dependencies [dbc7227]
+- Updated dependencies [35d6700]
+- Updated dependencies [e7572dc]
+- Updated dependencies [eaf4c56]
+- Updated dependencies [35d6700]
+- Updated dependencies [3d11abb]
+- Updated dependencies [8833635]
+- Updated dependencies [937c1a5]
+  - @monospaced/set-core@0.30.0
+
 ## 0.29.0
 
 ### Minor Changes
