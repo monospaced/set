@@ -77,46 +77,45 @@ Now a nested list
 
 Here's some code samples
 
-\`\`\`diff
-@@ -1,3 +1,4 @@
- define foo() {
--  print "bar";
-+  print "baz";
-+  print "qux";
- }
+\`\`\`
+define foo() {
+  print "bar";
+}
 \`\`\`
 
-\`\`\`js
-/* JavaScript */
+\`\`\`diff
+ /* JavaScript */
 
-console.log("oO0 iIlL1 g9qCGQ ~-+=>->");
+ console.log("oO0 iIlL1 g9qCGQ ~-+=>->");
 
-function updateGutters(cm) {
-  var gutters = cm.display.gutters,
-      specs = cm.options.gutters;
+ function updateGutters(cm) {
+-  var gutters = cm.display.gutters,
+-      specs = cm.options.gutters;
++  const { gutters } = cm.display;
++  const { gutters: specs } = cm.options;
 
-  removeChildren(gutters);
+   removeChildren(gutters);
 
-  for (var i = 0; i < specs.length; ++i) {
-    var gutterClass = specs[i];
-    var gElt = gutters.appendChild(
-      elt(
-        "div",
-        null,
-        "CodeMirror-gutter " + gutterClass
-      )
-    );
-    if (gutterClass == "CodeMirror-linenumbers") {
-      cm.display.lineGutter = gElt;
-      gElt.style.width = (cm.display.lineNumWidth || 1) + "px";
-    }
-  }
-  gutters.style.display = i ? "" : "none";
-  updateGutterSpace(cm);
+   for (var i = 0; i < specs.length; ++i) {
+     var gutterClass = specs[i];
+     var gElt = gutters.appendChild(
+       elt(
+         "div",
+         null,
+         "CodeMirror-gutter " + gutterClass
+       )
+     );
+     if (gutterClass == "CodeMirror-linenumbers") {
+       cm.display.lineGutter = gElt;
+       gElt.style.width = (cm.display.lineNumWidth || 1) + "px";
+     }
+   }
+   gutters.style.display = i ? "" : "none";
+   updateGutterSpace(cm);
 
-  return false;
-}
-const total = price * quantity + tax;
+   return false;
+ }
+ const total = price * quantity + tax;
 \`\`\`
 
 ##### An \`h5\` heading
