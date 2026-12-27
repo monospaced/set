@@ -814,6 +814,10 @@
         inset-inline-start: 0;
         margin-inline: auto;
       }
+
+      & p:only-child {
+        margin-block-end: 0;
+      }
     }
 
     & [data-footnote-backref]:visited {
