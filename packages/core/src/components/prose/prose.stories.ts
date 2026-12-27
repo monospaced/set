@@ -1,6 +1,8 @@
 import { processMarkdown } from "@monospaced/set-markdown";
 
 import { specToArgTypes, specToComponentDescription } from "../../spec.js";
+import { renderSetButton } from "../button/button.js";
+import { renderSetSpinner } from "../spinner/spinner.js";
 import { renderSetProse, SET_PROSE_SPEC, type SetProseProps } from "./prose.js";
 
 const baseArgTypes = specToArgTypes(SET_PROSE_SPEC);
@@ -354,8 +356,102 @@ export const Default = {
     measured: true,
     monospaced: false,
     responsive: false,
+    streaming: false,
     tone: "default",
     children: processMarkdown(markdown),
   } satisfies SetProseProps,
   render: (args: SetProseProps) => renderSetProse({ ...args }),
+};
+
+const streamingMarkdown = `This prose arrives a few words at a time.
+
+## What to look for
+
+- The caret marks where the _next_ words will appear
+- When the text pauses, the caret stays to show there is more to come
+
+After the last words, the app turns \`streaming\` off:
+
+\`\`\`js
+prose.removeAttribute("data-streaming");
+\`\`\`
+
+Once the caret goes, the prose is complete.
+`;
+
+const STREAMING_DEMO_TAG_NAME = "set-story-streaming";
+const STREAMING_WAIT = 1500;
+const STREAMING_STALL = 4000;
+
+// Plays the app's part: a wait, uneven chunks, a stall partway, then the end.
+class StreamingDemoElement extends HTMLElement {
+  #timer: number | undefined;
+
+  #onClick = (event: Event) => {
+    if (event.target instanceof Element && event.target.closest("button")) {
+      this.#stream();
+    }
+  };
+
+  connectedCallback(): void {
+    this.addEventListener("click", this.#onClick);
+  }
+
+  disconnectedCallback(): void {
+    this.removeEventListener("click", this.#onClick);
+    window.clearTimeout(this.#timer);
+  }
+
+  #stream(): void {
+    const output = this.querySelector<HTMLElement>("[data-output]");
+    const prose = output?.querySelector(".set-prose");
+    if (!output || !prose) return;
+
+    const words = streamingMarkdown.split(/(?<=\s)/);
+    const stallAt = words.indexOf("where ") + 1;
+    let count = 0;
+
+    const next = () => {
+      count = Math.min(
+        count + 1 + Math.floor(Math.random() * 3),
+        count < stallAt ? stallAt : words.length,
+      );
+      const done = count === words.length;
+
+      prose.innerHTML = processMarkdown(words.slice(0, count).join(""));
+      prose.toggleAttribute("data-streaming", !done);
+
+      if (!done) {
+        this.#timer = window.setTimeout(
+          next,
+          count === stallAt ? STREAMING_STALL : 40 + Math.random() * 160,
+        );
+      }
+    };
+
+    window.clearTimeout(this.#timer);
+    // Holds the height, so the rest of the docs page stays put.
+    output.style.minBlockSize = `${output.offsetHeight}px`;
+    prose.removeAttribute("data-streaming");
+    prose.innerHTML = renderSetSpinner({
+      label: "Streaming…",
+      labelVisibility: "visible",
+    });
+    this.#timer = window.setTimeout(next, STREAMING_WAIT);
+  }
+}
+
+if (!customElements.get(STREAMING_DEMO_TAG_NAME)) {
+  customElements.define(STREAMING_DEMO_TAG_NAME, StreamingDemoElement);
+}
+
+export const Streaming = {
+  args: {
+    children: processMarkdown(streamingMarkdown),
+  } satisfies SetProseProps,
+  render: (args: SetProseProps) =>
+    `<${STREAMING_DEMO_TAG_NAME}>${renderSetButton({
+      label: "Stream",
+      size: "sm",
+    })}<br><br><div data-output>${renderSetProse(args)}</div></${STREAMING_DEMO_TAG_NAME}>`,
 };

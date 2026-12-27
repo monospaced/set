@@ -25,6 +25,7 @@ export function Prose(props: ProseProps): ReturnType<typeof reactify> {
     measured,
     monospaced,
     responsive,
+    streaming,
     tone,
     ...rest
   } = props;
@@ -37,6 +38,7 @@ export function Prose(props: ProseProps): ReturnType<typeof reactify> {
     measured,
     monospaced,
     responsive,
+    streaming,
     tone,
   });
   return reactify(

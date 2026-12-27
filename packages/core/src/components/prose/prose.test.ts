@@ -111,6 +111,20 @@ describe("renderSetProse", () => {
     );
   });
 
+  it("omits data-streaming by default and emits it when enabled", () => {
+    const defaultRoot = mountProse(renderSetProse({ children: "Body" }));
+    expect(getByText(defaultRoot, "Body").hasAttribute("data-streaming")).toBe(
+      false,
+    );
+
+    const streamingRoot = mountProse(
+      renderSetProse({ children: "Body", streaming: true }),
+    );
+    expect(
+      getByText(streamingRoot, "Body").hasAttribute("data-streaming"),
+    ).toBe(true);
+  });
+
   it("renders trusted HTML content", () => {
     const root = mountProse(
       renderSetProse({

@@ -23,6 +23,8 @@ export interface SetProseProps {
   monospaced?: boolean;
   /** Enables breakpoint-responsive body scale. @default false */
   responsive?: boolean;
+  /** Shows a blinking caret after the last line of text. @default false */
+  streaming?: boolean;
   /** Tone variant. @default "default" */
   tone?: SetProseTone;
 }
@@ -42,6 +44,7 @@ export function buildSetProse({
   measured = true,
   monospaced,
   responsive,
+  streaming,
   tone = "default",
 }: SetProseProps): SetNode {
   const normalizedId = normalizeOptionalHtmlId(id);
@@ -57,6 +60,7 @@ export function buildSetProse({
       "data-measured": measured,
       "data-monospaced": monospaced,
       "data-responsive": responsive,
+      "data-streaming": streaming,
       "data-tone": tone === "muted" ? "muted" : undefined,
       id: normalizedId,
     },
@@ -121,6 +125,12 @@ export const SET_PROSE_SPEC: SetComponentSpec = {
       description: "Scales body text across breakpoints.",
       type: { kind: "boolean" },
     },
+    streaming: {
+      default: false,
+      description:
+        "Shows a blinking caret after the last line of text, while content is arriving.",
+      type: { kind: "boolean" },
+    },
     tone: {
       default: "default",
       description: "Semantic tone.",
@@ -166,6 +176,11 @@ export const SET_PROSE_SPEC: SetComponentSpec = {
         target: { on: "host" },
         attribute: "data-responsive",
         condition: { kind: "when-truthy", prop: "responsive" },
+      },
+      {
+        target: { on: "host" },
+        attribute: "data-streaming",
+        condition: { kind: "when-truthy", prop: "streaming" },
       },
       {
         target: { on: "host" },
