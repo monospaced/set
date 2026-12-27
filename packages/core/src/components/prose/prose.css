@@ -866,6 +866,9 @@
     }
 
     &[data-streaming] {
+      /* Closes the quote depth a blockquote opened, without the mark */
+      --set-prose-caret-content: no-close-quote;
+
       /* The body size everywhere, so it stays one marker through headings */
       --set-prose-caret-font: var(--set-prose-font);
       --set-prose-caret-gap: calc(
@@ -881,41 +884,15 @@
         text-wrap: wrap;
       }
 
-      /* The last text block: last at every level, with no block ending it.
-         The levels are listed because Safari mismatches a :not() that tests
-         for a parent that isn't last alongside :has(). */
+      /* Inherited, so a block that isn't last turns the caret off for
+         everything inside it */
+      & :not(:last-child) {
+        --set-prose-caret-content: none;
+      }
+
+      /* The last text block: no block ends it */
       &
-        :is(p, h1, h2, h3, h4, h5, h6, li, pre > code):is(
-          .set-prose[data-streaming] > :last-child,
-          .set-prose[data-streaming] > :last-child > :last-child,
-          .set-prose[data-streaming] > :last-child > :last-child > :last-child,
-          .set-prose[data-streaming]
-            > :last-child
-            > :last-child
-            > :last-child
-            > :last-child,
-          .set-prose[data-streaming]
-            > :last-child
-            > :last-child
-            > :last-child
-            > :last-child
-            > :last-child,
-          .set-prose[data-streaming]
-            > :last-child
-            > :last-child
-            > :last-child
-            > :last-child
-            > :last-child
-            > :last-child,
-          .set-prose[data-streaming]
-            > :last-child
-            > :last-child
-            > :last-child
-            > :last-child
-            > :last-child
-            > :last-child
-            > :last-child
-        ):not(
+        :is(p, h1, h2, h3, h4, h5, h6, li, pre > code):not(
           :has(
             > :is(
                 p,
@@ -942,9 +919,7 @@
           steps(1, jump-end) infinite;
         background-color: var(--set-color-foreground-muted-non-text);
         block-size: var(--set-prose-caret-size);
-
-        /* Closes the quote depth a blockquote opened, without the mark */
-        content: no-close-quote;
+        content: var(--set-prose-caret-content);
         display: inline-block;
         font: var(--set-prose-caret-font);
         inline-size: var(--set-typography-metric-default-cell-width);
