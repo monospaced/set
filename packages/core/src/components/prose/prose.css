@@ -881,10 +881,41 @@
         text-wrap: wrap;
       }
 
-      /* The last text block: last at every level, with no block ending it */
+      /* The last text block: last at every level, with no block ending it.
+         The levels are listed because Safari mismatches a :not() that tests
+         for a parent that isn't last alongside :has(). */
       &
-        :is(p, h1, h2, h3, h4, h5, h6, li, pre > code):last-child:not(
-          .set-prose :not(:last-child) *,
+        :is(p, h1, h2, h3, h4, h5, h6, li, pre > code):is(
+          .set-prose[data-streaming] > :last-child,
+          .set-prose[data-streaming] > :last-child > :last-child,
+          .set-prose[data-streaming] > :last-child > :last-child > :last-child,
+          .set-prose[data-streaming]
+            > :last-child
+            > :last-child
+            > :last-child
+            > :last-child,
+          .set-prose[data-streaming]
+            > :last-child
+            > :last-child
+            > :last-child
+            > :last-child
+            > :last-child,
+          .set-prose[data-streaming]
+            > :last-child
+            > :last-child
+            > :last-child
+            > :last-child
+            > :last-child
+            > :last-child,
+          .set-prose[data-streaming]
+            > :last-child
+            > :last-child
+            > :last-child
+            > :last-child
+            > :last-child
+            > :last-child
+            > :last-child
+        ):not(
           :has(
             > :is(
                 p,
