@@ -866,9 +866,6 @@
     }
 
     &[data-streaming] {
-      /* Closes the quote depth a blockquote opened, without the mark */
-      --set-prose-caret-content: no-close-quote;
-
       /* The body size everywhere, so it stays one marker through headings */
       --set-prose-caret-font: var(--set-prose-font);
       --set-prose-caret-gap: calc(
@@ -884,34 +881,23 @@
         text-wrap: wrap;
       }
 
-      /* Inherited, so a block that isn't last turns the caret off for
-         everything inside it */
-      & :not(:last-child) {
-        --set-prose-caret-content: none;
+      /* Footnotes render last, however early they arrive, so they wait for the
+         text to finish */
+      & [data-footnotes] {
+        display: none;
       }
 
-      /* The last text block: no block ends it */
+      /* Last at every level, footnotes aside. Matches only that block, because
+         ::after also draws a finished quotation's closing mark. */
       &
-        :is(p, h1, h2, h3, h4, h5, h6, li, pre > code):not(
-          :has(
-            > :is(
-                p,
-                h1,
-                h2,
-                h3,
-                h4,
-                h5,
-                h6,
-                ul,
-                ol,
-                pre,
-                blockquote,
-                table,
-                hr,
-                div
-              ):last-child
-          ),
-          :has(> img:only-child)
+        :is(p, h1, h2, h3, h4, h5, h6, li, pre > code):where(
+          :nth-last-child(1 of :not([data-footnotes]))
+        ):where(
+          :not(
+            .set-prose[data-streaming]
+              :not(:nth-last-child(1 of :not([data-footnotes])))
+              *
+          )
         )::after {
         /* Keep the blink: a caret is the established UI for text still arriving,
            not the decorative retro reference DESIGN.md rules out. */
@@ -919,7 +905,9 @@
           steps(1, jump-end) infinite;
         background-color: var(--set-color-foreground-muted-non-text);
         block-size: var(--set-prose-caret-size);
-        content: var(--set-prose-caret-content);
+
+        /* Closes the quote depth a blockquote opened, without the mark */
+        content: no-close-quote;
         display: inline-block;
         font: var(--set-prose-caret-font);
         inline-size: var(--set-typography-metric-default-cell-width);
@@ -940,6 +928,31 @@
         @media (forced-colors: active) {
           background-color: CanvasText;
         }
+      }
+
+      /* A block inside has the caret, or there is no text to follow. Kept apart
+         from the rule above because Safari mismatches the two combined. */
+      &
+        li:has(
+          > :is(
+              p,
+              h1,
+              h2,
+              h3,
+              h4,
+              h5,
+              h6,
+              ul,
+              ol,
+              pre,
+              blockquote,
+              table,
+              hr,
+              div
+            ):last-child
+        )::after,
+      & p:has(> img:only-child)::after {
+        content: none;
       }
 
       /* Code ends in a newline, so in flow the caret would add a line. Out of

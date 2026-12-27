@@ -128,7 +128,7 @@ export const SET_PROSE_SPEC: SetComponentSpec = {
     streaming: {
       default: false,
       description:
-        "Shows a blinking caret after the last line of text, while content is arriving.",
+        "Shows a blinking caret after the last line of text and hides footnotes, while content is arriving. Doesn't parse Markdown.",
       type: { kind: "boolean" },
     },
     tone: {
