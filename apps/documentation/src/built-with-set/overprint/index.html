@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f8fbfb" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0e0f0f" media="(prefers-color-scheme: dark)" />
-    <title>Overprint</title>
+    <title translate="no">Overprint</title>
     <meta name="description" content="Overprint, a fictional conference programme whose three inks drift apart as you scroll. Built with Set in free mode." />
     <link rel="canonical" href="https://set.monospaced.com/built-with-set/overprint/" />
     <meta property="og:type" content="website" />
@@ -29,7 +29,7 @@
 <div class="plate">
   <i class="disc"></i>
   <div class="head">
-    <p class="name">Overprint</p>
+    <p class="name" translate="no">Overprint</p>
     <p class="where">15 October 2026, The Plate Works, Glasgow</p>
   </div>
   <ol class="talks">${B.map((e,t)=>`<li><span class="number" data-monospaced>${String(t+1).padStart(2,`0`)}</span><span class="title">${e.title}</span><span class="who">${e.speaker}, ${we(e.start)}, ${e.minutes} min</span></li>`).join(``)}</ol>

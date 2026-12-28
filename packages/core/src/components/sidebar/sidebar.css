@@ -78,8 +78,11 @@
       }
 
       @media (width >= 68em) {
+        /* Shown without waiting for the runtime's `data-open`. */
         .set-sidebar[data-above-notebook="persistent"] & {
+          transform: translateX(0);
           transition: none;
+          visibility: visible;
         }
       }
 

@@ -210,7 +210,7 @@ export default class Index {
                 rowStartNarrow: 1,
                 rowStartWide: 1,
                 children: `<div class="docs-home-title">
-                  <h1>Set <span>System</span></h1>
+                  <h1 translate="no">Set <span>System</span></h1>
                 </div>`,
               }),
               renderSetGridItem({

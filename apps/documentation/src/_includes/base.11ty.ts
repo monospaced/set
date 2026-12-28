@@ -23,6 +23,7 @@ import {
 import type { FooterData, FooterLink } from "../_data/footer";
 import type { NavData, NavEntry, NavItem } from "../_data/nav";
 import type { SiteData } from "../_data/site";
+import { protectNames } from "../_shared/translate";
 
 export interface PageData {
   centerMain?: boolean;
@@ -232,7 +233,7 @@ const renderBasePage = (data: PageData): string => {
   const root = renderSetRoot({
     appOverscrollBehavior: "none",
     appRoot: true,
-    children: themeBootstrap + page,
+    children: themeBootstrap + protectNames(page),
   });
 
   const title = data.title ? `${data.title} | ${site.title}` : site.title;
@@ -252,7 +253,7 @@ const renderBasePage = (data: PageData): string => {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f8fbfb">
-<title>${attr(title)}</title>
+<title${data.title ? "" : ' translate="no"'}>${attr(title)}</title>
 <meta name="description" content="${attr(description)}">
 <link rel="canonical" href="${attr(canonical)}">
 <meta property="og:type" content="website">
