@@ -24,6 +24,18 @@ const inline = processMarkdownInline("a **bold** label");
 
 Both return an HTML string.
 
+### Streaming
+
+For text that arrives in pieces, such as an AI chat response, pass `streaming` and process the text so far each time it grows:
+
+```ts
+const html = processMarkdown(textSoFar, { streaming: true });
+```
+
+Unfinished bold, emphasis, code and links render as if complete, instead of showing their raw syntax. A link has no address until it is complete, and an image is left out until then. A footnote reference is left out until its footnote arrives. A table's header row shows as raw syntax until the delimiter row arrives. Leave the option off for the final text.
+
+Pair it with the `streaming` prop on Set's `prose` component, which shows a caret.
+
 ## Features
 
 - GFM extensions: tables, strikethrough, autolinks, footnotes

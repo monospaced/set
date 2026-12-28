@@ -10,8 +10,9 @@ import rehypeStringify from "rehype-stringify";
 import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
+import remend from "remend";
 import { unified } from "unified";
-import { visit } from "unist-util-visit";
+import { SKIP, visit } from "unist-util-visit";
 
 // Allowances for `rehype-highlight` (hljs class names) and
 // `rehype-color-chips` (chip class + inline background-color style).
@@ -48,20 +49,79 @@ const rehypeAccessibleCodeBlocks = () => (tree: Root) => {
   });
 };
 
-export const processMarkdown = (markdown: string): string =>
+// `remend` completes these with a placeholder URL. An image without a source
+// shows as broken, and a footnote reference as a stray "^1".
+const rehypeDropIncomplete = () => (tree: Root) => {
+  visit(tree, "element", (node, index, parent) => {
+    if (!parent || index === undefined) return;
+
+    const label = node.children[0];
+    const incomplete =
+      node.properties.src === "streamdown:incomplete-image" ||
+      (node.properties.href === "streamdown:incomplete-link" &&
+        label?.type === "text" &&
+        label.value.startsWith("^"));
+
+    if (incomplete) {
+      parent.children.splice(index, 1);
+      return [SKIP, index];
+    }
+  });
+};
+
+// A footnote reference stays plain text until its footnote arrives.
+const rehypeDropWaitingFootnotes = () => (tree: Root) => {
+  visit(tree, (node) => {
+    if (node.type === "element" && node.tagName === "code") return SKIP;
+    if (node.type === "text") {
+      node.value = node.value.replace(/\[\^[^\]\s]+\]/g, "");
+    }
+  });
+};
+
+// Paragraphs the plugins above emptied, such as the start of a footnote.
+const rehypeDropEmptyParagraphs = () => (tree: Root) => {
+  visit(tree, "element", (node, index, parent) => {
+    if (!parent || index === undefined || node.tagName !== "p") return;
+
+    if (node.children.every((child) => child.type === "text" && !child.value)) {
+      parent.children.splice(index, 1);
+      return [SKIP, index];
+    }
+  });
+};
+
+export interface ProcessMarkdownOptions {
+  /** Hides unfinished syntax while the text is still arriving. @default false */
+  streaming?: boolean;
+}
+
+export const processMarkdown = (
+  markdown: string,
+  { streaming = false }: ProcessMarkdownOptions = {},
+): string =>
   String(
     unified()
       .use(remarkParse)
       .use(remarkGfm)
       .use(remarkRehype, { allowDangerousHtml: true })
       .use(rehypeRaw)
+      .use(
+        streaming
+          ? [
+              rehypeDropIncomplete,
+              rehypeDropWaitingFootnotes,
+              rehypeDropEmptyParagraphs,
+            ]
+          : [],
+      )
       .use(rehypeSlug)
       .use(rehypeColorChips)
       .use(rehypeHighlight)
       .use(rehypeAccessibleCodeBlocks)
       .use(rehypeSanitize, sanitizeSchema)
       .use(rehypeStringify)
-      .processSync(markdown),
+      .processSync(streaming ? remend(markdown) : markdown),
   );
 
 export const processMarkdownInline = (markdown: string): string =>
