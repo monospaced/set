@@ -574,7 +574,8 @@
         }
       }
 
-      /* No gap after a nested list, unless the items around it have paragraphs */
+      /* In Markdown tight lists (no paragraphs), remove the spacing after a nested
+         list */
       :not(:has(> li > p)) > li > & {
         margin-block-end: 0;
       }
@@ -901,7 +902,7 @@
             var(--set-typography-metric-default-descender)
         );
 
-        /* With `none`, a quotation after this one would open with the wrong mark */
+        /* End a blockquote's quotation without showing the closing mark */
         content: no-close-quote;
         display: inline-block;
         font: var(--set-prose-font);
@@ -921,7 +922,7 @@
         }
       }
 
-      /* Safari matches the wrong elements if this is part of the selector above */
+      /* Kept separate from the selector above to avoid a Safari matching bug */
       &
         li:has(
           > :is(
