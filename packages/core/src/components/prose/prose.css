@@ -917,7 +917,8 @@
         }
       }
 
-      /* Kept separate from the selector above to avoid a Safari matching bug */
+      /* Remove the caret from list items that end in another block, and from
+         image-only paragraphs. A separate rule, to avoid a Safari matching bug. */
       &
         li:has(
           > :is(
