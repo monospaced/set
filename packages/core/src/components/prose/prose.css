@@ -876,7 +876,8 @@
         text-wrap: wrap;
       }
 
-      & [data-footnotes] {
+      & [data-footnotes],
+      & img:not([src]) {
         display: none;
       }
 
