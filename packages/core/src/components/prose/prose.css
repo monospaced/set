@@ -871,14 +871,8 @@
     }
 
     &[data-streaming] {
-      /* The body size everywhere, so it stays one marker through headings */
-      --set-prose-caret-font: var(--set-prose-font);
       --set-prose-caret-gap: calc(
         var(--set-typography-metric-default-cell-width) / 2
-      );
-      --set-prose-caret-size: calc(
-        var(--set-typography-metric-default-ascent) +
-          var(--set-typography-metric-default-descender)
       );
 
       & p {
@@ -895,7 +889,7 @@
       /* Last at every level, footnotes aside. Matches only that block, because
          ::after also draws a finished quotation's closing mark. */
       &
-        :is(p, h1, h2, h3, h4, h5, h6, li, pre > code):where(
+        :is(p, h1, h2, h3, h4, h5, h6, li):where(
           :nth-last-child(1 of :not([data-footnotes]))
         ):where(
           :not(
@@ -909,12 +903,17 @@
         animation: set-prose-caret-blink var(--set-motion-duration-1300)
           steps(1, jump-end) infinite;
         background-color: var(--set-color-foreground-muted-non-text);
-        block-size: var(--set-prose-caret-size);
+        block-size: calc(
+          var(--set-typography-metric-default-ascent) +
+            var(--set-typography-metric-default-descender)
+        );
 
         /* Closes the quote depth a blockquote opened, without the mark */
         content: no-close-quote;
         display: inline-block;
-        font: var(--set-prose-caret-font);
+
+        /* The body size everywhere, so it stays one marker through headings */
+        font: var(--set-prose-font);
         inline-size: var(--set-typography-metric-default-cell-width);
 
         /* No net width, so the caret never wraps or moves the text */
@@ -958,18 +957,6 @@
         )::after,
       & p:has(> img:only-child)::after {
         content: none;
-      }
-
-      /* Code ends in a newline, so in flow the caret would add a line. Out of
-         flow it sits in the padding, which the full height would overflow. */
-      & pre > code::after {
-        --set-prose-caret-font: var(--set-typography-text-body-sm-font);
-        --set-prose-caret-gap: calc(
-          0 * var(--set-typography-metric-default-cell-width)
-        );
-        --set-prose-caret-size: var(--set-typography-metric-default-ascent);
-
-        position: absolute;
       }
     }
   }
