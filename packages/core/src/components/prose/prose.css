@@ -873,7 +873,6 @@
 
     &[data-streaming] {
       & p {
-        /* `pretty` can reflow earlier lines each time a word arrives */
         text-wrap: wrap;
       }
 
@@ -881,17 +880,14 @@
         display: none;
       }
 
-      /* The last block of text: a last child (first `:where()`), inside nothing
-         but last children (second `:where()`). Hidden footnotes don't count. */
+      /* Add the caret to the last block of text, ignoring the hidden footnotes */
       &
         :is(p, h1, h2, h3, h4, h5, h6, li):where(
+          /* Find the last block in each parent */
           :nth-last-child(1 of :not([data-footnotes]))
         ):where(
-          :not(
-            .set-prose[data-streaming]
-              :not(:nth-last-child(1 of :not([data-footnotes])))
-              *
-          )
+          /* Narrow those to the last block in the whole prose */
+          :not(& :not(:nth-last-child(1 of :not([data-footnotes]))) *)
         )::after {
         /* A standard sign of arriving text, not the retro look DESIGN.md rules out */
         animation: set-prose-caret-blink var(--set-motion-duration-1300)
