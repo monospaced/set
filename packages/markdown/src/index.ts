@@ -12,7 +12,7 @@ import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import remend from "remend";
 import { unified } from "unified";
-import { SKIP, visit } from "unist-util-visit";
+import { visit } from "unist-util-visit";
 
 // Allowances for `rehype-highlight` (hljs class names) and
 // `rehype-color-chips` (chip class + inline background-color style).
@@ -49,60 +49,8 @@ const rehypeAccessibleCodeBlocks = () => (tree: Root) => {
   });
 };
 
-// `remend` gives unfinished links and images a placeholder URL. It also takes an
-// unfinished footnote reference for a link, which would show as a stray "^1".
-const rehypeResolvePlaceholders = () => (tree: Root) => {
-  visit(tree, "element", (node, index, parent) => {
-    if (!parent || index === undefined) return;
-
-    const isLink = node.properties.href === "streamdown:incomplete-link";
-    const isImage = node.properties.src === "streamdown:incomplete-image";
-    if (!isLink && !isImage) return;
-
-    const label = node.children[0];
-    const isFootnote = label?.type === "text" && label.value.startsWith("^");
-
-    parent.children.splice(index, 1, ...(isFootnote ? [] : node.children));
-    return [SKIP, index];
-  });
-};
-
-// Until its footnote arrives, a reference is parsed as the text "[^1]".
-const rehypeDropUnmatchedReferences = () => (tree: Root) => {
-  visit(tree, (node) => {
-    if (node.type === "element" && node.tagName === "code") return SKIP;
-    if (node.type === "text") {
-      node.value = node.value.replace(/\[\^[^\]\s]+\]/g, "");
-    }
-  });
-};
-
-// Set's prose component hides footnotes while streaming, so a link to one would
-// lead nowhere.
-const rehypeUnlinkReferences = () => (tree: Root) => {
-  visit(tree, "element", (node) => {
-    if (!("dataFootnoteRef" in node.properties)) return;
-
-    const { dataFootnoteRef, id } = node.properties;
-    node.tagName = "span";
-    node.properties = { dataFootnoteRef, id };
-  });
-};
-
-// Such as a paragraph holding only the start of a footnote.
-const rehypeDropEmptyParagraphs = () => (tree: Root) => {
-  visit(tree, "element", (node, index, parent) => {
-    if (!parent || index === undefined || node.tagName !== "p") return;
-
-    if (node.children.every((child) => child.type === "text" && !child.value)) {
-      parent.children.splice(index, 1);
-      return [SKIP, index];
-    }
-  });
-};
-
 export interface ProcessMarkdownOptions {
-  /** Hides unfinished syntax while the text is still arriving. @default false */
+  /** Completes unfinished syntax while the text is still arriving. @default false */
   streaming?: boolean;
 }
 
@@ -116,23 +64,15 @@ export const processMarkdown = (
       .use(remarkGfm)
       .use(remarkRehype, { allowDangerousHtml: true })
       .use(rehypeRaw)
-      .use(
-        streaming
-          ? [
-              rehypeResolvePlaceholders,
-              rehypeDropUnmatchedReferences,
-              rehypeDropEmptyParagraphs,
-            ]
-          : [],
-      )
       .use(rehypeSlug)
       .use(rehypeColorChips)
       .use(rehypeHighlight)
       .use(rehypeAccessibleCodeBlocks)
       .use(rehypeSanitize, sanitizeSchema)
-      .use(streaming ? [rehypeUnlinkReferences] : [])
       .use(rehypeStringify)
-      .processSync(streaming ? remend(markdown) : markdown),
+      .processSync(
+        streaming ? remend(markdown, { linkMode: "text-only" }) : markdown,
+      ),
   );
 
 export const processMarkdownInline = (markdown: string): string =>

@@ -34,9 +34,8 @@ const html = processMarkdown(textSoFar, { streaming: true });
 
 - **Bold, emphasis and code** render as if complete, instead of showing their raw syntax.
 - **Links** are plain text until complete.
-- **Images** are left out until complete.
-- **Footnote references** are left out until their footnotes arrive, and are plain text until the final render.
-- **Tables** show their header row as raw syntax until the delimiter row arrives.
+- **Images** have no `src` until complete. Set's `prose` component hides them until then.
+- **Footnote references and table header rows** show as raw syntax until the footnote or delimiter row arrives.
 
 Leave the option off for the final text.
 

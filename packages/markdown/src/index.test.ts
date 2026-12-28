@@ -68,42 +68,15 @@ describe("processMarkdown", () => {
       );
     });
 
-    it("omits unfinished images and footnote references", () => {
-      expect(stream("look ![Alt](https://exam")).toBe("<p>look </p>");
-      expect(stream("text[^1")).toBe("<p>text</p>");
-    });
-
-    it("omits a footnote reference until its footnote arrives", () => {
-      expect(stream("text[^1] more[^note].")).toBe("<p>text more.</p>");
-      expect(stream("text[^1] more\n\n[^1]: d")).toContain("data-footnote-ref");
-    });
-
-    it.each(["text\n\n[^", "text\n\n[^1", "text\n\n[^1]", "text\n\n[^1]:"])(
-      "doesn't leave an empty paragraph for %j",
-      (markdown) => {
-        expect(stream(markdown).trim()).toBe("<p>text</p>");
-      },
-    );
-
-    it("shows a footnote reference as text", () => {
-      const markdown = "text[^1]\n\n[^1]: d";
-
-      expect(processMarkdown(markdown)).toContain(
-        '<sup><a href="#user-content-fn-1"',
-      );
-      expect(stream(markdown)).toContain(
-        '<sup><span data-footnote-ref="" id="user-content-fnref-1">1</span></sup>',
+    it("omits the address of an unfinished image", () => {
+      expect(stream("look ![Alt](https://exam")).toBe(
+        '<p>look <img alt="Alt"></p>',
       );
     });
 
-    it("keeps footnote syntax in code", () => {
-      expect(stream("`a[^1]`")).toBe("<p><code>a[^1]</code></p>");
-      expect(stream("```\na[^1]\n```")).toContain("a[^1]");
-    });
-
-    it("doesn't change complete Markdown without footnotes", () => {
+    it("doesn't change complete Markdown", () => {
       const markdown =
-        "**a** [b](https://example.com) ![c](https://example.com/c.png)";
+        "**a** [b](https://example.com) ![c](https://example.com/c.png)[^1]\n\n[^1]: d";
 
       expect(stream(markdown)).toBe(processMarkdown(markdown));
     });
