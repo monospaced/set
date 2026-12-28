@@ -109,7 +109,7 @@
           margin-inline-start: 0;
         }
 
-        &:last-child::after {
+        &:where(:last-child)::after {
           content: close-quote / "";
         }
 
@@ -886,10 +886,11 @@
           /* Find the last block in each parent */
           :nth-last-child(1 of :not([data-footnotes]))
         ):where(
-          /* Narrow those to the last block in the whole prose */
+          /* Narrow to the last block in the prose only */
           :not(& :not(:nth-last-child(1 of :not([data-footnotes]))) *)
         )::after {
-        /* A standard sign of arriving text, not the retro look DESIGN.md rules out */
+        /* Blinking caret, idiomatic modern UI treatment for streaming text, not the
+           retro reference DESIGN.md rules out */
         animation: set-prose-caret-blink var(--set-motion-duration-1300)
           steps(1, jump-end) infinite;
         background-color: var(--set-color-foreground-muted-non-text);
@@ -897,9 +898,7 @@
           var(--set-typography-metric-default-ascent) +
             var(--set-typography-metric-default-descender)
         );
-
-        /* End a blockquote's quotation without showing the closing mark */
-        content: no-close-quote;
+        content: "";
         display: inline-block;
         font: var(--set-prose-font);
         inline-size: var(--set-typography-metric-default-cell-width);
