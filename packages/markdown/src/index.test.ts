@@ -62,9 +62,9 @@ describe("processMarkdown", () => {
       expect(stream(markdown)).toBe(html);
     });
 
-    it("omits the address of an unfinished link", () => {
+    it("shows an unfinished link as text", () => {
       expect(stream("see [a website](https://exam")).toBe(
-        "<p>see <a>a website</a></p>",
+        "<p>see a website</p>",
       );
     });
 
@@ -85,14 +85,25 @@ describe("processMarkdown", () => {
       },
     );
 
+    it("shows a footnote reference as text", () => {
+      const markdown = "text[^1]\n\n[^1]: d";
+
+      expect(processMarkdown(markdown)).toContain(
+        '<sup><a href="#user-content-fn-1"',
+      );
+      expect(stream(markdown)).toContain(
+        '<sup><span data-footnote-ref="" id="user-content-fnref-1">1</span></sup>',
+      );
+    });
+
     it("keeps footnote syntax in code", () => {
       expect(stream("`a[^1]`")).toBe("<p><code>a[^1]</code></p>");
       expect(stream("```\na[^1]\n```")).toContain("a[^1]");
     });
 
-    it("doesn't change complete Markdown", () => {
+    it("doesn't change other complete Markdown", () => {
       const markdown =
-        "**a** [b](https://example.com) ![c](https://example.com/c.png)[^1]\n\n[^1]: d";
+        "**a** [b](https://example.com) ![c](https://example.com/c.png)";
 
       expect(stream(markdown)).toBe(processMarkdown(markdown));
     });

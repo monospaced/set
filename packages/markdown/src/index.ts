@@ -1,5 +1,5 @@
 import deepmerge from "deepmerge";
-import type { Element, Root } from "hast";
+import type { Element, ElementContent, Root } from "hast";
 import type { Schema } from "hast-util-sanitize";
 import rehypeColorChips from "rehype-color-chips";
 import rehypeHighlight from "rehype-highlight";
@@ -49,23 +49,26 @@ const rehypeAccessibleCodeBlocks = () => (tree: Root) => {
   });
 };
 
-// `remend` completes these with a placeholder URL. An image without a source
-// shows as broken, and a footnote reference as a stray "^1".
+// `remend` completes these with a placeholder URL. A link becomes its text. An
+// image without a source would show as broken, and a footnote reference as a
+// stray "^1", so those are dropped.
 const rehypeDropIncomplete = () => (tree: Root) => {
   visit(tree, "element", (node, index, parent) => {
     if (!parent || index === undefined) return;
 
-    const label = node.children[0];
-    const incomplete =
-      node.properties.src === "streamdown:incomplete-image" ||
-      (node.properties.href === "streamdown:incomplete-link" &&
-        label?.type === "text" &&
-        label.value.startsWith("^"));
+    const isLink = node.properties.href === "streamdown:incomplete-link";
+    if (!isLink && node.properties.src !== "streamdown:incomplete-image")
+      return;
 
-    if (incomplete) {
-      parent.children.splice(index, 1);
-      return [SKIP, index];
-    }
+    const label = node.children[0];
+    const isFootnote = label?.type === "text" && label.value.startsWith("^");
+
+    parent.children.splice(
+      index,
+      1,
+      ...(isLink && !isFootnote ? (node.children as ElementContent[]) : []),
+    );
+    return [SKIP, index];
   });
 };
 
@@ -76,6 +79,18 @@ const rehypeDropWaitingFootnotes = () => (tree: Root) => {
     if (node.type === "text") {
       node.value = node.value.replace(/\[\^[^\]\s]+\]/g, "");
     }
+  });
+};
+
+// Set's prose component hides footnotes until the text is complete, so until
+// then the link would lead nowhere.
+const rehypeUnlinkFootnoteReferences = () => (tree: Root) => {
+  visit(tree, "element", (node) => {
+    if (!("dataFootnoteRef" in node.properties)) return;
+
+    const { dataFootnoteRef, id } = node.properties;
+    node.tagName = "span";
+    node.properties = { dataFootnoteRef, id };
   });
 };
 
@@ -120,6 +135,7 @@ export const processMarkdown = (
       .use(rehypeHighlight)
       .use(rehypeAccessibleCodeBlocks)
       .use(rehypeSanitize, sanitizeSchema)
+      .use(streaming ? [rehypeUnlinkFootnoteReferences] : [])
       .use(rehypeStringify)
       .processSync(streaming ? remend(markdown) : markdown),
   );
