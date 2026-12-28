@@ -1,6 +1,8 @@
 import { processMarkdown } from "@monospaced/set-markdown";
 
 import { specToArgTypes, specToComponentDescription } from "../../spec.js";
+import { renderSetButton } from "../button/button.js";
+import { renderSetSpinner } from "../spinner/spinner.js";
 import { renderSetProse, SET_PROSE_SPEC, type SetProseProps } from "./prose.js";
 
 const baseArgTypes = specToArgTypes(SET_PROSE_SPEC);
@@ -68,10 +70,10 @@ Now a nested list
    - carrots
    - celery
    - lentils
-2. Boil some water.
+2. Boil some water
 3. Dump everything in the pot
 
-    Do not bump wooden spoon or it will fall
+Do not bump wooden spoon or it will fall
 
 #### An \`h4\` heading
 
@@ -151,9 +153,10 @@ Hamburgefonstiv
 ---
 
 1. ## First \`h2\` item
-   A short paragraph introducing the first item.
-   - A related bullet
 
+   A short paragraph introducing the first item.
+
+   - A related bullet
      - A nested bullet
      - Another nested bullet
    - Another bullet
@@ -255,7 +258,9 @@ Hamburgefonstiv
 ## Smaller ideas
 
 1. ### First \`h3\` item
+
    A quick paragraph for the smaller section.
+
    - A short bullet
    - Another bullet
    1. First sub-step
@@ -354,8 +359,103 @@ export const Default = {
     measured: true,
     monospaced: false,
     responsive: false,
+    streaming: false,
     tone: "default",
     children: processMarkdown(markdown),
   } satisfies SetProseProps,
   render: (args: SetProseProps) => renderSetProse({ ...args }),
+};
+
+const STREAMING_DEMO_TAG_NAME = "set-story-streaming";
+const STREAMING_WAIT = 1500;
+const STREAMING_STALL = 4000;
+
+// Replaces only the blocks that changed, so finished ones keep their selection,
+// focus and scroll position.
+const updateBlocks = (prose: Element, html: string): void => {
+  const template = document.createElement("template");
+  template.innerHTML = html;
+
+  const current = [...prose.childNodes];
+  const next = [...template.content.childNodes];
+
+  next.forEach((node, index) => {
+    const existing = current[index];
+    if (!existing) prose.append(node);
+    else if (!existing.isEqualNode(node)) existing.replaceWith(node);
+  });
+  current.slice(next.length).forEach((node) => node.remove());
+};
+
+// Plays the app's part: a wait, uneven chunks, a stall partway, then the end.
+class StreamingDemoElement extends HTMLElement {
+  #timer: number | undefined;
+
+  #onClick = (event: Event) => {
+    if (event.target instanceof Element && event.target.closest("button")) {
+      this.#stream();
+    }
+  };
+
+  connectedCallback(): void {
+    this.addEventListener("click", this.#onClick);
+  }
+
+  disconnectedCallback(): void {
+    this.removeEventListener("click", this.#onClick);
+    window.clearTimeout(this.#timer);
+  }
+
+  #stream(): void {
+    const prose = this.querySelector(".set-prose");
+    if (!prose) return;
+
+    const words = markdown.split(/(?<=\s)/);
+    const stallAt = words.indexOf("tempor ") + 1;
+    let count = 0;
+
+    const next = () => {
+      count = Math.min(
+        count + 1 + Math.floor(Math.random() * 8),
+        count < stallAt ? stallAt : words.length,
+      );
+      const done = count === words.length;
+
+      updateBlocks(
+        prose,
+        processMarkdown(words.slice(0, count).join(""), { streaming: !done }),
+      );
+      prose.toggleAttribute("data-streaming", !done);
+
+      if (!done) {
+        this.#timer = window.setTimeout(
+          next,
+          count === stallAt ? STREAMING_STALL : 40 + Math.random() * 160,
+        );
+      }
+    };
+
+    window.clearTimeout(this.#timer);
+    prose.removeAttribute("data-streaming");
+    prose.innerHTML = renderSetSpinner({
+      label: "Streaming…",
+      labelVisibility: "visible",
+    });
+    this.#timer = window.setTimeout(next, STREAMING_WAIT);
+  }
+}
+
+if (!customElements.get(STREAMING_DEMO_TAG_NAME)) {
+  customElements.define(STREAMING_DEMO_TAG_NAME, StreamingDemoElement);
+}
+
+export const Streaming = {
+  args: {
+    children: "",
+  } satisfies SetProseProps,
+  render: (args: SetProseProps) =>
+    `<${STREAMING_DEMO_TAG_NAME}>${renderSetButton({
+      label: "Stream",
+      size: "sm",
+    })}<br><br>${renderSetProse(args)}</${STREAMING_DEMO_TAG_NAME}>`,
 };

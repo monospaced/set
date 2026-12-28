@@ -10,6 +10,7 @@ import rehypeStringify from "rehype-stringify";
 import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
+import remend from "remend";
 import { unified } from "unified";
 import { visit } from "unist-util-visit";
 
@@ -48,7 +49,15 @@ const rehypeAccessibleCodeBlocks = () => (tree: Root) => {
   });
 };
 
-export const processMarkdown = (markdown: string): string =>
+export interface ProcessMarkdownOptions {
+  /** Completes unfinished syntax while the text is still arriving. @default false */
+  streaming?: boolean;
+}
+
+export const processMarkdown = (
+  markdown: string,
+  { streaming = false }: ProcessMarkdownOptions = {},
+): string =>
   String(
     unified()
       .use(remarkParse)
@@ -61,7 +70,9 @@ export const processMarkdown = (markdown: string): string =>
       .use(rehypeAccessibleCodeBlocks)
       .use(rehypeSanitize, sanitizeSchema)
       .use(rehypeStringify)
-      .processSync(markdown),
+      .processSync(
+        streaming ? remend(markdown, { linkMode: "text-only" }) : markdown,
+      ),
   );
 
 export const processMarkdownInline = (markdown: string): string =>

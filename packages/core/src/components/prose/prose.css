@@ -1,4 +1,14 @@
 @layer set.components {
+  @keyframes set-prose-caret-blink {
+    0% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0;
+    }
+  }
+
   :where(.set) .set-prose {
     --set-prose-font: var(--set-typography-text-body-md-font);
     --set-prose-font-sm: var(--set-typography-text-body-sm-font);
@@ -99,7 +109,7 @@
           margin-inline-start: 0;
         }
 
-        &:last-child::after {
+        &:where(:last-child)::after {
           content: close-quote / "";
         }
 
@@ -563,6 +573,11 @@
           margin-inline-start: 0;
         }
       }
+
+      /* In tight lists (no paragraphs), remove the spacing after a nested list */
+      :not(:has(> li > p)) > li > & {
+        margin-block-end: 0;
+      }
     }
 
     & ol {
@@ -853,6 +868,79 @@
     & > :last-child > :last-child > :last-child,
     & > :last-child > :last-child > :last-child > :last-child {
       margin-block-end: 0;
+    }
+
+    &[data-streaming] {
+      & p {
+        text-wrap: wrap;
+      }
+
+      & [data-footnotes],
+      & img:not([src]) {
+        display: none;
+      }
+
+      /* Add the caret to the last block of text, ignoring the hidden footnotes */
+      &
+        :is(p, h1, h2, h3, h4, h5, h6, li):where(
+          /* Find the last block in each parent */
+          :nth-last-child(1 of :not([data-footnotes]))
+        ):where(
+          /* Narrow to the last block in the prose only */
+          :not(& :not(:nth-last-child(1 of :not([data-footnotes]))) *)
+        )::after {
+        /* Blinking caret, idiomatic modern UI treatment for streaming text, not the
+           retro reference DESIGN.md rules out */
+        animation: set-prose-caret-blink var(--set-motion-duration-1300)
+          steps(1, jump-end) infinite;
+        background-color: var(--set-color-foreground-muted-non-text);
+        block-size: calc(
+          var(--set-typography-metric-default-ascent) +
+            var(--set-typography-metric-default-descender)
+        );
+        content: "";
+        display: inline-block;
+        font: var(--set-prose-font);
+        inline-size: var(--set-typography-metric-default-cell-width);
+
+        /* Take up no space, to avoid layout shift */
+        margin-inline: calc(
+            0.5 * var(--set-typography-metric-default-cell-width)
+          )
+          calc(-1.5 * var(--set-typography-metric-default-cell-width));
+        vertical-align: calc(
+          -1 * var(--set-typography-metric-default-descender)
+        );
+
+        @media (forced-colors: active) {
+          background-color: CanvasText;
+        }
+      }
+
+      /* Remove the caret from list items that end in another block, and from
+         image-only paragraphs. A separate rule, to avoid a Safari matching bug. */
+      &
+        li:has(
+          > :is(
+              p,
+              h1,
+              h2,
+              h3,
+              h4,
+              h5,
+              h6,
+              ul,
+              ol,
+              pre,
+              blockquote,
+              table,
+              hr,
+              div
+            ):last-child
+        )::after,
+      & p:has(> img:only-child)::after {
+        content: none;
+      }
     }
   }
 }

@@ -45,6 +45,42 @@ describe("processMarkdown", () => {
 
     expect(out).not.toMatch(/<code[^>]*\btabindex/);
   });
+
+  describe("streaming", () => {
+    const stream = (markdown: string) =>
+      processMarkdown(markdown, { streaming: true });
+
+    it("leaves unfinished syntax alone by default", () => {
+      expect(processMarkdown("some **bold")).toBe("<p>some **bold</p>");
+    });
+
+    it.each([
+      ["some **bold", "<p>some <strong>bold</strong></p>"],
+      ["some _emphasis", "<p>some <em>emphasis</em></p>"],
+      ["some `code", "<p>some <code>code</code></p>"],
+    ])("completes %j", (markdown, html) => {
+      expect(stream(markdown)).toBe(html);
+    });
+
+    it("shows an unfinished link as text", () => {
+      expect(stream("see [a website](https://exam")).toBe(
+        "<p>see a website</p>",
+      );
+    });
+
+    it("omits the address of an unfinished image", () => {
+      expect(stream("look ![Alt](https://exam")).toBe(
+        '<p>look <img alt="Alt"></p>',
+      );
+    });
+
+    it("doesn't change complete Markdown", () => {
+      const markdown =
+        "**a** [b](https://example.com) ![c](https://example.com/c.png)[^1]\n\n[^1]: d";
+
+      expect(stream(markdown)).toBe(processMarkdown(markdown));
+    });
+  });
 });
 
 describe("processMarkdownInline", () => {
