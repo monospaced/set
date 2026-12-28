@@ -73,7 +73,7 @@ Now a nested list
 2. Boil some water.
 3. Dump everything in the pot
 
-    Do not bump wooden spoon or it will fall
+Do not bump wooden spoon or it will fall
 
 #### An \`h4\` heading
 
@@ -367,6 +367,23 @@ const STREAMING_DEMO_TAG_NAME = "set-story-streaming";
 const STREAMING_WAIT = 1500;
 const STREAMING_STALL = 4000;
 
+// Replaces only the blocks that changed, so finished ones keep their selection,
+// focus and scroll position.
+const updateBlocks = (prose: Element, html: string): void => {
+  const template = document.createElement("template");
+  template.innerHTML = html;
+
+  const current = [...prose.childNodes];
+  const next = [...template.content.childNodes];
+
+  next.forEach((node, index) => {
+    const existing = current[index];
+    if (!existing) prose.append(node);
+    else if (!existing.isEqualNode(node)) existing.replaceWith(node);
+  });
+  current.slice(next.length).forEach((node) => node.remove());
+};
+
 // Plays the app's part: a wait, uneven chunks, a stall partway, then the end.
 class StreamingDemoElement extends HTMLElement {
   #timer: number | undefined;
@@ -401,7 +418,10 @@ class StreamingDemoElement extends HTMLElement {
       );
       const done = count === words.length;
 
-      prose.innerHTML = processMarkdown(words.slice(0, count).join(""));
+      updateBlocks(
+        prose,
+        processMarkdown(words.slice(0, count).join(""), { streaming: !done }),
+      );
       prose.toggleAttribute("data-streaming", !done);
 
       if (!done) {
