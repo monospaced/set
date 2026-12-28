@@ -153,9 +153,10 @@ Hamburgefonstiv
 ---
 
 1. ## First \`h2\` item
-   A short paragraph introducing the first item.
-   - A related bullet
 
+   A short paragraph introducing the first item.
+
+   - A related bullet
      - A nested bullet
      - Another nested bullet
    - Another bullet
@@ -257,7 +258,9 @@ Hamburgefonstiv
 ## Smaller ideas
 
 1. ### First \`h3\` item
+
    A quick paragraph for the smaller section.
+
    - A short bullet
    - Another bullet
    1. First sub-step
