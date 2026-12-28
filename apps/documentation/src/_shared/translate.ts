@@ -6,15 +6,15 @@ const NAMES =
 const TARGETS = new RegExp(
   [
     String.raw`<(script|style|svg)\b[\s\S]*?</\1>`,
-    String.raw`<(pre|code)\b[\s\S]*?</\2>`,
-    String.raw`<(h[1-6]|span)\b[^>]*>\s*(?:${NAMES})\s*</\3>`,
+    String.raw`<pre\b[\s\S]*?</pre>`,
+    String.raw`<(h[1-6]|span)\b[^>]*>\s*(?:${NAMES})\s*</\2>`,
     String.raw`(?<=<figcaption\b[^>]*>(?:<span\b[^>]*>)?)<a\b[^>]*>(?:${NAMES})</a>`,
   ].join("|"),
   "g",
 );
 
 /**
- * Marks code, and names that stand alone, in rendered HTML so that browser
+ * Marks code blocks, and names that stand alone, in rendered HTML so that browser
  * translation leaves them as they are. Names inside sentences are left
  * unmarked: Google Translate splits a sentence at a marked name, which drops
  * the spaces around it and translates each side separately.
