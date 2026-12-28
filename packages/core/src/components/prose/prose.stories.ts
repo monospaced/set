@@ -70,7 +70,7 @@ Now a nested list
    - carrots
    - celery
    - lentils
-2. Boil some water.
+2. Boil some water
 3. Dump everything in the pot
 
 Do not bump wooden spoon or it will fall
