@@ -32,7 +32,13 @@ For text that arrives in pieces, such as an AI chat response, pass `streaming` a
 const html = processMarkdown(textSoFar, { streaming: true });
 ```
 
-Unfinished bold, emphasis and code render as if complete, instead of showing their raw syntax. A link shows as plain text until it is complete, and an image is left out until then. A footnote reference is left out until its footnote arrives, and is plain text while streaming. A table's header row shows as raw syntax until the delimiter row arrives. Leave the option off for the final text.
+- **Bold, emphasis and code** render as if complete, instead of showing their raw syntax.
+- **Links** are plain text until complete.
+- **Images** are left out until complete.
+- **Footnote references** are left out until their footnotes arrive, and are plain text until the final render.
+- **Tables** show their header row as raw syntax until the delimiter row arrives.
+
+Leave the option off for the final text.
 
 Pair it with the `streaming` prop on Set's `prose` component, which shows a caret.
 

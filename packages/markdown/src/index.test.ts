@@ -101,7 +101,7 @@ describe("processMarkdown", () => {
       expect(stream("```\na[^1]\n```")).toContain("a[^1]");
     });
 
-    it("doesn't change other complete Markdown", () => {
+    it("doesn't change complete Markdown without footnotes", () => {
       const markdown =
         "**a** [b](https://example.com) ![c](https://example.com/c.png)";
 

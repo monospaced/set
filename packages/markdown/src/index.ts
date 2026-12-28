@@ -1,5 +1,5 @@
 import deepmerge from "deepmerge";
-import type { Element, ElementContent, Root } from "hast";
+import type { Element, Root } from "hast";
 import type { Schema } from "hast-util-sanitize";
 import rehypeColorChips from "rehype-color-chips";
 import rehypeHighlight from "rehype-highlight";
@@ -49,31 +49,26 @@ const rehypeAccessibleCodeBlocks = () => (tree: Root) => {
   });
 };
 
-// `remend` completes these with a placeholder URL. A link becomes its text. An
-// image without a source would show as broken, and a footnote reference as a
-// stray "^1", so those are dropped.
-const rehypeDropIncomplete = () => (tree: Root) => {
+// `remend` gives unfinished links and images a placeholder URL. It also takes an
+// unfinished footnote reference for a link, which would show as a stray "^1".
+const rehypeResolvePlaceholders = () => (tree: Root) => {
   visit(tree, "element", (node, index, parent) => {
     if (!parent || index === undefined) return;
 
     const isLink = node.properties.href === "streamdown:incomplete-link";
-    if (!isLink && node.properties.src !== "streamdown:incomplete-image")
-      return;
+    const isImage = node.properties.src === "streamdown:incomplete-image";
+    if (!isLink && !isImage) return;
 
     const label = node.children[0];
     const isFootnote = label?.type === "text" && label.value.startsWith("^");
 
-    parent.children.splice(
-      index,
-      1,
-      ...(isLink && !isFootnote ? (node.children as ElementContent[]) : []),
-    );
+    parent.children.splice(index, 1, ...(isFootnote ? [] : node.children));
     return [SKIP, index];
   });
 };
 
-// A footnote reference stays plain text until its footnote arrives.
-const rehypeDropWaitingFootnotes = () => (tree: Root) => {
+// Until its footnote arrives, a reference is parsed as the text "[^1]".
+const rehypeDropUnmatchedReferences = () => (tree: Root) => {
   visit(tree, (node) => {
     if (node.type === "element" && node.tagName === "code") return SKIP;
     if (node.type === "text") {
@@ -82,9 +77,9 @@ const rehypeDropWaitingFootnotes = () => (tree: Root) => {
   });
 };
 
-// Set's prose component hides footnotes until the text is complete, so until
-// then the link would lead nowhere.
-const rehypeUnlinkFootnoteReferences = () => (tree: Root) => {
+// Set's prose component hides footnotes while streaming, so a link to one would
+// lead nowhere.
+const rehypeUnlinkReferences = () => (tree: Root) => {
   visit(tree, "element", (node) => {
     if (!("dataFootnoteRef" in node.properties)) return;
 
@@ -94,7 +89,7 @@ const rehypeUnlinkFootnoteReferences = () => (tree: Root) => {
   });
 };
 
-// Paragraphs the plugins above emptied, such as the start of a footnote.
+// Such as a paragraph holding only the start of a footnote.
 const rehypeDropEmptyParagraphs = () => (tree: Root) => {
   visit(tree, "element", (node, index, parent) => {
     if (!parent || index === undefined || node.tagName !== "p") return;
@@ -124,8 +119,8 @@ export const processMarkdown = (
       .use(
         streaming
           ? [
-              rehypeDropIncomplete,
-              rehypeDropWaitingFootnotes,
+              rehypeResolvePlaceholders,
+              rehypeDropUnmatchedReferences,
               rehypeDropEmptyParagraphs,
             ]
           : [],
@@ -135,7 +130,7 @@ export const processMarkdown = (
       .use(rehypeHighlight)
       .use(rehypeAccessibleCodeBlocks)
       .use(rehypeSanitize, sanitizeSchema)
-      .use(streaming ? [rehypeUnlinkFootnoteReferences] : [])
+      .use(streaming ? [rehypeUnlinkReferences] : [])
       .use(rehypeStringify)
       .processSync(streaming ? remend(markdown) : markdown),
   );

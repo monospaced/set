@@ -871,10 +871,6 @@
     }
 
     &[data-streaming] {
-      --set-prose-caret-gap: calc(
-        var(--set-typography-metric-default-cell-width) / 2
-      );
-
       & p {
         /* pretty re-breaks earlier lines as each word arrives */
         text-wrap: wrap;
@@ -898,8 +894,8 @@
               *
           )
         )::after {
-        /* Keep the blink: a caret is the established UI for text still arriving,
-           not the decorative retro reference DESIGN.md rules out. */
+        /* The established UI for text still arriving, not the decorative retro
+           reference DESIGN.md rules out */
         animation: set-prose-caret-blink var(--set-motion-duration-1300)
           steps(1, jump-end) infinite;
         background-color: var(--set-color-foreground-muted-non-text);
@@ -917,14 +913,10 @@
         inline-size: var(--set-typography-metric-default-cell-width);
 
         /* No net width, so the caret never wraps or moves the text */
-        margin-inline: var(--set-prose-caret-gap)
-          calc(
-            -1 *
-              (
-                var(--set-typography-metric-default-cell-width) +
-                  var(--set-prose-caret-gap)
-              )
-          );
+        margin-inline: calc(
+            0.5 * var(--set-typography-metric-default-cell-width)
+          )
+          calc(-1.5 * var(--set-typography-metric-default-cell-width));
         vertical-align: calc(
           -1 * var(--set-typography-metric-default-descender)
         );
