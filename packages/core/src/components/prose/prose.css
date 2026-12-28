@@ -574,7 +574,7 @@
         }
       }
 
-      /* Markdown only puts a `<p>` in list items if the list has blank lines */
+      /* No gap after a nested list, unless the items around it have paragraphs */
       :not(:has(> li > p)) > li > & {
         margin-block-end: 0;
       }
