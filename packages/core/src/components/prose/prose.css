@@ -575,6 +575,11 @@
       }
     }
 
+    /* Markdown wraps item text in paragraphs only when the list has blank lines */
+    & li:not(:has(> p)) > :is(ol, ul) {
+      margin-block-end: 0;
+    }
+
     & ol {
       counter-reset: list;
     }
