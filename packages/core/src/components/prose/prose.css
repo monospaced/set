@@ -903,7 +903,7 @@
         font: var(--set-prose-font);
         inline-size: var(--set-typography-metric-default-cell-width);
 
-        /* Cancels out the width, so the caret never moves the text */
+        /* Take up no space, to avoid layout shift */
         margin-inline: calc(
             0.5 * var(--set-typography-metric-default-cell-width)
           )
