@@ -574,8 +574,7 @@
         }
       }
 
-      /* In Markdown tight lists (no paragraphs), remove the spacing after a nested
-         list */
+      /* In tight lists (no paragraphs), remove the spacing after a nested list */
       :not(:has(> li > p)) > li > & {
         margin-block-end: 0;
       }
