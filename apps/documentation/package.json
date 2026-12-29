@@ -22,9 +22,9 @@
     "@monospaced/set-tokens": "workspace:*"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy": "^3.2.0",
     "@types/node": "catalog:",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "catalog:"
   }
 }
