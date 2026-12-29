@@ -56,6 +56,23 @@
             0
           );
         }
+
+        /* Hung from the header, which starts lower when something is above
+           it, such as a banner. Only where the header is always in view:
+           anywhere else the sidebar would scroll away with it. */
+        .set-page[data-header-sticky="always"]
+          > .header
+          .set-sidebar:is(
+            [data-above-notebook="collapsible"],
+            [data-above-notebook="persistent"]
+          )
+          & {
+          block-size: calc(
+            100dvb - var(--set-layout-page-header-block-size-current)
+          );
+          inset-block: 100% auto;
+          position: absolute;
+        }
       }
 
       .set-sidebar[data-open] & {
