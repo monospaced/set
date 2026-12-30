@@ -41,6 +41,20 @@ describe("renderSetPattern", () => {
     expect(pattern.getAttribute("data-variant")).toBe("tileLight");
   });
 
+  it("emits data-activity only when provided", () => {
+    for (const activity of ["idle", "busy"] as const) {
+      const root = mountPattern(renderSetPattern({ activity }));
+      const pattern = root.querySelector(".set-pattern") as HTMLElement;
+
+      expect(pattern.getAttribute("data-activity")).toBe(activity);
+    }
+
+    const root = mountPattern(renderSetPattern());
+    const pattern = root.querySelector(".set-pattern") as HTMLElement;
+
+    expect(pattern.hasAttribute("data-activity")).toBe(false);
+  });
+
   it("emits the subtle tone value", () => {
     const root = mountPattern(renderSetPattern({ tone: "subtle" }));
     const pattern = root.querySelector(".set-pattern") as HTMLElement;

@@ -3,6 +3,7 @@ import { normalizeOptionalHtmlId } from "../../helpers/string.js";
 import type { SetComponentSpec } from "../../spec.js";
 import type { SetAspectRatio } from "../../types.js";
 
+export type SetPatternActivity = "idle" | "busy";
 export type SetPatternCell = "xs" | "sm" | "md" | "lg" | "xl";
 export type SetPatternTone =
   | "default"
@@ -16,6 +17,8 @@ export type SetPatternTone =
 export type SetPatternVariant = "tile" | "tileLight" | "tileDark";
 
 export interface SetPatternProps {
+  /** Activity state. */
+  activity?: SetPatternActivity;
   /** Aspect ratio applied to the box. */
   aspectRatio?: SetAspectRatio;
   /** Block size in pixels. */
@@ -41,6 +44,7 @@ export interface SetPatternProps {
  * @returns IR node for a pattern container.
  */
 export function buildSetPattern({
+  activity,
   aspectRatio,
   blockSize,
   cell = "md",
@@ -65,6 +69,7 @@ export function buildSetPattern({
     tag: "div",
     attrs: {
       class: "set-pattern",
+      "data-activity": activity || undefined,
       "data-aspect-ratio": aspectRatio,
       "data-block-size": blockSize ? "" : undefined,
       "data-inline-size": inlineSize ? "" : undefined,
@@ -97,6 +102,11 @@ export const SET_PATTERN_SPEC: SetComponentSpec = {
   output: { element: "div", class: "set-pattern" },
   content: { kind: "html", prop: "children" },
   props: {
+    activity: {
+      description:
+        "Sets the activity state. `busy` animates the pattern, for content that is being generated. Announcing it is the consumer's responsibility.",
+      type: { kind: "enum", values: ["idle", "busy"] },
+    },
     aspectRatio: {
       description:
         "Aspect ratio of the box. Applies to any axis without an explicit size.",
@@ -155,6 +165,12 @@ export const SET_PATTERN_SPEC: SetComponentSpec = {
   events: {},
   rules: {
     attributes: [
+      {
+        target: { on: "host" },
+        attribute: "data-activity",
+        condition: { kind: "when-provided", prop: "activity" },
+        value: { kind: "prop", prop: "activity" },
+      },
       {
         target: { on: "host" },
         attribute: "data-aspect-ratio",
