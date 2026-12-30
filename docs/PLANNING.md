@@ -61,7 +61,7 @@ Waiting on upstream.
 - **Stylelint 18:** needs `stylelint-declaration-strict-value`, `stylelint-plugin-logical-css` and `stylelint-plugin-use-baseline` to accept it.
 - **TypeScript 7:** needs `typescript-eslint` to support it.
 
-### Style Dictionary DTCG 2025.10 gaps
+### Style Dictionary resolver support
 
 [Support for DTCG v2025.10](https://github.com/style-dictionary/style-dictionary/issues/1590)
 
