@@ -147,7 +147,7 @@ export const SET_DETAILS_SPEC: SetComponentSpec = {
     },
     name: {
       description:
-        "Groups details into an accordion: give several the same `name` and opening one closes the others. Where the browser doesn't support it, they open independently.",
+        "Groups details with the same name, so only one opens at a time.",
       type: { kind: "string" },
     },
     open: {
