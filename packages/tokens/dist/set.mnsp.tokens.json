@@ -15,95 +15,164 @@
   "tokens": {
     "primitive.spacing.100": {
       "layer": "primitive",
-      "$value": "1px"
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      }
     },
     "primitive.spacing.200": {
       "layer": "primitive",
-      "$value": "2px"
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
     },
     "primitive.spacing.250": {
       "layer": "primitive",
-      "$value": "3px"
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      }
     },
     "primitive.spacing.300": {
       "layer": "primitive",
-      "$value": "4px"
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
     },
     "primitive.spacing.400": {
       "layer": "primitive",
-      "$value": "6px"
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      }
     },
     "primitive.spacing.500": {
       "layer": "primitive",
-      "$value": "8px"
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
     },
     "primitive.spacing.600": {
       "layer": "primitive",
-      "$value": "12px"
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
     },
     "primitive.spacing.700": {
       "layer": "primitive",
-      "$value": "16px"
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
     },
     "primitive.spacing.800": {
       "layer": "primitive",
-      "$value": "18px"
+      "$value": {
+        "value": 18,
+        "unit": "px"
+      }
     },
     "primitive.spacing.900": {
       "layer": "primitive",
-      "$value": "24px"
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
     },
     "primitive.spacing.966": {
       "layer": "primitive",
-      "$value": "30px"
+      "$value": {
+        "value": 30,
+        "unit": "px"
+      }
     },
     "primitive.spacing.1000": {
       "layer": "primitive",
-      "$value": "32px"
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
     },
     "primitive.spacing.1100": {
       "layer": "primitive",
-      "$value": "36px"
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      }
     },
     "primitive.spacing.1200": {
       "layer": "primitive",
-      "$value": "48px"
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
     },
     "primitive.spacing.1300": {
       "layer": "primitive",
-      "$value": "60px"
+      "$value": {
+        "value": 60,
+        "unit": "px"
+      }
     },
     "primitive.spacing.1400": {
       "layer": "primitive",
-      "$value": "72px"
+      "$value": {
+        "value": 72,
+        "unit": "px"
+      }
     },
     "primitive.spacing.1500": {
       "layer": "primitive",
-      "$value": "84px"
+      "$value": {
+        "value": 84,
+        "unit": "px"
+      }
     },
     "primitive.spacing.1600": {
       "layer": "primitive",
-      "$value": "96px"
+      "$value": {
+        "value": 96,
+        "unit": "px"
+      }
     },
     "primitive.spacing.1700": {
       "layer": "primitive",
-      "$value": "108px"
+      "$value": {
+        "value": 108,
+        "unit": "px"
+      }
     },
     "primitive.spacing.1800": {
       "layer": "primitive",
-      "$value": "120px"
+      "$value": {
+        "value": 120,
+        "unit": "px"
+      }
     },
     "primitive.spacing.1900": {
       "layer": "primitive",
-      "$value": "144px"
+      "$value": {
+        "value": 144,
+        "unit": "px"
+      }
     },
     "primitive.spacing.2000": {
       "layer": "primitive",
-      "$value": "168px"
+      "$value": {
+        "value": 168,
+        "unit": "px"
+      }
     },
     "primitive.spacing.2100": {
       "layer": "primitive",
-      "$value": "192px"
+      "$value": {
+        "value": 192,
+        "unit": "px"
+      }
     },
     "primitive.color.white": {
       "layer": "primitive",
@@ -2329,87 +2398,150 @@
     },
     "primitive.effect.shadow.blur.100": {
       "layer": "primitive",
-      "$value": "4px"
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
     },
     "primitive.effect.shadow.offset-x.100": {
       "layer": "primitive",
-      "$value": "2px"
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
     },
     "primitive.effect.shadow.offset-y.100": {
       "layer": "primitive",
-      "$value": "2px"
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
     },
     "primitive.effect.shadow.spread.0": {
       "layer": "primitive",
-      "$value": "0px"
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
     },
     "primitive.effect.stroke.inset": {
       "layer": "primitive",
-      "$value": "4px"
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
     },
     "primitive.effect.stroke.outset": {
       "layer": "primitive",
-      "$value": "-4px"
+      "$value": {
+        "value": -4,
+        "unit": "px"
+      }
     },
     "primitive.motion.duration.0": {
       "layer": "primitive",
-      "$value": "0ms"
+      "$value": {
+        "value": 0,
+        "unit": "ms"
+      }
     },
     "primitive.motion.duration.50": {
       "layer": "primitive",
-      "$value": "50ms"
+      "$value": {
+        "value": 50,
+        "unit": "ms"
+      }
     },
     "primitive.motion.duration.83": {
       "layer": "primitive",
-      "$value": "83.333ms"
+      "$value": {
+        "value": 83.333,
+        "unit": "ms"
+      }
     },
     "primitive.motion.duration.100": {
       "layer": "primitive",
-      "$value": "100ms"
+      "$value": {
+        "value": 100,
+        "unit": "ms"
+      }
     },
     "primitive.motion.duration.125": {
       "layer": "primitive",
-      "$value": "125ms"
+      "$value": {
+        "value": 125,
+        "unit": "ms"
+      }
     },
     "primitive.motion.duration.150": {
       "layer": "primitive",
-      "$value": "150ms"
+      "$value": {
+        "value": 150,
+        "unit": "ms"
+      }
     },
     "primitive.motion.duration.167": {
       "layer": "primitive",
-      "$value": "166.667ms"
+      "$value": {
+        "value": 166.667,
+        "unit": "ms"
+      }
     },
     "primitive.motion.duration.200": {
       "layer": "primitive",
-      "$value": "200ms"
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      }
     },
     "primitive.motion.duration.250": {
       "layer": "primitive",
-      "$value": "250ms"
+      "$value": {
+        "value": 250,
+        "unit": "ms"
+      }
     },
     "primitive.motion.duration.300": {
       "layer": "primitive",
-      "$value": "300ms"
+      "$value": {
+        "value": 300,
+        "unit": "ms"
+      }
     },
     "primitive.motion.duration.333": {
       "layer": "primitive",
-      "$value": "333.333ms"
+      "$value": {
+        "value": 333.333,
+        "unit": "ms"
+      }
     },
     "primitive.motion.duration.600": {
       "layer": "primitive",
-      "$value": "640ms"
+      "$value": {
+        "value": 640,
+        "unit": "ms"
+      }
     },
     "primitive.motion.duration.1300": {
       "layer": "primitive",
-      "$value": "1333ms"
+      "$value": {
+        "value": 1333,
+        "unit": "ms"
+      }
     },
     "primitive.motion.duration.3000": {
       "layer": "primitive",
-      "$value": "3000ms"
+      "$value": {
+        "value": 3000,
+        "unit": "ms"
+      }
     },
     "primitive.motion.duration.5000": {
       "layer": "primitive",
-      "$value": "5000ms"
+      "$value": {
+        "value": 5000,
+        "unit": "ms"
+      }
     },
     "primitive.motion.easing.ease-out": {
       "layer": "primitive",
@@ -2449,23 +2581,38 @@
     },
     "primitive.radius.100": {
       "layer": "primitive",
-      "$value": "1px"
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      }
     },
     "primitive.radius.200": {
       "layer": "primitive",
-      "$value": "2px"
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
     },
     "primitive.radius.300": {
       "layer": "primitive",
-      "$value": "3px"
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      }
     },
     "primitive.radius.400": {
       "layer": "primitive",
-      "$value": "4px"
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
     },
     "primitive.radius.500": {
       "layer": "primitive",
-      "$value": "6px"
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      }
     },
     "primitive.radius.ratio.default": {
       "layer": "primitive",
@@ -2767,75 +2914,129 @@
     },
     "primitive.typography.font-size.25": {
       "layer": "primitive",
-      "$value": "10px"
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      }
     },
     "primitive.typography.font-size.50": {
       "layer": "primitive",
-      "$value": "12px"
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
     },
     "primitive.typography.font-size.100": {
       "layer": "primitive",
-      "$value": "14px"
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      }
     },
     "primitive.typography.font-size.200": {
       "layer": "primitive",
-      "$value": "16px"
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
     },
     "primitive.typography.font-size.300": {
       "layer": "primitive",
-      "$value": "18px"
+      "$value": {
+        "value": 18,
+        "unit": "px"
+      }
     },
     "primitive.typography.font-size.400": {
       "layer": "primitive",
-      "$value": "20px"
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
     },
     "primitive.typography.font-size.500": {
       "layer": "primitive",
-      "$value": "24px"
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
     },
     "primitive.typography.font-size.600": {
       "layer": "primitive",
-      "$value": "28px"
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      }
     },
     "primitive.typography.font-size.700": {
       "layer": "primitive",
-      "$value": "32px"
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
     },
     "primitive.typography.font-size.800": {
       "layer": "primitive",
-      "$value": "36px"
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      }
     },
     "primitive.typography.font-size.900": {
       "layer": "primitive",
-      "$value": "42px"
+      "$value": {
+        "value": 42,
+        "unit": "px"
+      }
     },
     "primitive.typography.font-size.1000": {
       "layer": "primitive",
-      "$value": "48px"
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
     },
     "primitive.typography.font-size.1100": {
       "layer": "primitive",
-      "$value": "62px"
+      "$value": {
+        "value": 62,
+        "unit": "px"
+      }
     },
     "primitive.typography.font-size.1200": {
       "layer": "primitive",
-      "$value": "84px"
+      "$value": {
+        "value": 84,
+        "unit": "px"
+      }
     },
     "primitive.typography.font-size.1300": {
       "layer": "primitive",
-      "$value": "120px"
+      "$value": {
+        "value": 120,
+        "unit": "px"
+      }
     },
     "primitive.typography.font-size.1400": {
       "layer": "primitive",
-      "$value": "180px"
+      "$value": {
+        "value": 180,
+        "unit": "px"
+      }
     },
     "primitive.typography.font-size.1500": {
       "layer": "primitive",
-      "$value": "240px"
+      "$value": {
+        "value": 240,
+        "unit": "px"
+      }
     },
     "primitive.typography.font-size.1600": {
       "layer": "primitive",
-      "$value": "360px"
+      "$value": {
+        "value": 360,
+        "unit": "px"
+      }
     },
     "primitive.typography.font-stretch.100": {
       "layer": "primitive",
@@ -2955,59 +3156,101 @@
     },
     "primitive.typography.leading.100": {
       "layer": "primitive",
-      "$value": "24px"
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
     },
     "primitive.typography.leading.133": {
       "layer": "primitive",
-      "$value": "27px"
+      "$value": {
+        "value": 27,
+        "unit": "px"
+      }
     },
     "primitive.typography.leading.150": {
       "layer": "primitive",
-      "$value": "28px"
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      }
     },
     "primitive.typography.leading.166": {
       "layer": "primitive",
-      "$value": "30px"
+      "$value": {
+        "value": 30,
+        "unit": "px"
+      }
     },
     "primitive.typography.leading.175": {
       "layer": "primitive",
-      "$value": "32px"
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
     },
     "primitive.typography.leading.200": {
       "layer": "primitive",
-      "$value": "36px"
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      }
     },
     "primitive.typography.leading.250": {
       "layer": "primitive",
-      "$value": "42px"
+      "$value": {
+        "value": 42,
+        "unit": "px"
+      }
     },
     "primitive.typography.leading.300": {
       "layer": "primitive",
-      "$value": "48px"
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
     },
     "primitive.typography.leading.350": {
       "layer": "primitive",
-      "$value": "54px"
+      "$value": {
+        "value": 54,
+        "unit": "px"
+      }
     },
     "primitive.typography.leading.400": {
       "layer": "primitive",
-      "$value": "60px"
+      "$value": {
+        "value": 60,
+        "unit": "px"
+      }
     },
     "primitive.typography.leading.500": {
       "layer": "primitive",
-      "$value": "72px"
+      "$value": {
+        "value": 72,
+        "unit": "px"
+      }
     },
     "primitive.typography.leading.600": {
       "layer": "primitive",
-      "$value": "96px"
+      "$value": {
+        "value": 96,
+        "unit": "px"
+      }
     },
     "primitive.typography.leading.700": {
       "layer": "primitive",
-      "$value": "120px"
+      "$value": {
+        "value": 120,
+        "unit": "px"
+      }
     },
     "primitive.typography.letter-spacing.0": {
       "layer": "primitive",
-      "$value": "0px"
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
     },
     "primitive.typography.line-height.100": {
       "layer": "primitive",
@@ -3100,7 +3343,10 @@
     "primitive.typography.type-step.50.font-size": {
       "layer": "primitive",
       "$type": "dimension",
-      "$value": "12px"
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
     },
     "primitive.typography.type-step.50.font-stretch": {
       "layer": "primitive",
@@ -3115,7 +3361,10 @@
     "primitive.typography.type-step.100.font-size": {
       "layer": "primitive",
       "$type": "dimension",
-      "$value": "14px"
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      }
     },
     "primitive.typography.type-step.100.font-stretch": {
       "layer": "primitive",
@@ -3130,7 +3379,10 @@
     "primitive.typography.type-step.150.font-size": {
       "layer": "primitive",
       "$type": "dimension",
-      "$value": "14px"
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      }
     },
     "primitive.typography.type-step.150.font-stretch": {
       "layer": "primitive",
@@ -3145,7 +3397,10 @@
     "primitive.typography.type-step.200.font-size": {
       "layer": "primitive",
       "$type": "dimension",
-      "$value": "16px"
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
     },
     "primitive.typography.type-step.200.font-stretch": {
       "layer": "primitive",
@@ -3160,7 +3415,10 @@
     "primitive.typography.type-step.300.font-size": {
       "layer": "primitive",
       "$type": "dimension",
-      "$value": "18px"
+      "$value": {
+        "value": 18,
+        "unit": "px"
+      }
     },
     "primitive.typography.type-step.300.font-stretch": {
       "layer": "primitive",
@@ -3175,7 +3433,10 @@
     "primitive.typography.type-step.400.font-size": {
       "layer": "primitive",
       "$type": "dimension",
-      "$value": "20px"
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
     },
     "primitive.typography.type-step.400.font-stretch": {
       "layer": "primitive",
@@ -3190,7 +3451,10 @@
     "primitive.typography.type-step.450.font-size": {
       "layer": "primitive",
       "$type": "dimension",
-      "$value": "20px"
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
     },
     "primitive.typography.type-step.450.font-stretch": {
       "layer": "primitive",
@@ -3205,7 +3469,10 @@
     "primitive.typography.type-step.500.font-size": {
       "layer": "primitive",
       "$type": "dimension",
-      "$value": "24px"
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
     },
     "primitive.typography.type-step.500.font-stretch": {
       "layer": "primitive",
@@ -3220,7 +3487,10 @@
     "primitive.typography.type-step.600.font-size": {
       "layer": "primitive",
       "$type": "dimension",
-      "$value": "28px"
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      }
     },
     "primitive.typography.type-step.600.font-stretch": {
       "layer": "primitive",
@@ -3235,7 +3505,10 @@
     "primitive.typography.type-step.700.font-size": {
       "layer": "primitive",
       "$type": "dimension",
-      "$value": "32px"
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
     },
     "primitive.typography.type-step.700.font-stretch": {
       "layer": "primitive",
@@ -3250,7 +3523,10 @@
     "primitive.typography.type-step.800.font-size": {
       "layer": "primitive",
       "$type": "dimension",
-      "$value": "36px"
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      }
     },
     "primitive.typography.type-step.800.font-stretch": {
       "layer": "primitive",
@@ -3265,7 +3541,10 @@
     "primitive.typography.type-step.900.font-size": {
       "layer": "primitive",
       "$type": "dimension",
-      "$value": "42px"
+      "$value": {
+        "value": 42,
+        "unit": "px"
+      }
     },
     "primitive.typography.type-step.900.font-stretch": {
       "layer": "primitive",
@@ -3280,7 +3559,10 @@
     "primitive.typography.type-step.1000.font-size": {
       "layer": "primitive",
       "$type": "dimension",
-      "$value": "48px"
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
     },
     "primitive.typography.type-step.1000.font-stretch": {
       "layer": "primitive",
@@ -3295,7 +3577,10 @@
     "primitive.typography.type-step.1100.font-size": {
       "layer": "primitive",
       "$type": "dimension",
-      "$value": "62px"
+      "$value": {
+        "value": 62,
+        "unit": "px"
+      }
     },
     "primitive.typography.type-step.1100.font-stretch": {
       "layer": "primitive",
@@ -3310,7 +3595,10 @@
     "primitive.typography.type-step.1200.font-size": {
       "layer": "primitive",
       "$type": "dimension",
-      "$value": "84px"
+      "$value": {
+        "value": 84,
+        "unit": "px"
+      }
     },
     "primitive.typography.type-step.1200.font-stretch": {
       "layer": "primitive",
@@ -3325,7 +3613,10 @@
     "primitive.typography.type-step.1300.font-size": {
       "layer": "primitive",
       "$type": "dimension",
-      "$value": "120px"
+      "$value": {
+        "value": 120,
+        "unit": "px"
+      }
     },
     "primitive.typography.type-step.1300.font-stretch": {
       "layer": "primitive",
@@ -3340,7 +3631,10 @@
     "primitive.typography.type-step.1400.font-size": {
       "layer": "primitive",
       "$type": "dimension",
-      "$value": "180px"
+      "$value": {
+        "value": 180,
+        "unit": "px"
+      }
     },
     "primitive.typography.type-step.1400.font-stretch": {
       "layer": "primitive",
@@ -3355,7 +3649,10 @@
     "primitive.typography.type-step.1500.font-size": {
       "layer": "primitive",
       "$type": "dimension",
-      "$value": "240px"
+      "$value": {
+        "value": 240,
+        "unit": "px"
+      }
     },
     "primitive.typography.type-step.1500.font-stretch": {
       "layer": "primitive",
@@ -3370,7 +3667,10 @@
     "primitive.typography.type-step.1600.font-size": {
       "layer": "primitive",
       "$type": "dimension",
-      "$value": "360px"
+      "$value": {
+        "value": 360,
+        "unit": "px"
+      }
     },
     "primitive.typography.type-step.1600.font-stretch": {
       "layer": "primitive",
@@ -3393,77 +3693,122 @@
     "motion.duration.0": {
       "layer": "semantic",
       "$description": "Instantaneous duration.",
-      "$value": "0ms"
+      "$value": {
+        "value": 0,
+        "unit": "ms"
+      }
     },
     "motion.duration.50": {
       "layer": "semantic",
       "$description": "Micro duration step.",
-      "$value": "50ms"
+      "$value": {
+        "value": 50,
+        "unit": "ms"
+      }
     },
     "motion.duration.100": {
       "layer": "semantic",
       "$description": "Default duration. Pick the step that matches the size and emphasis of the motion.",
-      "$value": "100ms"
+      "$value": {
+        "value": 100,
+        "unit": "ms"
+      }
     },
     "motion.duration.150": {
       "layer": "semantic",
       "$description": "Quick duration step.",
-      "$value": "150ms"
+      "$value": {
+        "value": 150,
+        "unit": "ms"
+      }
     },
     "motion.duration.200": {
       "layer": "semantic",
       "$description": "Moderate duration step.",
-      "$value": "200ms"
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      }
     },
     "motion.duration.250": {
       "layer": "semantic",
       "$description": "Comfortable duration step.",
-      "$value": "250ms"
+      "$value": {
+        "value": 250,
+        "unit": "ms"
+      }
     },
     "motion.duration.300": {
       "layer": "semantic",
       "$description": "Extended duration step.",
-      "$value": "300ms"
+      "$value": {
+        "value": 300,
+        "unit": "ms"
+      }
     },
     "motion.duration.600": {
       "layer": "semantic",
       "$description": "Long duration step.",
-      "$value": "640ms"
+      "$value": {
+        "value": 640,
+        "unit": "ms"
+      }
     },
     "motion.duration.1300": {
       "layer": "semantic",
       "$description": "Longer duration step. Use for one-shot sequences (e.g. the animated logo boot).",
-      "$value": "1333ms"
+      "$value": {
+        "value": 1333,
+        "unit": "ms"
+      }
     },
     "motion.duration.3000": {
       "layer": "semantic",
       "$description": "Ambient duration step.",
-      "$value": "3000ms"
+      "$value": {
+        "value": 3000,
+        "unit": "ms"
+      }
     },
     "motion.duration.5000": {
       "layer": "semantic",
       "$description": "Long ambient duration step.",
-      "$value": "5000ms"
+      "$value": {
+        "value": 5000,
+        "unit": "ms"
+      }
     },
     "motion.frame.fast": {
       "layer": "semantic",
       "$description": "Frame period for stepped graphic motion, 12fps (on twos). Use for redraws that follow the pointer; not for UI transitions.",
-      "$value": "83.333ms"
+      "$value": {
+        "value": 83.333,
+        "unit": "ms"
+      }
     },
     "motion.frame.default": {
       "layer": "semantic",
       "$description": "Default frame period for stepped graphic motion, 8fps (on threes). Use for dissolves, scans and lighting changes; not for UI transitions.",
-      "$value": "125ms"
+      "$value": {
+        "value": 125,
+        "unit": "ms"
+      }
     },
     "motion.frame.slow": {
       "layer": "semantic",
       "$description": "Frame period for stepped graphic motion, 6fps (on fours). Use for ambient drift; not for UI transitions.",
-      "$value": "166.667ms"
+      "$value": {
+        "value": 166.667,
+        "unit": "ms"
+      }
     },
     "motion.frame.tick": {
       "layer": "semantic",
       "$description": "Frame period for stepped graphic motion, 3fps (on eights). Use for palette cycles and slow ramps; not for UI transitions.",
-      "$value": "333.333ms"
+      "$value": {
+        "value": 333.333,
+        "unit": "ms"
+      }
     },
     "motion.easing.ease-in": {
       "layer": "semantic",
@@ -3509,13 +3854,19 @@
       "layer": "semantic",
       "$type": "dimension",
       "$description": "Brand divider size. The length of a brand-marked divider element.",
-      "$value": "72px"
+      "$value": {
+        "value": 72,
+        "unit": "px"
+      }
     },
     "layout.divider.brand.thickness": {
       "layer": "semantic",
       "$type": "dimension",
       "$description": "Brand divider thickness. The cross-axis dimension of a brand-marked divider.",
-      "$value": "6px"
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      }
     },
     "radius.ratio.default": {
       "layer": "semantic",
@@ -3532,27 +3883,42 @@
     "radius.2xs": {
       "layer": "semantic",
       "$description": "Radius 2xs. Minimal rounding for very small elements (default focus rings, small boxes).",
-      "$value": "1px"
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      }
     },
     "radius.xs": {
       "layer": "semantic",
       "$description": "Radius xs. Small rounding for compact UI elements (menu items, code spans), or for elements where relative size shouldn't be assumed (images).",
-      "$value": "2px"
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
     },
     "radius.sm": {
       "layer": "semantic",
       "$description": "Radius sm. Moderate rounding for medium-scale UI surfaces.",
-      "$value": "3px"
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      }
     },
     "radius.md": {
       "layer": "semantic",
       "$description": "Radius md. Default rounding for standard UI surfaces (alerts, code blocks). Pick t-shirt sizes when the element's shortest side is unknown — match the size to the component's relative scale.",
-      "$value": "4px"
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
     },
     "radius.lg": {
       "layer": "semantic",
       "$description": "Radius lg. Pronounced rounding for large surfaces (cards, panels).",
-      "$value": "6px"
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      }
     },
     "shape.logo.primary.view-box": {
       "layer": "semantic",
@@ -3932,42 +4298,66 @@
     "shape.dither.cell.sm": {
       "layer": "semantic",
       "$description": "Dither cell width, sm (2px). Four cells make a tile.",
-      "$value": "2px"
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
     },
     "shape.dither.cell.md": {
       "layer": "semantic",
       "$description": "Dither cell width, md (3px). Four cells make a tile.",
-      "$value": "3px"
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      }
     },
     "shape.dither.cell.lg": {
       "layer": "semantic",
       "$description": "Dither cell width, lg (6px). Four cells make a tile.",
-      "$value": "6px"
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      }
     },
     "shape.dither.cell.xl": {
       "layer": "semantic",
       "$description": "Dither cell width, xl (12px). Four cells make a tile.",
-      "$value": "12px"
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
     },
     "shape.dither.tile.sm": {
       "layer": "semantic",
       "$description": "Dither tile size, sm (8px): four 2px cells. Use as the mask size.",
-      "$value": "8px"
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
     },
     "shape.dither.tile.md": {
       "layer": "semantic",
       "$description": "Dither tile size, md (12px): four 3px cells. Use as the mask size.",
-      "$value": "12px"
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
     },
     "shape.dither.tile.lg": {
       "layer": "semantic",
       "$description": "Dither tile size, lg (24px): four 6px cells. Use as the mask size.",
-      "$value": "24px"
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
     },
     "shape.dither.tile.xl": {
       "layer": "semantic",
       "$description": "Dither tile size, xl (48px): four 12px cells. Use as the mask size.",
-      "$value": "48px"
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
     },
     "typography.font-family.default": {
       "layer": "semantic",
@@ -4048,7 +4438,10 @@
       "layer": "semantic",
       "$type": "dimension",
       "$description": "Default decoration thickness for prose links.",
-      "$value": "2px"
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
     },
     "typography.prose-link.hover.decoration.offset": {
       "layer": "semantic",
@@ -4071,9 +4464,15 @@
           "ui-monospace",
           "monospace"
         ],
-        "fontSize": "14px",
+        "fontSize": {
+          "value": 14,
+          "unit": "px"
+        },
         "fontWeight": 400,
-        "letterSpacing": "0px",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
         "lineHeight": 1.714286
       }
     },
@@ -4092,9 +4491,15 @@
           "ui-monospace",
           "monospace"
         ],
-        "fontSize": "16px",
+        "fontSize": {
+          "value": 16,
+          "unit": "px"
+        },
         "fontWeight": 400,
-        "letterSpacing": "0px",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
         "lineHeight": 1.5
       }
     },
@@ -4113,9 +4518,15 @@
           "ui-monospace",
           "monospace"
         ],
-        "fontSize": "18px",
+        "fontSize": {
+          "value": 18,
+          "unit": "px"
+        },
         "fontWeight": 400,
-        "letterSpacing": "0px",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
         "lineHeight": 1.5
       }
     },
@@ -4134,9 +4545,15 @@
           "ui-monospace",
           "monospace"
         ],
-        "fontSize": "20px",
+        "fontSize": {
+          "value": 20,
+          "unit": "px"
+        },
         "fontWeight": 400,
-        "letterSpacing": "0px",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
         "lineHeight": 1.5
       }
     },
@@ -4155,9 +4572,15 @@
           "ui-monospace",
           "monospace"
         ],
-        "fontSize": "14px",
+        "fontSize": {
+          "value": 14,
+          "unit": "px"
+        },
         "fontWeight": 400,
-        "letterSpacing": "0px",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
         "lineHeight": 1.714286
       },
       "varyingModifiers": [
@@ -4171,9 +4594,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "16px",
+            "fontSize": {
+              "value": 16,
+              "unit": "px"
+            },
             "fontWeight": 400,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.5
           }
         },
@@ -4184,9 +4613,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "16px",
+            "fontSize": {
+              "value": 16,
+              "unit": "px"
+            },
             "fontWeight": 400,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.5
           }
         },
@@ -4197,9 +4632,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "16px",
+            "fontSize": {
+              "value": 16,
+              "unit": "px"
+            },
             "fontWeight": 400,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.5
           }
         },
@@ -4210,9 +4651,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "16px",
+            "fontSize": {
+              "value": 16,
+              "unit": "px"
+            },
             "fontWeight": 400,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.5
           }
         }
@@ -4233,9 +4680,15 @@
           "ui-monospace",
           "monospace"
         ],
-        "fontSize": "16px",
+        "fontSize": {
+          "value": 16,
+          "unit": "px"
+        },
         "fontWeight": 400,
-        "letterSpacing": "0px",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
         "lineHeight": 1.5
       },
       "varyingModifiers": [
@@ -4249,9 +4702,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "18px",
+            "fontSize": {
+              "value": 18,
+              "unit": "px"
+            },
             "fontWeight": 400,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.5
           }
         },
@@ -4262,9 +4721,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "18px",
+            "fontSize": {
+              "value": 18,
+              "unit": "px"
+            },
             "fontWeight": 400,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.5
           }
         },
@@ -4275,9 +4740,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "18px",
+            "fontSize": {
+              "value": 18,
+              "unit": "px"
+            },
             "fontWeight": 400,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.5
           }
         },
@@ -4288,9 +4759,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "18px",
+            "fontSize": {
+              "value": 18,
+              "unit": "px"
+            },
             "fontWeight": 400,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.5
           }
         }
@@ -4311,9 +4788,15 @@
           "ui-monospace",
           "monospace"
         ],
-        "fontSize": "18px",
+        "fontSize": {
+          "value": 18,
+          "unit": "px"
+        },
         "fontWeight": 400,
-        "letterSpacing": "0px",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
         "lineHeight": 1.5
       },
       "varyingModifiers": [
@@ -4327,9 +4810,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "20px",
+            "fontSize": {
+              "value": 20,
+              "unit": "px"
+            },
             "fontWeight": 400,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.8
           }
         },
@@ -4340,9 +4829,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "20px",
+            "fontSize": {
+              "value": 20,
+              "unit": "px"
+            },
             "fontWeight": 400,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.8
           }
         },
@@ -4353,9 +4848,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "20px",
+            "fontSize": {
+              "value": 20,
+              "unit": "px"
+            },
             "fontWeight": 400,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.8
           }
         },
@@ -4366,9 +4867,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "20px",
+            "fontSize": {
+              "value": 20,
+              "unit": "px"
+            },
             "fontWeight": 400,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.8
           }
         }
@@ -4389,9 +4896,15 @@
           "ui-monospace",
           "monospace"
         ],
-        "fontSize": "20px",
+        "fontSize": {
+          "value": 20,
+          "unit": "px"
+        },
         "fontWeight": 400,
-        "letterSpacing": "0px",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
         "lineHeight": 1.5
       },
       "varyingModifiers": [
@@ -4405,9 +4918,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "24px",
+            "fontSize": {
+              "value": 24,
+              "unit": "px"
+            },
             "fontWeight": 400,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.5
           }
         },
@@ -4418,9 +4937,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "24px",
+            "fontSize": {
+              "value": 24,
+              "unit": "px"
+            },
             "fontWeight": 400,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.5
           }
         },
@@ -4431,9 +4956,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "24px",
+            "fontSize": {
+              "value": 24,
+              "unit": "px"
+            },
             "fontWeight": 400,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.5
           }
         },
@@ -4444,9 +4975,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "24px",
+            "fontSize": {
+              "value": 24,
+              "unit": "px"
+            },
             "fontWeight": 400,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.5
           }
         }
@@ -4467,9 +5004,15 @@
           "ui-monospace",
           "monospace"
         ],
-        "fontSize": "16px",
+        "fontSize": {
+          "value": 16,
+          "unit": "px"
+        },
         "fontWeight": 533,
-        "letterSpacing": "0px",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
         "lineHeight": 1.5
       }
     },
@@ -4488,9 +5031,15 @@
           "ui-monospace",
           "monospace"
         ],
-        "fontSize": "18px",
+        "fontSize": {
+          "value": 18,
+          "unit": "px"
+        },
         "fontWeight": 500,
-        "letterSpacing": "0px",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
         "lineHeight": 1.5
       }
     },
@@ -4509,9 +5058,15 @@
           "ui-monospace",
           "monospace"
         ],
-        "fontSize": "20px",
+        "fontSize": {
+          "value": 20,
+          "unit": "px"
+        },
         "fontWeight": 466,
-        "letterSpacing": "0px",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
         "lineHeight": 1.5
       }
     },
@@ -4530,9 +5085,15 @@
           "ui-monospace",
           "monospace"
         ],
-        "fontSize": "24px",
+        "fontSize": {
+          "value": 24,
+          "unit": "px"
+        },
         "fontWeight": 433,
-        "letterSpacing": "0px",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
         "lineHeight": 1.5
       }
     },
@@ -4551,9 +5112,15 @@
           "ui-monospace",
           "monospace"
         ],
-        "fontSize": "32px",
+        "fontSize": {
+          "value": 32,
+          "unit": "px"
+        },
         "fontWeight": 400,
-        "letterSpacing": "0px",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
         "lineHeight": 1.354839
       }
     },
@@ -4572,9 +5139,15 @@
           "ui-monospace",
           "monospace"
         ],
-        "fontSize": "42px",
+        "fontSize": {
+          "value": 42,
+          "unit": "px"
+        },
         "fontWeight": 366,
-        "letterSpacing": "0px",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
         "lineHeight": 1.285714
       }
     },
@@ -4593,9 +5166,15 @@
           "ui-monospace",
           "monospace"
         ],
-        "fontSize": "48px",
+        "fontSize": {
+          "value": 48,
+          "unit": "px"
+        },
         "fontWeight": 300,
-        "letterSpacing": "0px",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
         "lineHeight": 1.25
       }
     },
@@ -4614,9 +5193,15 @@
           "ui-monospace",
           "monospace"
         ],
-        "fontSize": "48px",
+        "fontSize": {
+          "value": 48,
+          "unit": "px"
+        },
         "fontWeight": 300,
-        "letterSpacing": "0px",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
         "lineHeight": 1.25
       }
     },
@@ -4635,9 +5220,15 @@
           "ui-monospace",
           "monospace"
         ],
-        "fontSize": "16px",
+        "fontSize": {
+          "value": 16,
+          "unit": "px"
+        },
         "fontWeight": 533,
-        "letterSpacing": "0px",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
         "lineHeight": 1.5
       },
       "varyingModifiers": [
@@ -4651,9 +5242,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "18px",
+            "fontSize": {
+              "value": 18,
+              "unit": "px"
+            },
             "fontWeight": 533,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.5
           }
         },
@@ -4664,9 +5261,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "18px",
+            "fontSize": {
+              "value": 18,
+              "unit": "px"
+            },
             "fontWeight": 533,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.5
           }
         },
@@ -4677,9 +5280,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "18px",
+            "fontSize": {
+              "value": 18,
+              "unit": "px"
+            },
             "fontWeight": 533,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.5
           }
         },
@@ -4690,9 +5299,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "18px",
+            "fontSize": {
+              "value": 18,
+              "unit": "px"
+            },
             "fontWeight": 533,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.5
           }
         }
@@ -4713,9 +5328,15 @@
           "ui-monospace",
           "monospace"
         ],
-        "fontSize": "18px",
+        "fontSize": {
+          "value": 18,
+          "unit": "px"
+        },
         "fontWeight": 500,
-        "letterSpacing": "0px",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
         "lineHeight": 1.5
       },
       "varyingModifiers": [
@@ -4729,9 +5350,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "20px",
+            "fontSize": {
+              "value": 20,
+              "unit": "px"
+            },
             "fontWeight": 500,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.5
           }
         },
@@ -4742,9 +5369,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "20px",
+            "fontSize": {
+              "value": 20,
+              "unit": "px"
+            },
             "fontWeight": 500,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.5
           }
         },
@@ -4755,9 +5388,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "20px",
+            "fontSize": {
+              "value": 20,
+              "unit": "px"
+            },
             "fontWeight": 500,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.5
           }
         },
@@ -4768,9 +5407,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "20px",
+            "fontSize": {
+              "value": 20,
+              "unit": "px"
+            },
             "fontWeight": 500,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.5
           }
         }
@@ -4791,9 +5436,15 @@
           "ui-monospace",
           "monospace"
         ],
-        "fontSize": "20px",
+        "fontSize": {
+          "value": 20,
+          "unit": "px"
+        },
         "fontWeight": 466,
-        "letterSpacing": "0px",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
         "lineHeight": 1.5
       },
       "varyingModifiers": [
@@ -4807,9 +5458,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "24px",
+            "fontSize": {
+              "value": 24,
+              "unit": "px"
+            },
             "fontWeight": 466,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.5
           }
         },
@@ -4820,9 +5477,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "24px",
+            "fontSize": {
+              "value": 24,
+              "unit": "px"
+            },
             "fontWeight": 466,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.5
           }
         },
@@ -4833,9 +5496,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "24px",
+            "fontSize": {
+              "value": 24,
+              "unit": "px"
+            },
             "fontWeight": 466,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.5
           }
         },
@@ -4846,9 +5515,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "24px",
+            "fontSize": {
+              "value": 24,
+              "unit": "px"
+            },
             "fontWeight": 466,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.5
           }
         }
@@ -4869,9 +5544,15 @@
           "ui-monospace",
           "monospace"
         ],
-        "fontSize": "24px",
+        "fontSize": {
+          "value": 24,
+          "unit": "px"
+        },
         "fontWeight": 433,
-        "letterSpacing": "0px",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
         "lineHeight": 1.5
       },
       "varyingModifiers": [
@@ -4885,9 +5566,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "28px",
+            "fontSize": {
+              "value": 28,
+              "unit": "px"
+            },
             "fontWeight": 433,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.5
           }
         },
@@ -4898,9 +5585,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "28px",
+            "fontSize": {
+              "value": 28,
+              "unit": "px"
+            },
             "fontWeight": 433,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.5
           }
         },
@@ -4911,9 +5604,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "28px",
+            "fontSize": {
+              "value": 28,
+              "unit": "px"
+            },
             "fontWeight": 433,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.5
           }
         },
@@ -4924,9 +5623,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "28px",
+            "fontSize": {
+              "value": 28,
+              "unit": "px"
+            },
             "fontWeight": 433,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.5
           }
         }
@@ -4964,9 +5669,15 @@
           "ui-monospace",
           "monospace"
         ],
-        "fontSize": "32px",
+        "fontSize": {
+          "value": 32,
+          "unit": "px"
+        },
         "fontWeight": 400,
-        "letterSpacing": "0px",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
         "lineHeight": 1.354839
       },
       "varyingModifiers": [
@@ -4980,9 +5691,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "36px",
+            "fontSize": {
+              "value": 36,
+              "unit": "px"
+            },
             "fontWeight": 400,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.333333
           }
         },
@@ -4993,9 +5710,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "36px",
+            "fontSize": {
+              "value": 36,
+              "unit": "px"
+            },
             "fontWeight": 400,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.333333
           }
         },
@@ -5006,9 +5729,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "36px",
+            "fontSize": {
+              "value": 36,
+              "unit": "px"
+            },
             "fontWeight": 400,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.333333
           }
         },
@@ -5019,9 +5748,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "36px",
+            "fontSize": {
+              "value": 36,
+              "unit": "px"
+            },
             "fontWeight": 400,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.333333
           }
         }
@@ -5059,9 +5794,15 @@
           "ui-monospace",
           "monospace"
         ],
-        "fontSize": "42px",
+        "fontSize": {
+          "value": 42,
+          "unit": "px"
+        },
         "fontWeight": 366,
-        "letterSpacing": "0px",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
         "lineHeight": 1.285714
       },
       "varyingModifiers": [
@@ -5075,9 +5816,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "48px",
+            "fontSize": {
+              "value": 48,
+              "unit": "px"
+            },
             "fontWeight": 366,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.25
           }
         },
@@ -5088,9 +5835,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "48px",
+            "fontSize": {
+              "value": 48,
+              "unit": "px"
+            },
             "fontWeight": 366,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.25
           }
         },
@@ -5101,9 +5854,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "48px",
+            "fontSize": {
+              "value": 48,
+              "unit": "px"
+            },
             "fontWeight": 366,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.25
           }
         },
@@ -5114,9 +5873,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "48px",
+            "fontSize": {
+              "value": 48,
+              "unit": "px"
+            },
             "fontWeight": 366,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.25
           }
         }
@@ -5154,9 +5919,15 @@
           "ui-monospace",
           "monospace"
         ],
-        "fontSize": "48px",
+        "fontSize": {
+          "value": 48,
+          "unit": "px"
+        },
         "fontWeight": 300,
-        "letterSpacing": "0px",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
         "lineHeight": 1.25
       },
       "varyingModifiers": [
@@ -5170,9 +5941,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "62px",
+            "fontSize": {
+              "value": 62,
+              "unit": "px"
+            },
             "fontWeight": 300,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.16129
           }
         },
@@ -5183,9 +5960,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "62px",
+            "fontSize": {
+              "value": 62,
+              "unit": "px"
+            },
             "fontWeight": 300,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.16129
           }
         },
@@ -5196,9 +5979,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "62px",
+            "fontSize": {
+              "value": 62,
+              "unit": "px"
+            },
             "fontWeight": 300,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.16129
           }
         },
@@ -5209,9 +5998,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "62px",
+            "fontSize": {
+              "value": 62,
+              "unit": "px"
+            },
             "fontWeight": 300,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.16129
           }
         }
@@ -5249,9 +6044,15 @@
           "ui-monospace",
           "monospace"
         ],
-        "fontSize": "48px",
+        "fontSize": {
+          "value": 48,
+          "unit": "px"
+        },
         "fontWeight": 300,
-        "letterSpacing": "0px",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
         "lineHeight": 1.25
       },
       "varyingModifiers": [
@@ -5265,9 +6066,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "84px",
+            "fontSize": {
+              "value": 84,
+              "unit": "px"
+            },
             "fontWeight": 250,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.142857
           }
         },
@@ -5278,9 +6085,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "84px",
+            "fontSize": {
+              "value": 84,
+              "unit": "px"
+            },
             "fontWeight": 250,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.142857
           }
         },
@@ -5291,9 +6104,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "84px",
+            "fontSize": {
+              "value": 84,
+              "unit": "px"
+            },
             "fontWeight": 250,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.142857
           }
         },
@@ -5304,9 +6123,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "84px",
+            "fontSize": {
+              "value": 84,
+              "unit": "px"
+            },
             "fontWeight": 250,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1.142857
           }
         }
@@ -5344,9 +6169,15 @@
           "ui-monospace",
           "monospace"
         ],
-        "fontSize": "48px",
+        "fontSize": {
+          "value": 48,
+          "unit": "px"
+        },
         "fontWeight": 300,
-        "letterSpacing": "0px",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
         "lineHeight": 1.25
       },
       "varyingModifiers": [
@@ -5360,9 +6191,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "120px",
+            "fontSize": {
+              "value": 120,
+              "unit": "px"
+            },
             "fontWeight": 150,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1
           }
         }
@@ -5391,9 +6228,15 @@
           "ui-monospace",
           "monospace"
         ],
-        "fontSize": "48px",
+        "fontSize": {
+          "value": 48,
+          "unit": "px"
+        },
         "fontWeight": 300,
-        "letterSpacing": "0px",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
         "lineHeight": 1.25
       },
       "varyingModifiers": [
@@ -5407,9 +6250,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "180px",
+            "fontSize": {
+              "value": 180,
+              "unit": "px"
+            },
             "fontWeight": 116,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1
           }
         }
@@ -5438,9 +6287,15 @@
           "ui-monospace",
           "monospace"
         ],
-        "fontSize": "48px",
+        "fontSize": {
+          "value": 48,
+          "unit": "px"
+        },
         "fontWeight": 300,
-        "letterSpacing": "0px",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
         "lineHeight": 1.25
       },
       "varyingModifiers": [
@@ -5454,9 +6309,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "240px",
+            "fontSize": {
+              "value": 240,
+              "unit": "px"
+            },
             "fontWeight": 100,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1
           }
         }
@@ -5485,9 +6346,15 @@
           "ui-monospace",
           "monospace"
         ],
-        "fontSize": "48px",
+        "fontSize": {
+          "value": 48,
+          "unit": "px"
+        },
         "fontWeight": 300,
-        "letterSpacing": "0px",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
         "lineHeight": 1.25
       },
       "varyingModifiers": [
@@ -5501,9 +6368,15 @@
               "ui-monospace",
               "monospace"
             ],
-            "fontSize": "360px",
+            "fontSize": {
+              "value": 360,
+              "unit": "px"
+            },
             "fontWeight": 100,
-            "letterSpacing": "0px",
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            },
             "lineHeight": 1
           }
         }
@@ -5541,72 +6414,114 @@
     "typography.leading.700": {
       "layer": "semantic",
       "$description": "Default leading dimension. A block size representing the line-height. An escape hatch for aligning line-heights across elements with different font sizes (e.g. a small counter beside a large heading) — reach for text composites or typeStep pairs first.",
-      "$value": "24px"
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
     },
     "typography.leading.750": {
       "layer": "semantic",
       "$description": "Leading step 750.",
-      "$value": "27px"
+      "$value": {
+        "value": 27,
+        "unit": "px"
+      }
     },
     "typography.leading.775": {
       "layer": "semantic",
       "$description": "Leading step 775.",
-      "$value": "30px"
+      "$value": {
+        "value": 30,
+        "unit": "px"
+      }
     },
     "typography.leading.800": {
       "layer": "semantic",
       "$description": "Leading step 800.",
-      "$value": "36px"
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      }
     },
     "typography.leading.850": {
       "layer": "semantic",
       "$description": "Leading step 850.",
-      "$value": "42px"
+      "$value": {
+        "value": 42,
+        "unit": "px"
+      }
     },
     "typography.leading.900": {
       "layer": "semantic",
       "$description": "Leading step 900.",
-      "$value": "48px"
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
     },
     "typography.leading.925": {
       "layer": "semantic",
       "$description": "Leading step 925.",
-      "$value": "54px"
+      "$value": {
+        "value": 54,
+        "unit": "px"
+      }
     },
     "typography.leading.950": {
       "layer": "semantic",
       "$description": "Leading step 950.",
-      "$value": "60px"
+      "$value": {
+        "value": 60,
+        "unit": "px"
+      }
     },
     "typography.leading.1000": {
       "layer": "semantic",
       "$description": "Leading step 1000.",
-      "$value": "72px"
+      "$value": {
+        "value": 72,
+        "unit": "px"
+      }
     },
     "typography.leading.1200": {
       "layer": "semantic",
       "$description": "Leading step 1200.",
-      "$value": "96px"
+      "$value": {
+        "value": 96,
+        "unit": "px"
+      }
     },
     "typography.leading.1300": {
       "layer": "semantic",
       "$description": "Leading step 1300.",
-      "$value": "120px"
+      "$value": {
+        "value": 120,
+        "unit": "px"
+      }
     },
     "typography.paragraph.spacing.sm": {
       "layer": "semantic",
       "$description": "Tighter paragraph spacing. Use in dense layouts or compact prose.",
-      "$value": "12px"
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
     },
     "typography.paragraph.spacing.default": {
       "layer": "semantic",
       "$description": "Default vertical spacing between paragraphs.",
-      "$value": "24px"
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
     },
     "typography.paragraph.spacing.lg": {
       "layer": "semantic",
       "$description": "Looser paragraph spacing. Use in editorial layouts where extra breathing room aids reading.",
-      "$value": "36px"
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      }
     },
     "typography.metric.default.cell.width": {
       "layer": "semantic",
@@ -5682,7 +6597,10 @@
       "layer": "semantic",
       "$type": "dimension",
       "$description": "Type-step 50 font size. Smallest step.",
-      "$value": "12px"
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
     },
     "typography.type-step.50.font-stretch": {
       "layer": "semantic",
@@ -5700,7 +6618,10 @@
       "layer": "semantic",
       "$type": "dimension",
       "$description": "Type-step 100 font size. Tight-leading variant.",
-      "$value": "14px"
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      }
     },
     "typography.type-step.100.font-stretch": {
       "layer": "semantic",
@@ -5718,7 +6639,10 @@
       "layer": "semantic",
       "$type": "dimension",
       "$description": "Type-step 150 font size. Loose-leading variant of step 100.",
-      "$value": "14px"
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      }
     },
     "typography.type-step.150.font-stretch": {
       "layer": "semantic",
@@ -5736,7 +6660,10 @@
       "layer": "semantic",
       "$type": "dimension",
       "$description": "Default type-step font size. Type-steps are size/leading pairs for explicit typographic control without a full text composite (body/heading).",
-      "$value": "16px"
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
     },
     "typography.type-step.200.font-stretch": {
       "layer": "semantic",
@@ -5754,7 +6681,10 @@
       "layer": "semantic",
       "$type": "dimension",
       "$description": "Type-step 300 font size.",
-      "$value": "18px"
+      "$value": {
+        "value": 18,
+        "unit": "px"
+      }
     },
     "typography.type-step.300.font-stretch": {
       "layer": "semantic",
@@ -5772,7 +6702,10 @@
       "layer": "semantic",
       "$type": "dimension",
       "$description": "Type-step 400 font size. Tight-leading variant.",
-      "$value": "20px"
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
     },
     "typography.type-step.400.font-stretch": {
       "layer": "semantic",
@@ -5790,7 +6723,10 @@
       "layer": "semantic",
       "$type": "dimension",
       "$description": "Type-step 450 font size. Loose-leading variant of step 400.",
-      "$value": "20px"
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
     },
     "typography.type-step.450.font-stretch": {
       "layer": "semantic",
@@ -5808,7 +6744,10 @@
       "layer": "semantic",
       "$type": "dimension",
       "$description": "Type-step 500 font size.",
-      "$value": "24px"
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
     },
     "typography.type-step.500.font-stretch": {
       "layer": "semantic",
@@ -5826,7 +6765,10 @@
       "layer": "semantic",
       "$type": "dimension",
       "$description": "Type-step 600 font size.",
-      "$value": "28px"
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      }
     },
     "typography.type-step.600.font-stretch": {
       "layer": "semantic",
@@ -5844,7 +6786,10 @@
       "layer": "semantic",
       "$type": "dimension",
       "$description": "Type-step 700 font size.",
-      "$value": "32px"
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
     },
     "typography.type-step.700.font-stretch": {
       "layer": "semantic",
@@ -5862,7 +6807,10 @@
       "layer": "semantic",
       "$type": "dimension",
       "$description": "Type-step 800 font size.",
-      "$value": "36px"
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      }
     },
     "typography.type-step.800.font-stretch": {
       "layer": "semantic",
@@ -5880,7 +6828,10 @@
       "layer": "semantic",
       "$type": "dimension",
       "$description": "Type-step 900 font size.",
-      "$value": "42px"
+      "$value": {
+        "value": 42,
+        "unit": "px"
+      }
     },
     "typography.type-step.900.font-stretch": {
       "layer": "semantic",
@@ -5898,7 +6849,10 @@
       "layer": "semantic",
       "$type": "dimension",
       "$description": "Type-step 1000 font size.",
-      "$value": "48px"
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
     },
     "typography.type-step.1000.font-stretch": {
       "layer": "semantic",
@@ -5916,7 +6870,10 @@
       "layer": "semantic",
       "$type": "dimension",
       "$description": "Type-step 1100 font size.",
-      "$value": "62px"
+      "$value": {
+        "value": 62,
+        "unit": "px"
+      }
     },
     "typography.type-step.1100.font-stretch": {
       "layer": "semantic",
@@ -5934,7 +6891,10 @@
       "layer": "semantic",
       "$type": "dimension",
       "$description": "Type-step 1200 font size.",
-      "$value": "84px"
+      "$value": {
+        "value": 84,
+        "unit": "px"
+      }
     },
     "typography.type-step.1200.font-stretch": {
       "layer": "semantic",
@@ -5952,7 +6912,10 @@
       "layer": "semantic",
       "$type": "dimension",
       "$description": "Type-step 1300 font size.",
-      "$value": "120px"
+      "$value": {
+        "value": 120,
+        "unit": "px"
+      }
     },
     "typography.type-step.1300.font-stretch": {
       "layer": "semantic",
@@ -5970,7 +6933,10 @@
       "layer": "semantic",
       "$type": "dimension",
       "$description": "Type-step 1400 font size.",
-      "$value": "180px"
+      "$value": {
+        "value": 180,
+        "unit": "px"
+      }
     },
     "typography.type-step.1400.font-stretch": {
       "layer": "semantic",
@@ -5988,7 +6954,10 @@
       "layer": "semantic",
       "$type": "dimension",
       "$description": "Type-step 1500 font size.",
-      "$value": "240px"
+      "$value": {
+        "value": 240,
+        "unit": "px"
+      }
     },
     "typography.type-step.1500.font-stretch": {
       "layer": "semantic",
@@ -6006,7 +6975,10 @@
       "layer": "semantic",
       "$type": "dimension",
       "$description": "Type-step 1600 font size. Largest step.",
-      "$value": "360px"
+      "$value": {
+        "value": 360,
+        "unit": "px"
+      }
     },
     "typography.type-step.1600.font-stretch": {
       "layer": "semantic",
@@ -6238,10 +7210,22 @@
           "alpha": 0.08,
           "hex": "#000000"
         },
-        "offsetX": "2px",
-        "offsetY": "2px",
-        "blur": "4px",
-        "spread": "0px"
+        "offsetX": {
+          "value": 2,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 2,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 4,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
       },
       "varyingModifiers": [
         "theme"
@@ -6259,10 +7243,22 @@
               "alpha": 0.4,
               "hex": "#000000"
             },
-            "offsetX": "2px",
-            "offsetY": "2px",
-            "blur": "4px",
-            "spread": "0px"
+            "offsetX": {
+              "value": 2,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 4,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
           }
         },
         "contentDarkBrandSecondary": {
@@ -6277,10 +7273,22 @@
               "alpha": 0.4,
               "hex": "#000000"
             },
-            "offsetX": "2px",
-            "offsetY": "2px",
-            "blur": "4px",
-            "spread": "0px"
+            "offsetX": {
+              "value": 2,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 4,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
           }
         },
         "contentDarkBrandSubtle": {
@@ -6295,10 +7303,22 @@
               "alpha": 0.4,
               "hex": "#000000"
             },
-            "offsetX": "2px",
-            "offsetY": "2px",
-            "blur": "4px",
-            "spread": "0px"
+            "offsetX": {
+              "value": 2,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 4,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
           }
         },
         "contentDarkBrandTertiary": {
@@ -6313,10 +7333,22 @@
               "alpha": 0.4,
               "hex": "#000000"
             },
-            "offsetX": "2px",
-            "offsetY": "2px",
-            "blur": "4px",
-            "spread": "0px"
+            "offsetX": {
+              "value": 2,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 4,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
           }
         },
         "contentDarkDefault": {
@@ -6331,10 +7363,22 @@
               "alpha": 0.4,
               "hex": "#000000"
             },
-            "offsetX": "2px",
-            "offsetY": "2px",
-            "blur": "4px",
-            "spread": "0px"
+            "offsetX": {
+              "value": 2,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 4,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
           }
         },
         "darkBrand": {
@@ -6349,10 +7393,22 @@
               "alpha": 0.4,
               "hex": "#000000"
             },
-            "offsetX": "2px",
-            "offsetY": "2px",
-            "blur": "4px",
-            "spread": "0px"
+            "offsetX": {
+              "value": 2,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 4,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
           }
         },
         "darkBrandSecondary": {
@@ -6367,10 +7423,22 @@
               "alpha": 0.4,
               "hex": "#000000"
             },
-            "offsetX": "2px",
-            "offsetY": "2px",
-            "blur": "4px",
-            "spread": "0px"
+            "offsetX": {
+              "value": 2,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 4,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
           }
         },
         "darkBrandSubtle": {
@@ -6385,10 +7453,22 @@
               "alpha": 0.4,
               "hex": "#000000"
             },
-            "offsetX": "2px",
-            "offsetY": "2px",
-            "blur": "4px",
-            "spread": "0px"
+            "offsetX": {
+              "value": 2,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 4,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
           }
         },
         "darkBrandTertiary": {
@@ -6403,10 +7483,22 @@
               "alpha": 0.4,
               "hex": "#000000"
             },
-            "offsetX": "2px",
-            "offsetY": "2px",
-            "blur": "4px",
-            "spread": "0px"
+            "offsetX": {
+              "value": 2,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 4,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
           }
         },
         "darkDefault": {
@@ -6421,10 +7513,22 @@
               "alpha": 0.4,
               "hex": "#000000"
             },
-            "offsetX": "2px",
-            "offsetY": "2px",
-            "blur": "4px",
-            "spread": "0px"
+            "offsetX": {
+              "value": 2,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 4,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
           }
         }
       }
@@ -6432,12 +7536,18 @@
     "effect.stroke.inset": {
       "layer": "semantic",
       "$description": "Inset stroke. Use with outset to create a decorative offset stroke effect (e.g. on cards). Applied at the block-end and inline-end edges.",
-      "$value": "4px"
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
     },
     "effect.stroke.outset": {
       "layer": "semantic",
       "$description": "Outset stroke. Use with inset to create a decorative offset stroke effect (e.g. on cards). Applied at the block-start and inline-start edges.",
-      "$value": "-4px"
+      "$value": {
+        "value": -4,
+        "unit": "px"
+      }
     },
     "effect.filter.image": {
       "layer": "semantic",

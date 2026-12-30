@@ -50,9 +50,9 @@ Test every theme, surface and brand. Add stories to cover component-level gaps, 
 - Button, Link with size lg are the same as size md if 1. appearance text and label visible or 2. appearance outline or solid, and label hidden.
 - Lightswitch with size lg is the same as size md if appearance is outline or solid.
 
-### Version documentation
+### Release documentation
 
-Post first release, serve the latest release at `/`, `main` at `/next/*`, and pinned older releases at `/v0.x/*`. Each release publishes an immutable static archive proxied from the main site via `_redirects`; until then the docs (and bundled Storybook) stay a single rolling tier built from `main`.
+Build `set.monospaced.com` from the latest release instead of `main`, so the docs match what's on npm. Worth doing at 1.0, or once someone else depends on Set. No `next` site or pinned older versions: consumers stay on latest.
 
 ### Stylelint 18 and TypeScript 7
 
@@ -65,8 +65,6 @@ Waiting on upstream.
 
 [Support for DTCG v2025.10](https://github.com/style-dictionary/style-dictionary/issues/1590)
 
-- Revisit bridge-side DTCG `$dimension`/`$duration` normalization once Style Dictionary fully supports nested `{value, unit}` in composite CSS transforms:
-  - remove `normalizeDtcgValueObjects` compatibility shim from `prepare-sd-sources.mjs` when safe
 - Revisit resolver bridge scope once Style Dictionary lands native DTCG resolver support:
   - reduce/remove custom resolver->SD source adaptation where SD can natively consume resolver semantics
   - consider extracting `resolveAllContextPermutations` into a single module-level call shared by `prepare-sd-contexts.mjs` and `prepare-json-output.mjs` — eliminates duplicate resolution and stage drift risk. May be obsolete if SD's native consumption removes the per-stage iteration entirely.

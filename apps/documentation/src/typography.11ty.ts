@@ -20,7 +20,7 @@ interface PageData {
 }
 
 interface TextValue {
-  fontSize?: string;
+  fontSize?: { unit: string; value: number };
   fontWeight?: number;
 }
 
@@ -84,10 +84,8 @@ const getPreviewConfig = (group: string): PreviewConfig | undefined =>
 
 // Responsive tokens scale from a narrow min (base $value) to a wide max
 // (bySize); static tokens have min === max.
-const pxOf = (value: TextValue | undefined): number => {
-  const px = Number.parseFloat(String(value?.fontSize));
-  return Number.isFinite(px) ? px : 0;
-};
+const pxOf = (value: TextValue | undefined): number =>
+  value?.fontSize?.value ?? 0;
 
 const textValue = (
   token: TypographyToken,

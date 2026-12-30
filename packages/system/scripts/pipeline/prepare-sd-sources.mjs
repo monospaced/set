@@ -68,37 +68,6 @@ function deepMerge(target, source) {
 }
 
 /**
- * Converts DTCG `{ value, unit }` objects into SD-friendly scalar strings.
- *
- * Temporary compatibility shim while SD DTCG support is still converging for
- * nested dimension fields inside composite CSS transforms (e.g. typography/shadow):
- * https://github.com/style-dictionary/style-dictionary/issues/1590
- *
- * @param {unknown} node
- * @returns {unknown}
- */
-function normalizeDtcgValueObjects(node) {
-  if (Array.isArray(node)) return node.map(normalizeDtcgValueObjects);
-  if (!isObject(node)) return node;
-
-  if (
-    Object.prototype.hasOwnProperty.call(node, "value") &&
-    Object.prototype.hasOwnProperty.call(node, "unit") &&
-    (typeof node.value === "number" || typeof node.value === "string") &&
-    typeof node.unit === "string"
-  ) {
-    return `${node.value}${node.unit}`;
-  }
-
-  const out = {};
-  for (const [key, value] of Object.entries(node)) {
-    out[key] = normalizeDtcgValueObjects(value);
-  }
-
-  return out;
-}
-
-/**
  * Reads a token leaf string value if present.
  *
  * @param {unknown} node
@@ -500,7 +469,7 @@ async function buildMergedTokenObject(sources, layerConfig) {
 
   appendSemanticShapeDerivatives(merged.shape, merged.primitive?.shape);
 
-  return normalizeDtcgValueObjects(merged);
+  return merged;
 }
 
 /**

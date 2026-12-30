@@ -21,6 +21,8 @@ Each artifact is token-centric with overlay-only context variation:
 
 DTCG-defined fields keep the `$` prefix (`$value`, `$type`, `$description`, `$extensions`); Set-defined fields are bare-named (`layer`, `varyingModifiers`, `byTheme`, `byContext`, …).
 
+Dimensions and durations are `{ "value": 16, "unit": "px" }` objects, on their own and inside composite values such as typography and shadow.
+
 ## Schema
 
 The JSON Schema (draft-2020-12) describes the envelope, per-token shape, and overlay maps. Validate consumer JSON with any draft-2020-12-aware validator (e.g. ajv).
