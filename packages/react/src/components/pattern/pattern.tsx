@@ -17,6 +17,7 @@ export type PatternProps = Omit<SetPatternProps, "children"> & {
 
 export function Pattern(props: PatternProps): ReturnType<typeof reactify> {
   const {
+    animated,
     aspectRatio,
     blockSize,
     children,
@@ -29,6 +30,7 @@ export function Pattern(props: PatternProps): ReturnType<typeof reactify> {
   } = props;
   const hasChildren = children != null && children !== false;
   const node = buildSetPattern({
+    animated,
     aspectRatio,
     blockSize,
     children: hasChildren

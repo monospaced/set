@@ -35,6 +35,7 @@ export default meta;
 
 export const Default = {
   args: {
+    animated: false,
     aspectRatio: undefined,
     blockSize: 0,
     inlineSize: 0,

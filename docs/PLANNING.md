@@ -51,7 +51,6 @@ Consider 80% icon opacity when paired with text.
 - `Status/Meter` (a static value in a known range, using native <meter>)
 - `Status/Progress` (updating)
 - `Control/Segmented` (exclusive choice as joined buttons, with radio semantics)
-- `Status/Skeleton` (resolve to loaded)
 - `Status/Toast` (dismissible, timer)
 - `Structure/Accordion` (JS for exclusive)
 - `Structure/Breadcrumb` (JS responsive)

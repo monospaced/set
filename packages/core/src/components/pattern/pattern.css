@@ -3,6 +3,12 @@
     --set-pattern-block-size-base: var(--set-shape-tile-block-size);
     --set-pattern-image: var(--set-shape-tile-image);
     --set-pattern-size: calc(var(--set-pattern-block-size-base) / 25);
+    --set-pattern-cell: calc(var(--set-pattern-size) / 2);
+    --set-pattern-hole: conic-gradient(
+      from 270deg at var(--set-pattern-cell) calc(var(--set-pattern-cell) * 2),
+      transparent 25%,
+      canvastext 0
+    );
     --set-pattern-block-size: initial;
     --set-pattern-inline-size: initial;
     --set-pattern-tone: var(--set-color-background-subtle);
@@ -118,11 +124,162 @@
     }
 
     &[data-variant="tileLight"] {
+      --set-pattern-cell: calc(var(--set-pattern-size) / 4);
       --set-pattern-image: var(--set-shape-tile-light-image);
     }
 
     &[data-variant="tileDark"] {
+      --set-pattern-cell: calc(var(--set-pattern-size) / 4);
       --set-pattern-image: var(--set-shape-tile-dark-image);
+    }
+
+    /*
+     * Four sparse grids of one-cell holes, each a different size so that
+     * together they look scattered. They jump in whole cells, one grid per
+     * tick.
+     */
+    &[data-animated]::before {
+      --set-pattern-scatter-duration: calc(var(--set-motion-frame-tick) * 20);
+
+      animation:
+        set-pattern-scatter-1 var(--set-pattern-scatter-duration)
+          calc(var(--set-motion-frame-tick) * 0) step-end infinite,
+        set-pattern-scatter-2 var(--set-pattern-scatter-duration)
+          calc(var(--set-motion-frame-tick) * -1) step-end infinite,
+        set-pattern-scatter-3 var(--set-pattern-scatter-duration)
+          calc(var(--set-motion-frame-tick) * -2) step-end infinite,
+        set-pattern-scatter-4 var(--set-pattern-scatter-duration)
+          calc(var(--set-motion-frame-tick) * -3) step-end infinite;
+      mask-composite: intersect;
+      mask-image:
+        var(--set-pattern-image), var(--set-pattern-hole),
+        var(--set-pattern-hole), var(--set-pattern-hole),
+        var(--set-pattern-hole);
+      mask-position:
+        0 0,
+        calc(var(--set-pattern-cell) * 3 * var(--set-pattern-scatter-1))
+          calc(var(--set-pattern-cell) * 2 * var(--set-pattern-scatter-1)),
+        calc(var(--set-pattern-cell) * 2 * var(--set-pattern-scatter-2))
+          calc(var(--set-pattern-cell) * 6 * var(--set-pattern-scatter-2)),
+        calc(var(--set-pattern-cell) * 4 * var(--set-pattern-scatter-3))
+          calc(var(--set-pattern-cell) * 2 * var(--set-pattern-scatter-3)),
+        calc(var(--set-pattern-cell) * var(--set-pattern-scatter-4))
+          calc(var(--set-pattern-cell) * 4 * var(--set-pattern-scatter-4));
+      mask-size:
+        var(--set-pattern-size),
+        calc(var(--set-pattern-cell) * 7) calc(var(--set-pattern-cell) * 6),
+        calc(var(--set-pattern-cell) * 5) calc(var(--set-pattern-cell) * 8),
+        calc(var(--set-pattern-cell) * 9) calc(var(--set-pattern-cell) * 8),
+        calc(var(--set-pattern-cell) * 6) calc(var(--set-pattern-cell) * 10);
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: set-pattern-fade var(--set-motion-duration-3000)
+          var(--set-motion-easing-ease-in-out) infinite;
+        mask: var(--set-pattern-image) 0 0 / var(--set-pattern-size) repeat;
+      }
+    }
+
+    &[data-animated]:where(
+        [data-set-motion="off"],
+        [data-set-motion="off"] *
+      )::before {
+      animation: set-pattern-fade var(--set-motion-duration-3000)
+        var(--set-motion-easing-ease-in-out) infinite;
+      mask: var(--set-pattern-image) 0 0 / var(--set-pattern-size) repeat;
+    }
+  }
+
+  @keyframes set-pattern-scatter-1 {
+    0% {
+      --set-pattern-scatter-1: 0;
+    }
+
+    20% {
+      --set-pattern-scatter-1: 1;
+    }
+
+    40% {
+      --set-pattern-scatter-1: 2;
+    }
+
+    60% {
+      --set-pattern-scatter-1: 3;
+    }
+
+    80% {
+      --set-pattern-scatter-1: 4;
+    }
+  }
+
+  @keyframes set-pattern-scatter-2 {
+    0% {
+      --set-pattern-scatter-2: 0;
+    }
+
+    20% {
+      --set-pattern-scatter-2: 1;
+    }
+
+    40% {
+      --set-pattern-scatter-2: 2;
+    }
+
+    60% {
+      --set-pattern-scatter-2: 3;
+    }
+
+    80% {
+      --set-pattern-scatter-2: 4;
+    }
+  }
+
+  @keyframes set-pattern-scatter-3 {
+    0% {
+      --set-pattern-scatter-3: 0;
+    }
+
+    20% {
+      --set-pattern-scatter-3: 1;
+    }
+
+    40% {
+      --set-pattern-scatter-3: 2;
+    }
+
+    60% {
+      --set-pattern-scatter-3: 3;
+    }
+
+    80% {
+      --set-pattern-scatter-3: 4;
+    }
+  }
+
+  @keyframes set-pattern-scatter-4 {
+    0% {
+      --set-pattern-scatter-4: 0;
+    }
+
+    20% {
+      --set-pattern-scatter-4: 1;
+    }
+
+    40% {
+      --set-pattern-scatter-4: 2;
+    }
+
+    60% {
+      --set-pattern-scatter-4: 3;
+    }
+
+    80% {
+      --set-pattern-scatter-4: 4;
+    }
+  }
+
+  @keyframes set-pattern-fade {
+    50% {
+      opacity: var(--set-effect-opacity-demoted);
     }
   }
 }

@@ -16,6 +16,8 @@ export type SetPatternTone =
 export type SetPatternVariant = "tile" | "tileLight" | "tileDark";
 
 export interface SetPatternProps {
+  /** Animates the pattern. @default false */
+  animated?: boolean;
   /** Aspect ratio applied to the box. */
   aspectRatio?: SetAspectRatio;
   /** Block size in pixels. */
@@ -41,6 +43,7 @@ export interface SetPatternProps {
  * @returns IR node for a pattern container.
  */
 export function buildSetPattern({
+  animated,
   aspectRatio,
   blockSize,
   cell = "md",
@@ -65,6 +68,7 @@ export function buildSetPattern({
     tag: "div",
     attrs: {
       class: "set-pattern",
+      "data-animated": Boolean(animated),
       "data-aspect-ratio": aspectRatio,
       "data-block-size": blockSize ? "" : undefined,
       "data-inline-size": inlineSize ? "" : undefined,
@@ -97,6 +101,11 @@ export const SET_PATTERN_SPEC: SetComponentSpec = {
   output: { element: "div", class: "set-pattern" },
   content: { kind: "html", prop: "children" },
   props: {
+    animated: {
+      default: false,
+      description: "Animates the pattern.",
+      type: { kind: "boolean" },
+    },
     aspectRatio: {
       description:
         "Aspect ratio of the box. Applies to any axis without an explicit size.",
@@ -155,6 +164,11 @@ export const SET_PATTERN_SPEC: SetComponentSpec = {
   events: {},
   rules: {
     attributes: [
+      {
+        target: { on: "host" },
+        attribute: "data-animated",
+        condition: { kind: "when-truthy", prop: "animated" },
+      },
       {
         target: { on: "host" },
         attribute: "data-aspect-ratio",

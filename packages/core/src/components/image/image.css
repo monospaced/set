@@ -20,6 +20,24 @@
       inline-size: 100%;
     }
 
+    /* Drawn as Pattern's default tile. */
+    &[data-placeholder] {
+      isolation: isolate;
+      position: relative;
+
+      &::before {
+        background-color: var(--set-color-background-subtle);
+        content: "";
+        inset: 0;
+        mask-image: var(--set-shape-tile-image);
+        mask-repeat: repeat;
+        mask-size: calc(var(--set-shape-tile-block-size) / 25);
+        pointer-events: none;
+        position: absolute;
+        z-index: -1;
+      }
+    }
+
     &[data-adaptive] {
       [data-scheme="light"] {
         display: var(--set-effect-display-scheme-light, block);
