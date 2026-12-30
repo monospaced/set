@@ -398,7 +398,7 @@ export function mergeScope(defaultScope, overrideScope) {
  * }} options
  * @returns {Promise<string[]>}
  */
-export async function resolveContextSources({
+async function resolveContextSources({
   cwd,
   resolverPath,
   tmpDir,
@@ -445,13 +445,7 @@ export async function resolveContextSources({
  * }} options
  * @returns {Promise<unknown>}
  */
-export async function buildMergedDoc({
-  cwd,
-  resolverPath,
-  tmpDir,
-  id,
-  sources,
-}) {
+async function buildMergedDoc({ cwd, resolverPath, tmpDir, id, sources }) {
   const sourcesPath = path.join(tmpDir, `${id}.merge.sources.json`);
   const tokensPath = path.join(tmpDir, `${id}.merge.tokens.json`);
 
@@ -476,4 +470,131 @@ export async function buildMergedDoc({
   );
 
   return readJson(tokensPath);
+}
+
+/**
+ * Computes the cartesian product of modifier-context tuples.
+ *
+ * @param {Array<Array<Record<string, string>>>} groups
+ * @returns {Array<Record<string, string>>}
+ */
+function cartesianProduct(groups) {
+  return groups.reduce(
+    (acc, group) =>
+      acc.flatMap((combo) => group.map((value) => ({ ...combo, ...value }))),
+    [{}],
+  );
+}
+
+/**
+ * Enumerates the relevant context tuples to resolve.
+ *
+ * Base axes (no scope) cartesian-multiply normally. State axes (with scope)
+ * only emit non-default values where the scope predicate matches.
+ *
+ * @param {string[]} modifierOrder
+ * @param {Record<string, unknown>} modifiers
+ * @param {Record<string, unknown>} modifierBuildDefs
+ * @returns {Array<Record<string, string>>}
+ */
+function enumerateContexts(modifierOrder, modifiers, modifierBuildDefs) {
+  const baseAxes = [];
+  const stateAxes = [];
+
+  for (const name of modifierOrder) {
+    const modifierDef = modifierBuildDefs?.[name] ?? {};
+
+    if (isObject(modifierDef.scope)) stateAxes.push(name);
+    else baseAxes.push(name);
+  }
+
+  const baseGroups = baseAxes.map((axisName) => {
+    const contexts = Object.keys(modifiers[axisName]?.contexts ?? {});
+
+    if (contexts.length === 0) {
+      throw new Error(`Modifier "${axisName}" has no contexts.`);
+    }
+
+    return contexts.map((ctx) => ({ [axisName]: ctx }));
+  });
+
+  const baseCombos = cartesianProduct(baseGroups);
+  const out = [];
+
+  for (const baseCombo of baseCombos) {
+    out.push(buildBaseContext(modifierOrder, modifiers, baseCombo));
+
+    for (const stateAxis of stateAxes) {
+      const stateModifier = modifiers[stateAxis];
+      const stateContexts = Object.keys(stateModifier?.contexts ?? {});
+      const defaultState = stateModifier?.default ?? stateContexts[0];
+      const stateModifierDef = modifierBuildDefs?.[stateAxis] ?? {};
+
+      if (!matchesScope(baseCombo, stateModifierDef.scope)) continue;
+
+      for (const stateContext of stateContexts) {
+        if (stateContext === defaultState) continue;
+
+        out.push(
+          buildBaseContext(modifierOrder, modifiers, {
+            ...baseCombo,
+            [stateAxis]: stateContext,
+          }),
+        );
+      }
+    }
+  }
+
+  return out;
+}
+
+/**
+ * Resolves every relevant context permutation of a resolver once.
+ *
+ * The CSS and JSON stages both read this result, so they can't drift apart.
+ *
+ * @param {{ cwd: string, resolverPath: string, tmpDir: string }} options
+ * @returns {Promise<Record<string, unknown>>} Alias-resolved token trees keyed
+ *   by context ID, default context first.
+ */
+export async function resolveAllContextPermutations({
+  cwd,
+  resolverPath,
+  tmpDir,
+}) {
+  const resolverDoc = await readJson(resolverPath);
+  const modifierOrder = getResolutionModifierNames(resolverDoc);
+  const modifiers = resolverDoc?.modifiers ?? {};
+  const modifierBuildDefs =
+    resolverDoc?.$defs?.build?.targets?.css?.modifiers ?? {};
+  const contexts = [
+    buildBaseContext(modifierOrder, modifiers),
+    ...enumerateContexts(modifierOrder, modifiers, modifierBuildDefs),
+  ];
+  const resolvedById = {};
+
+  for (const ctx of contexts) {
+    const id = contextId(ctx, modifierOrder);
+
+    if (Object.hasOwn(resolvedById, id)) continue;
+
+    const sources = await resolveContextSources({
+      cwd,
+      resolverPath,
+      tmpDir,
+      ctx,
+      modifierOrder,
+    });
+    const fullDoc = await buildMergedDoc({
+      cwd,
+      resolverPath,
+      tmpDir,
+      id,
+      sources,
+    });
+
+    resolvedById[id] = resolveAliasValues(fullDoc, fullDoc);
+  }
+
+  return resolvedById;
 }

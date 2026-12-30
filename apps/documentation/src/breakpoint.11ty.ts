@@ -16,7 +16,7 @@ interface PageData {
 
 interface BreakpointToken {
   $description?: string;
-  $value?: string;
+  $value?: { unit: string; value: number };
   layer?: string;
 }
 
@@ -33,7 +33,7 @@ const breakpointTokens = Object.entries(baseTokens.tokens)
   .map(([name, token]) => ({
     cssVariable: tokenNameToCssVariable(name),
     description: token.$description ?? "",
-    px: Number.parseFloat(String(token.$value)) || 0,
+    px: token.$value?.value ?? 0,
   }))
   .sort((a, b) => a.px - b.px);
 

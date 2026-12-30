@@ -242,6 +242,7 @@ async function validateResolverFile(filePath, errors) {
 function ensureNoResolverSelectionErrors(resolverFiles, errors) {
   for (const resolverPath of resolverFiles) {
     const base = path.basename(resolverPath, ".resolver.json");
+    const outResolved = path.join(TMP_VALIDATE_DIR, `${base}.resolved.json`);
     const outTokens = path.join(TMP_VALIDATE_DIR, `${base}.contexts.json`);
     const outManifest = path.join(
       TMP_VALIDATE_DIR,
@@ -250,9 +251,18 @@ function ensureNoResolverSelectionErrors(resolverFiles, errors) {
 
     try {
       run("node", [
+        "scripts/pipeline/resolve-contexts.mjs",
+        "--resolver",
+        rel(resolverPath),
+        "--out",
+        rel(outResolved),
+      ]);
+      run("node", [
         "scripts/pipeline/prepare-sd-contexts.mjs",
         "--resolver",
         rel(resolverPath),
+        "--resolved",
+        rel(outResolved),
         "--out-tokens",
         rel(outTokens),
         "--out-manifest",
