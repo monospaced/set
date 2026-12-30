@@ -115,6 +115,14 @@
       aspect-ratio: 21 / 9;
     }
 
+    &[data-aspect-ratio="3:1"] {
+      aspect-ratio: 3 / 1;
+    }
+
+    &[data-aspect-ratio="4:1"] {
+      aspect-ratio: 4 / 1;
+    }
+
     &[data-level="0"],
     .band[data-level="0"] {
       --set-dither-image: var(--set-shape-dither-0-image);

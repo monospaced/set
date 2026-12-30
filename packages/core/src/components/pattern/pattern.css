@@ -123,6 +123,14 @@
       aspect-ratio: 21 / 9;
     }
 
+    &[data-aspect-ratio="3:1"] {
+      aspect-ratio: 3 / 1;
+    }
+
+    &[data-aspect-ratio="4:1"] {
+      aspect-ratio: 4 / 1;
+    }
+
     &[data-variant="tileLight"] {
       --set-pattern-cell: calc(var(--set-pattern-size) / 4);
       --set-pattern-image: var(--set-shape-tile-light-image);

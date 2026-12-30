@@ -662,7 +662,7 @@ export const SET_IMAGE_SPEC: SetComponentSpec = {
       ignoredWhen: '`fit` is not `"cover"`, or `height` is set',
       type: {
         kind: "enum",
-        values: ["1:1", "4:5", "3:2", "16:9", "21:9"],
+        values: ["1:1", "4:5", "3:2", "16:9", "21:9", "3:1", "4:1"],
       },
     },
     fit: {

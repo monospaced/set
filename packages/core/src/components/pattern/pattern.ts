@@ -109,7 +109,10 @@ export const SET_PATTERN_SPEC: SetComponentSpec = {
     aspectRatio: {
       description:
         "Aspect ratio of the box. Applies to any axis without an explicit size.",
-      type: { kind: "enum", values: ["1:1", "4:5", "3:2", "16:9", "21:9"] },
+      type: {
+        kind: "enum",
+        values: ["1:1", "4:5", "3:2", "16:9", "21:9", "3:1", "4:1"],
+      },
     },
     blockSize: {
       description:
