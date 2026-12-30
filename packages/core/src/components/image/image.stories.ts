@@ -43,6 +43,7 @@ export const Default = {
     shadow: false,
     alt: "",
     lazy: false,
+    placeholder: false,
     priority: false,
     src: "https://res.cloudinary.com/monospaced/image/upload/v1789385882/2018-04-20_15.28.26--cyan--640--mid.png",
     srcSet: [
@@ -54,6 +55,18 @@ export const Default = {
     // foreign to SET's rem scale), capped at the 40rem display width.
     sizes: "min(100vw - 82px, 40rem)",
     sources: undefined,
+  } satisfies SetImageProps,
+  render: (args: SetImageProps) => renderSetImage(args),
+};
+
+export const Placeholder = {
+  args: {
+    alt: "",
+    height: 480,
+    placeholder: true,
+    // An empty image, so the placeholder stays in view.
+    src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='480'/%3E",
+    width: 640,
   } satisfies SetImageProps,
   render: (args: SetImageProps) => renderSetImage(args),
 };

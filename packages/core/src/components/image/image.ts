@@ -72,6 +72,8 @@ export interface SetImageProps {
   lazy?: boolean;
   /** Intro overlay that plays once, then reveals `src`. */
   leadSrc?: string;
+  /** Shows a pattern until the image loads. @default false */
+  placeholder?: boolean;
   /** Marks the image as high priority for fetch. @default false */
   priority?: boolean;
   /** Focal gravity for the cover crop. @default "C" */
@@ -108,6 +110,7 @@ export function buildSetImage({
   id,
   lazy,
   leadSrc,
+  placeholder,
   priority,
   radius,
   shadow,
@@ -484,6 +487,7 @@ export function buildSetImage({
       "data-aspect-ratio": cover && !height ? aspectRatio : undefined,
       "data-fluid": fit === "fluid",
       "data-gravity": cover && gravity !== "C" ? gravity : undefined,
+      "data-placeholder": Boolean(placeholder),
       "data-shadow": Boolean(shadow),
       "data-object-fit": cover ? "cover" : undefined,
       "data-radius": Boolean(radius),
@@ -686,6 +690,13 @@ export const SET_IMAGE_SPEC: SetComponentSpec = {
       description: "Defers loading until the image is near the viewport.",
       type: { kind: "boolean" },
     },
+    placeholder: {
+      default: false,
+      description:
+        "Shows a pattern in the image's place until it loads. For opaque images only.",
+      ignoredWhen: '`fit` is not `"cover"` and `width` or `height` is not set',
+      type: { kind: "boolean" },
+    },
     priority: {
       default: false,
       description:
@@ -788,6 +799,11 @@ export const SET_IMAGE_SPEC: SetComponentSpec = {
         attribute: "data-object-fit",
         condition: { kind: "when-equals", prop: "fit", to: "cover" },
         value: { kind: "literal", text: "cover" },
+      },
+      {
+        target: { on: "host" },
+        attribute: "data-placeholder",
+        condition: { kind: "when-truthy", prop: "placeholder" },
       },
       {
         target: { on: "host" },

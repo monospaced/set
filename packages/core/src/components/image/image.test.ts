@@ -49,6 +49,7 @@ describe("renderSetImage", () => {
       renderSetImage({
         fit: "cover",
         gravity: "W",
+        placeholder: true,
         radius: true,
         shadow: true,
         src: "/image.jpg",
@@ -58,6 +59,7 @@ describe("renderSetImage", () => {
 
     expect(enabledWrapper.getAttribute("data-object-fit")).toBe("cover");
     expect(enabledWrapper.getAttribute("data-gravity")).toBe("W");
+    expect(enabledWrapper.hasAttribute("data-placeholder")).toBe(true);
     expect(enabledWrapper.hasAttribute("data-radius")).toBe(true);
     expect(enabledWrapper.hasAttribute("data-shadow")).toBe(true);
 
@@ -66,6 +68,7 @@ describe("renderSetImage", () => {
 
     expect(defaultWrapper.hasAttribute("data-object-fit")).toBe(false);
     expect(defaultWrapper.hasAttribute("data-gravity")).toBe(false);
+    expect(defaultWrapper.hasAttribute("data-placeholder")).toBe(false);
     expect(defaultWrapper.hasAttribute("data-radius")).toBe(false);
     expect(defaultWrapper.hasAttribute("data-shadow")).toBe(false);
   });
