@@ -42,15 +42,13 @@ describe("renderSetPattern", () => {
   });
 
   it("emits data-activity only when provided", () => {
-    for (const activity of ["idle", "busy"] as const) {
-      const root = mountPattern(renderSetPattern({ activity }));
-      const pattern = root.querySelector(".set-pattern") as HTMLElement;
+    const busyRoot = mountPattern(renderSetPattern({ activity: "busy" }));
+    const busy = busyRoot.querySelector(".set-pattern") as HTMLElement;
 
-      expect(pattern.getAttribute("data-activity")).toBe(activity);
-    }
+    expect(busy.getAttribute("data-activity")).toBe("busy");
 
-    const root = mountPattern(renderSetPattern());
-    const pattern = root.querySelector(".set-pattern") as HTMLElement;
+    const defaultRoot = mountPattern(renderSetPattern());
+    const pattern = defaultRoot.querySelector(".set-pattern") as HTMLElement;
 
     expect(pattern.hasAttribute("data-activity")).toBe(false);
   });

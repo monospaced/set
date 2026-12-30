@@ -3,7 +3,7 @@ import { normalizeOptionalHtmlId } from "../../helpers/string.js";
 import type { SetComponentSpec } from "../../spec.js";
 import type { SetAspectRatio } from "../../types.js";
 
-export type SetPatternActivity = "idle" | "busy";
+export type SetPatternActivity = "busy";
 export type SetPatternCell = "xs" | "sm" | "md" | "lg" | "xl";
 export type SetPatternTone =
   | "default"
@@ -104,8 +104,8 @@ export const SET_PATTERN_SPEC: SetComponentSpec = {
   props: {
     activity: {
       description:
-        "Sets the activity state. `busy` animates the pattern, for content that is being generated. Announcing it is the consumer's responsibility.",
-      type: { kind: "enum", values: ["idle", "busy"] },
+        "`busy` animates the pattern, for content that is being generated. Announcing it is the consumer's responsibility.",
+      type: { kind: "enum", values: ["busy"] },
     },
     aspectRatio: {
       description:
