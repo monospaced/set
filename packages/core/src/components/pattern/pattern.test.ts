@@ -41,16 +41,16 @@ describe("renderSetPattern", () => {
     expect(pattern.getAttribute("data-variant")).toBe("tileLight");
   });
 
-  it("emits data-activity only when provided", () => {
-    const busyRoot = mountPattern(renderSetPattern({ activity: "busy" }));
-    const busy = busyRoot.querySelector(".set-pattern") as HTMLElement;
+  it("emits data-animated only when enabled", () => {
+    const animatedRoot = mountPattern(renderSetPattern({ animated: true }));
+    const animated = animatedRoot.querySelector(".set-pattern") as HTMLElement;
 
-    expect(busy.getAttribute("data-activity")).toBe("busy");
+    expect(animated.hasAttribute("data-animated")).toBe(true);
 
     const defaultRoot = mountPattern(renderSetPattern());
     const pattern = defaultRoot.querySelector(".set-pattern") as HTMLElement;
 
-    expect(pattern.hasAttribute("data-activity")).toBe(false);
+    expect(pattern.hasAttribute("data-animated")).toBe(false);
   });
 
   it("emits the subtle tone value", () => {

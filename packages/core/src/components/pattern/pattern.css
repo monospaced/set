@@ -138,7 +138,7 @@
      * together they look scattered. They jump in whole cells, one grid per
      * tick.
      */
-    &[data-activity="busy"]::before {
+    &[data-animated]::before {
       --set-pattern-scatter-duration: calc(var(--set-motion-frame-tick) * 20);
 
       animation:
@@ -179,7 +179,7 @@
       }
     }
 
-    &[data-activity="busy"]:where(
+    &[data-animated]:where(
         [data-set-motion="off"],
         [data-set-motion="off"] *
       )::before {

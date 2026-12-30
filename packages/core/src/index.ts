@@ -318,7 +318,6 @@ export {
   buildSetPattern,
   renderSetPattern,
   SET_PATTERN_SPEC,
-  type SetPatternActivity,
   type SetPatternCell,
   type SetPatternProps,
   type SetPatternTone,

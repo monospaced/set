@@ -3,7 +3,6 @@ import { normalizeOptionalHtmlId } from "../../helpers/string.js";
 import type { SetComponentSpec } from "../../spec.js";
 import type { SetAspectRatio } from "../../types.js";
 
-export type SetPatternActivity = "busy";
 export type SetPatternCell = "xs" | "sm" | "md" | "lg" | "xl";
 export type SetPatternTone =
   | "default"
@@ -17,8 +16,8 @@ export type SetPatternTone =
 export type SetPatternVariant = "tile" | "tileLight" | "tileDark";
 
 export interface SetPatternProps {
-  /** Activity state. */
-  activity?: SetPatternActivity;
+  /** Animates the pattern. @default false */
+  animated?: boolean;
   /** Aspect ratio applied to the box. */
   aspectRatio?: SetAspectRatio;
   /** Block size in pixels. */
@@ -44,7 +43,7 @@ export interface SetPatternProps {
  * @returns IR node for a pattern container.
  */
 export function buildSetPattern({
-  activity,
+  animated,
   aspectRatio,
   blockSize,
   cell = "md",
@@ -69,7 +68,7 @@ export function buildSetPattern({
     tag: "div",
     attrs: {
       class: "set-pattern",
-      "data-activity": activity || undefined,
+      "data-animated": Boolean(animated),
       "data-aspect-ratio": aspectRatio,
       "data-block-size": blockSize ? "" : undefined,
       "data-inline-size": inlineSize ? "" : undefined,
@@ -102,10 +101,11 @@ export const SET_PATTERN_SPEC: SetComponentSpec = {
   output: { element: "div", class: "set-pattern" },
   content: { kind: "html", prop: "children" },
   props: {
-    activity: {
+    animated: {
+      default: false,
       description:
-        "`busy` animates the pattern, for content that is being generated. Announcing it is the consumer's responsibility.",
-      type: { kind: "enum", values: ["busy"] },
+        "Animates the pattern, for example while content is being generated. Not announced to assistive tech, so pair it with a text status.",
+      type: { kind: "boolean" },
     },
     aspectRatio: {
       description:
@@ -167,9 +167,8 @@ export const SET_PATTERN_SPEC: SetComponentSpec = {
     attributes: [
       {
         target: { on: "host" },
-        attribute: "data-activity",
-        condition: { kind: "when-provided", prop: "activity" },
-        value: { kind: "prop", prop: "activity" },
+        attribute: "data-animated",
+        condition: { kind: "when-truthy", prop: "animated" },
       },
       {
         target: { on: "host" },
