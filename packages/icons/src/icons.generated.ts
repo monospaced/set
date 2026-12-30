@@ -19,6 +19,7 @@ export const ICON_NAMES = [
   "arrow-right",
   "arrow-up",
   "arrow-up-down-1",
+  "attach",
   "check",
   "check-circle",
   "chevron-down",
@@ -28,6 +29,7 @@ export const ICON_NAMES = [
   "close",
   "copy",
   "download",
+  "ellipsis",
   "enter",
   "error-circle",
   "error-triangle",
@@ -49,8 +51,11 @@ export const ICON_NAMES = [
   "search",
   "setting-1",
   "sticky-note",
+  "stop",
   "sunny",
   "swap",
+  "thumb-down",
+  "thumb-up",
   "user-1",
   "view-list",
 ] as const;
@@ -158,6 +163,21 @@ export const ICON_NODES: Record<IconName, IconNode[]> = {
           tag: "path",
           attrs: {
             d: "M7.5 6.25V18.5M13 15.5L16.5 19L20 15.5M16.5 17.75V5.50001M11 8.5L7.5 5L4 8.5",
+            "stroke-linecap": "square",
+          },
+        },
+      ],
+    },
+  ],
+  attach: [
+    {
+      tag: "g",
+      attrs: {},
+      children: [
+        {
+          tag: "path",
+          attrs: {
+            d: "M20.5062 12.3131L12.728 20.0913C10.3848 22.4344 6.58586 22.4344 4.24271 20.0913C1.89957 17.7481 1.89956 13.9491 4.24271 11.606L12.0209 3.82782C13.583 2.26573 16.1156 2.26573 17.6777 3.82782C19.2398 5.38992 19.2398 7.92258 17.6777 9.48468L9.89957 17.2628C9.11852 18.0439 7.85219 18.0439 7.07114 17.2628C6.29009 16.4818 6.29009 15.2155 7.07114 14.4344L14.1422 7.36336",
             "stroke-linecap": "square",
           },
         },
@@ -325,6 +345,41 @@ export const ICON_NODES: Record<IconName, IconNode[]> = {
             d: "M20.5 15V20H3.5V15",
             "stroke-linecap": "square",
           },
+        },
+      ],
+    },
+  ],
+  ellipsis: [
+    {
+      tag: "g",
+      attrs: {},
+      children: [
+        {
+          tag: "g",
+          attrs: {},
+          children: [
+            {
+              tag: "path",
+              attrs: {
+                d: "M4 11.5H5V12.5H4V11.5Z",
+                "stroke-linecap": "square",
+              },
+            },
+            {
+              tag: "path",
+              attrs: {
+                d: "M11.5 11.5H12.5V12.5H11.5V11.5Z",
+                "stroke-linecap": "square",
+              },
+            },
+            {
+              tag: "path",
+              attrs: {
+                d: "M19 11.5H20V12.5H19V11.5Z",
+                "stroke-linecap": "square",
+              },
+            },
+          ],
         },
       ],
     },
@@ -739,6 +794,15 @@ export const ICON_NODES: Record<IconName, IconNode[]> = {
       ],
     },
   ],
+  stop: [
+    {
+      tag: "path",
+      attrs: {
+        fill: "currentColor",
+        d: "M8 8H16V16H8V8Z",
+      },
+    },
+  ],
   sunny: [
     {
       tag: "g",
@@ -769,6 +833,36 @@ export const ICON_NODES: Record<IconName, IconNode[]> = {
           tag: "path",
           attrs: {
             d: "M21 14.5H4L9 19.5M3 9.5L20 9.5L15 4.5",
+            "stroke-linecap": "square",
+          },
+        },
+      ],
+    },
+  ],
+  "thumb-down": [
+    {
+      tag: "g",
+      attrs: {},
+      children: [
+        {
+          tag: "path",
+          attrs: {
+            d: "M3 3V13M8 13V3H19.1529C19.6417 3 20.0589 3.35341 20.1393 3.8356L21.8059 13.8356C21.9075 14.4451 21.4375 15 20.8195 15H14.5V18.4586C14.5 19.9251 13.4398 21.1767 11.9932 21.4178L11.5 21.5L8 13Z",
+            "stroke-linecap": "square",
+          },
+        },
+      ],
+    },
+  ],
+  "thumb-up": [
+    {
+      tag: "g",
+      attrs: {},
+      children: [
+        {
+          tag: "path",
+          attrs: {
+            d: "M3 21V11M8 11V21H19.1529C19.6417 21 20.0589 20.6466 20.1393 20.1644L21.8059 10.1644C21.9075 9.55487 21.4375 9 20.8195 9H14.5V5.54138C14.5 4.07486 13.4398 2.82329 11.9932 2.5822L11.5 2.5L8 11Z",
             "stroke-linecap": "square",
           },
         },

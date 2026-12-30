@@ -50,6 +50,7 @@ Consider 80% icon opacity when paired with text.
 - `Control/Tag` (delete, remove, select)
 - `Status/Meter` (a static value in a known range, using native <meter>)
 - `Status/Progress` (updating)
+- `Status/Tasks` (agent to-do list: pending, active, done, failed; a11y status text; trailing detail, e.g. elapsed time)
 - `Control/Segmented` (exclusive choice as joined buttons, with radio semantics)
 - `Status/Toast` (dismissible, timer)
 - `Structure/Accordion` (JS for exclusive)
