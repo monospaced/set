@@ -10,8 +10,12 @@ This project uses DTCG resolver files as the source of truth, plus a small adapt
   - validation entrypoint used by `pnpm run system:validate`
 - `packages/system/scripts/verify.mjs`
   - verification entrypoint used by `pnpm run system:verify`
+- `packages/system/scripts/pipeline/resolve-contexts.mjs`
+  - resolves every context permutation once, for the CSS and JSON stages to share
 - `packages/system/scripts/pipeline/prepare-sd-contexts.mjs`
-  - resolver context preparation + CSS manifest generation
+  - CSS context overlays + CSS manifest generation
+- `packages/system/scripts/pipeline/prepare-json-output.mjs`
+  - consumer JSON published by `@monospaced/set-tokens`
 - `packages/system/scripts/pipeline/prepare-sd-sources.mjs`
   - source merge/normalization for Style Dictionary input
 - `packages/system/scripts/pipeline/resolve-token-sources.mjs`

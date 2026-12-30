@@ -33,6 +33,7 @@ function normalizePath(...parts) {
  *  resolver: string,
  *  out: string,
  *  outPrivate: string,
+ *  resolved: string,
  *  contexts: string,
  *  manifest: string
  * }}
@@ -62,6 +63,7 @@ function buildTargetConfigFromResolver(resolverPath, resolverDoc) {
       "css",
       `${fileBase}.primitives.css`,
     ),
+    resolved: normalizePath("build", "sd", `${fileBase}.resolved.json`),
     contexts: normalizePath("build", "sd", `${fileBase}.contexts.json`),
     manifest: normalizePath("build", "sd", `${fileBase}.css-manifest.json`),
     // JSON is published by the sibling `@monospaced/set-tokens` package;
@@ -81,6 +83,7 @@ function buildTargetConfigFromResolver(resolverPath, resolverDoc) {
  *  resolver: string,
  *  out: string,
  *  outPrivate: string,
+ *  resolved: string,
  *  contexts: string,
  *  manifest: string
  * }>>}
@@ -146,9 +149,19 @@ async function main() {
 
   for (const cfg of buildTargets) {
     run("node", [
+      "scripts/pipeline/resolve-contexts.mjs",
+      "--resolver",
+      cfg.resolver,
+      "--out",
+      cfg.resolved,
+    ]);
+
+    run("node", [
       "scripts/pipeline/prepare-sd-contexts.mjs",
       "--resolver",
       cfg.resolver,
+      "--resolved",
+      cfg.resolved,
       "--out-tokens",
       cfg.contexts,
       "--out-manifest",
@@ -179,6 +192,8 @@ async function main() {
       "scripts/pipeline/prepare-json-output.mjs",
       "--resolver",
       cfg.resolver,
+      "--resolved",
+      cfg.resolved,
       "--out",
       cfg.json,
     ]);

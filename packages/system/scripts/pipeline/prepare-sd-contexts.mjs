@@ -7,7 +7,6 @@ import { deepEqual, isObject, isTokenObject } from "./helpers/json.mjs";
 import {
   buildBaseContext,
   buildDefaultScopeForModifier,
-  buildMergedDoc,
   contextId,
   getAxisDefault,
   getByDottedPathOrUndefined,
@@ -17,14 +16,12 @@ import {
   mergeScope,
   readJson,
   resolveAliasOrLiteral,
-  resolveAliasValues,
-  resolveContextSources,
 } from "./resolve-context-tree.mjs";
 
 /**
  * Pipeline stage that prepares resolved context overlays and CSS block manifests.
  *
- * This script resolves token sources for each context, computes emitted deltas
+ * This script reads the resolved context permutations, computes emitted deltas
  * against configured base contexts, and writes:
  * - context token overlays for Style Dictionary input
  * - CSS block metadata (selectors/media/order) for formatter output
@@ -45,17 +42,19 @@ function parseArgs(argv) {
     const arg = argv[i];
 
     if (arg === "--resolver") args.resolver = argv[i + 1];
+    if (arg === "--resolved") args.resolved = argv[i + 1];
     if (arg === "--out-tokens") args.outTokens = argv[i + 1];
     if (arg === "--out-manifest") args.outManifest = argv[i + 1];
   }
 
   if (
     typeof args.resolver !== "string" ||
+    typeof args.resolved !== "string" ||
     typeof args.outTokens !== "string" ||
     typeof args.outManifest !== "string"
   ) {
     throw new Error(
-      "Usage: node scripts/pipeline/prepare-sd-contexts.mjs --resolver <resolver.json> --out-tokens <contexts.json> --out-manifest <manifest.json>",
+      "Usage: node scripts/pipeline/prepare-sd-contexts.mjs --resolver <resolver.json> --resolved <resolved.json> --out-tokens <contexts.json> --out-manifest <manifest.json>",
     );
   }
 
@@ -65,8 +64,8 @@ function parseArgs(argv) {
 const cli = parseArgs(process.argv.slice(2));
 const outManifestPath = path.resolve(cwd, cli.outManifest);
 const outTokensPath = path.resolve(cwd, cli.outTokens);
+const resolvedPath = path.resolve(cwd, cli.resolved);
 const resolverPath = path.resolve(cwd, cli.resolver);
-const tmpDir = path.join(cwd, "build", "tmp");
 
 /**
  * Normalizes raw dimension values to CSS dimension strings when possible.
@@ -714,8 +713,6 @@ async function resolveSharedMediaFromBuild(buildDefs, resolverFilePath) {
  * @returns {Promise<void>}
  */
 async function main() {
-  await fs.rm(tmpDir, { recursive: true, force: true });
-  await fs.mkdir(tmpDir, { recursive: true });
   await fs.mkdir(path.dirname(outTokensPath), { recursive: true });
   await fs.mkdir(path.dirname(outManifestPath), { recursive: true });
 
@@ -777,35 +774,15 @@ async function main() {
     responsiveContexts,
   );
   const responsiveDef = modifierBuildDefs?.[responsiveAxis] ?? null;
-  const fullDocsByContextId = new Map();
-  const resolvedDocsByContextId = new Map();
-  const getFullDoc = async (ctx) => {
+  const resolvedById = await readJson(resolvedPath);
+  const getResolvedDoc = (ctx) => {
     const id = contextId(ctx, modifierOrder);
-    if (fullDocsByContextId.has(id)) return fullDocsByContextId.get(id);
-    const sources = await resolveContextSources({
-      cwd,
-      resolverPath,
-      tmpDir,
-      ctx,
-      modifierOrder,
-    });
-    const doc = await buildMergedDoc({
-      cwd,
-      resolverPath,
-      tmpDir,
-      id,
-      sources,
-    });
-    fullDocsByContextId.set(id, doc);
-    return doc;
-  };
-  const getResolvedDoc = async (ctx) => {
-    const id = contextId(ctx, modifierOrder);
-    if (resolvedDocsByContextId.has(id)) return resolvedDocsByContextId.get(id);
-    const fullDoc = await getFullDoc(ctx);
-    const resolved = resolveAliasValues(fullDoc, fullDoc);
-    resolvedDocsByContextId.set(id, resolved);
-    return resolved;
+
+    if (!Object.hasOwn(resolvedById, id)) {
+      throw new Error(`Context was not resolved: ${id}`);
+    }
+
+    return resolvedById[id];
   };
   const defaultStateByAxis = {};
 
@@ -821,28 +798,9 @@ async function main() {
     defaultStateByAxis[axis] = getAxisDefault(modifier, contexts);
   }
 
-  for (const surfaceContext of surfaceContexts) {
-    for (const responsiveContext of responsiveContexts) {
-      const ctx = buildBaseContext(modifierOrder, modifiers, {
-        [surfaceAxis]: surfaceContext,
-        [responsiveAxis]: responsiveContext,
-        ...defaultStateByAxis,
-      });
-
-      await getFullDoc(ctx);
-    }
-  }
-
-  const defaultContextDocId = contextId(
+  const mediaLookupRoot = getResolvedDoc(
     buildBaseContext(modifierOrder, modifiers),
-    modifierOrder,
   );
-  const mediaLookupRoot = fullDocsByContextId.get(defaultContextDocId);
-  if (!mediaLookupRoot) {
-    throw new Error(
-      `Unable to resolve default context document for media lookup: ${defaultContextDocId}`,
-    );
-  }
   const responsiveMedia = buildContextMediaMap({
     contexts: responsiveContexts,
     defaultContext: defaultResponsive,
@@ -872,11 +830,11 @@ async function main() {
         ...defaultStateByAxis,
       });
       const id = contextId(ctx, modifierOrder);
-      const fullDocResolved = await getResolvedDoc(ctx);
+      const fullDocResolved = getResolvedDoc(ctx);
       const def = surfaceDefs?.[surfaceContext];
       const baseSurface = def?.baseContext ?? null;
       const baseDocResolved = baseSurface
-        ? await getResolvedDoc(
+        ? getResolvedDoc(
             buildBaseContext(modifierOrder, modifiers, {
               [surfaceAxis]: baseSurface,
               [responsiveAxis]: responsiveContext,
@@ -935,7 +893,7 @@ async function main() {
               [responsiveAxis]: responsiveContext,
               ...defaultStateByAxis,
             });
-            const compareResolved = await getResolvedDoc(compareCtx);
+            const compareResolved = getResolvedDoc(compareCtx);
             const variantResolved = pruneUnchanged(
               fullDocResolved,
               compareResolved,
@@ -1036,7 +994,7 @@ async function main() {
             [stateAxis]: stateContext,
           });
           const onId = contextId(onCtx, modifierOrder);
-          const onFullDocResolved = await getResolvedDoc(onCtx);
+          const onFullDocResolved = getResolvedDoc(onCtx);
           const offCtx = buildBaseContext(modifierOrder, modifiers, {
             [surfaceAxis]: surfaceContext,
             [responsiveAxis]: responsiveContext,
@@ -1046,7 +1004,7 @@ async function main() {
 
           // Compare state overrides against the fully resolved default-state context,
           // not incremental emitted overlays, to avoid over-emitting unchanged tokens.
-          const offDoc = await getResolvedDoc(offCtx);
+          const offDoc = getResolvedDoc(offCtx);
           const comparisonBase = offDoc;
           const prunedResolved = pruneUnchanged(
             onFullDocResolved,
@@ -1094,7 +1052,7 @@ async function main() {
                 [stateAxis]: stateContext,
               });
 
-              const compareResolved = await getResolvedDoc(compareCtx);
+              const compareResolved = getResolvedDoc(compareCtx);
               const variantResolved = pruneUnchanged(
                 onFullDocResolved,
                 compareResolved,
@@ -1181,7 +1139,6 @@ async function main() {
     `${JSON.stringify(manifest, null, 2)}\n`,
     "utf8",
   );
-  await fs.rm(tmpDir, { recursive: true, force: true });
 
   console.log(`Wrote SD context tokens: ${path.relative(cwd, outTokensPath)}`);
   console.log(`Wrote SD manifest: ${path.relative(cwd, outManifestPath)}`);
