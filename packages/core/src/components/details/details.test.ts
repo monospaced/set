@@ -103,6 +103,22 @@ describe("renderSetDetails", () => {
     expect(details.hasAttribute("id")).toBe(false);
   });
 
+  it("emits name only when it is non-empty", () => {
+    const named = mountDetails(
+      renderSetDetails({ name: "faq", summary: "Summary" }),
+    );
+    expect(named.querySelector(".set-details")?.getAttribute("name")).toBe(
+      "faq",
+    );
+
+    const blank = mountDetails(
+      renderSetDetails({ name: " ", summary: "Summary" }),
+    );
+    expect(blank.querySelector(".set-details")?.hasAttribute("name")).toBe(
+      false,
+    );
+  });
+
   it("throws on a syntactically invalid id", () => {
     expect(() =>
       renderSetDetails({ id: "not valid", summary: "Summary" }),

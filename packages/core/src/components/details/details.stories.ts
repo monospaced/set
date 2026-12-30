@@ -27,8 +27,21 @@ export const Default = {
     children: '<div class="example-content"></div>',
     id: "",
     inlineSize: "fit",
+    name: "",
     open: false,
     summary: "Summary",
   } satisfies SetDetailsProps,
   render: (args: SetDetailsProps) => renderSetDetails({ ...args }),
+};
+
+export const Accordion = {
+  args: {
+    ...Default.args,
+    inlineSize: "full",
+    name: "accordion",
+  } satisfies SetDetailsProps,
+  render: (args: SetDetailsProps) =>
+    ["One", "Two", "Three"]
+      .map((summary) => renderSetDetails({ ...args, id: "", summary }))
+      .join(""),
 };
