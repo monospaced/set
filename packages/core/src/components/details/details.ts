@@ -16,7 +16,7 @@ export interface SetDetailsProps {
   id?: string;
   /** Inline-size behavior. @default "full" */
   inlineSize?: SetInlineSize;
-  /** Group name shared by details that open one at a time. */
+  /** Group name. */
   name?: string;
   /** Whether the details is initially open. @default false */
   open?: boolean;
