@@ -15,6 +15,7 @@
   "tokens": {
     "primitive.spacing.100": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 1,
         "unit": "px"
@@ -22,6 +23,7 @@
     },
     "primitive.spacing.200": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 2,
         "unit": "px"
@@ -29,6 +31,7 @@
     },
     "primitive.spacing.250": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 3,
         "unit": "px"
@@ -36,6 +39,7 @@
     },
     "primitive.spacing.300": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 4,
         "unit": "px"
@@ -43,6 +47,7 @@
     },
     "primitive.spacing.400": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 6,
         "unit": "px"
@@ -50,6 +55,7 @@
     },
     "primitive.spacing.500": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 8,
         "unit": "px"
@@ -57,6 +63,7 @@
     },
     "primitive.spacing.600": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 12,
         "unit": "px"
@@ -64,6 +71,7 @@
     },
     "primitive.spacing.700": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 16,
         "unit": "px"
@@ -71,6 +79,7 @@
     },
     "primitive.spacing.800": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 18,
         "unit": "px"
@@ -78,6 +87,7 @@
     },
     "primitive.spacing.900": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 24,
         "unit": "px"
@@ -85,6 +95,7 @@
     },
     "primitive.spacing.966": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 30,
         "unit": "px"
@@ -92,6 +103,7 @@
     },
     "primitive.spacing.1000": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 32,
         "unit": "px"
@@ -99,6 +111,7 @@
     },
     "primitive.spacing.1100": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 36,
         "unit": "px"
@@ -106,6 +119,7 @@
     },
     "primitive.spacing.1200": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 48,
         "unit": "px"
@@ -113,6 +127,7 @@
     },
     "primitive.spacing.1300": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 60,
         "unit": "px"
@@ -120,6 +135,7 @@
     },
     "primitive.spacing.1400": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 72,
         "unit": "px"
@@ -127,6 +143,7 @@
     },
     "primitive.spacing.1500": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 84,
         "unit": "px"
@@ -134,6 +151,7 @@
     },
     "primitive.spacing.1600": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 96,
         "unit": "px"
@@ -141,6 +159,7 @@
     },
     "primitive.spacing.1700": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 108,
         "unit": "px"
@@ -148,6 +167,7 @@
     },
     "primitive.spacing.1800": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 120,
         "unit": "px"
@@ -155,6 +175,7 @@
     },
     "primitive.spacing.1900": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 144,
         "unit": "px"
@@ -162,6 +183,7 @@
     },
     "primitive.spacing.2000": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 168,
         "unit": "px"
@@ -169,6 +191,7 @@
     },
     "primitive.spacing.2100": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 192,
         "unit": "px"
@@ -176,6 +199,7 @@
     },
     "primitive.color.white": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -188,6 +212,7 @@
     },
     "primitive.color.neutral.100": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -200,6 +225,7 @@
     },
     "primitive.color.neutral.200": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -212,6 +238,7 @@
     },
     "primitive.color.neutral.300": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -224,6 +251,7 @@
     },
     "primitive.color.neutral.400": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -236,6 +264,7 @@
     },
     "primitive.color.neutral.500": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -248,6 +277,7 @@
     },
     "primitive.color.neutral.600": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -260,6 +290,7 @@
     },
     "primitive.color.neutral.700": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -272,6 +303,7 @@
     },
     "primitive.color.neutral.800": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -284,6 +316,7 @@
     },
     "primitive.color.neutral.900": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -296,6 +329,7 @@
     },
     "primitive.color.neutral.1000": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -308,6 +342,7 @@
     },
     "primitive.color.neutral.1100": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -320,6 +355,7 @@
     },
     "primitive.color.neutral.1200": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -332,6 +368,7 @@
     },
     "primitive.color.black": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -344,6 +381,7 @@
     },
     "primitive.color.alpha.black.20": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -357,6 +395,7 @@
     },
     "primitive.color.alpha.black.40": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -370,6 +409,7 @@
     },
     "primitive.color.alpha.black.48": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -383,6 +423,7 @@
     },
     "primitive.color.alpha.black.56": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -396,6 +437,7 @@
     },
     "primitive.color.alpha.black.64": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -409,6 +451,7 @@
     },
     "primitive.color.alpha.black.92": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -422,6 +465,7 @@
     },
     "primitive.color.alpha.black.08": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -435,6 +479,7 @@
     },
     "primitive.color.alpha.black.03": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -448,6 +493,7 @@
     },
     "primitive.color.alpha.black.02": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -461,6 +507,7 @@
     },
     "primitive.color.alpha.white.16": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -474,6 +521,7 @@
     },
     "primitive.color.alpha.white.24": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -487,6 +535,7 @@
     },
     "primitive.color.alpha.white.40": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -500,6 +549,7 @@
     },
     "primitive.color.alpha.white.48": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -513,6 +563,7 @@
     },
     "primitive.color.alpha.white.56": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -526,6 +577,7 @@
     },
     "primitive.color.alpha.white.68": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -539,6 +591,7 @@
     },
     "primitive.color.alpha.white.80": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -552,6 +605,7 @@
     },
     "primitive.color.alpha.white.88": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -565,6 +619,7 @@
     },
     "primitive.color.alpha.white.94": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -578,6 +633,7 @@
     },
     "primitive.color.alpha.white.04": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -591,6 +647,7 @@
     },
     "primitive.color.alpha.white.08": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -620,30 +677,37 @@
     },
     "primitive.effect.filter.grayscale.0": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0
     },
     "primitive.effect.filter.grayscale.100": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 1
     },
     "primitive.effect.opacity.40": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.4
     },
     "primitive.effect.opacity.64": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.64
     },
     "primitive.effect.opacity.84": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.84
     },
     "primitive.effect.opacity.08": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.08
     },
     "primitive.effect.shadow.blur.100": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 4,
         "unit": "px"
@@ -651,6 +715,7 @@
     },
     "primitive.effect.shadow.offset-x.100": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 2,
         "unit": "px"
@@ -658,6 +723,7 @@
     },
     "primitive.effect.shadow.offset-y.100": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 2,
         "unit": "px"
@@ -665,6 +731,7 @@
     },
     "primitive.effect.shadow.spread.0": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 0,
         "unit": "px"
@@ -672,6 +739,7 @@
     },
     "primitive.effect.stroke.inset": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": -1,
         "unit": "px"
@@ -679,6 +747,7 @@
     },
     "primitive.effect.stroke.outset": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 0,
         "unit": "px"
@@ -686,6 +755,7 @@
     },
     "primitive.motion.duration.0": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -693,6 +763,7 @@
     },
     "primitive.motion.duration.50": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -700,6 +771,7 @@
     },
     "primitive.motion.duration.83": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -707,6 +779,7 @@
     },
     "primitive.motion.duration.100": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -714,6 +787,7 @@
     },
     "primitive.motion.duration.125": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -721,6 +795,7 @@
     },
     "primitive.motion.duration.150": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -728,6 +803,7 @@
     },
     "primitive.motion.duration.167": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -735,6 +811,7 @@
     },
     "primitive.motion.duration.200": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -742,6 +819,7 @@
     },
     "primitive.motion.duration.250": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -749,6 +827,7 @@
     },
     "primitive.motion.duration.300": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -756,6 +835,7 @@
     },
     "primitive.motion.duration.333": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -763,6 +843,7 @@
     },
     "primitive.motion.duration.600": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -770,6 +851,7 @@
     },
     "primitive.motion.duration.1300": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -777,6 +859,7 @@
     },
     "primitive.motion.duration.3000": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -784,6 +867,7 @@
     },
     "primitive.motion.duration.5000": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -791,6 +875,7 @@
     },
     "primitive.motion.easing.ease-out": {
       "layer": "primitive",
+      "$type": "cubicBezier",
       "$value": [
         0,
         0,
@@ -800,6 +885,7 @@
     },
     "primitive.motion.easing.ease-in": {
       "layer": "primitive",
+      "$type": "cubicBezier",
       "$value": [
         0.32,
         0,
@@ -809,6 +895,7 @@
     },
     "primitive.motion.easing.ease-in-out": {
       "layer": "primitive",
+      "$type": "cubicBezier",
       "$value": [
         0.25,
         0,
@@ -818,6 +905,7 @@
     },
     "primitive.motion.easing.emphasized": {
       "layer": "primitive",
+      "$type": "cubicBezier",
       "$value": [
         0.956,
         0.044,
@@ -827,6 +915,7 @@
     },
     "primitive.radius.100": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 0,
         "unit": "px"
@@ -834,6 +923,7 @@
     },
     "primitive.radius.200": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 0,
         "unit": "px"
@@ -841,6 +931,7 @@
     },
     "primitive.radius.300": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 0,
         "unit": "px"
@@ -848,6 +939,7 @@
     },
     "primitive.radius.400": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 0,
         "unit": "px"
@@ -855,6 +947,7 @@
     },
     "primitive.radius.500": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 0,
         "unit": "px"
@@ -1140,30 +1233,37 @@
     },
     "primitive.typography.decoration.offset.100": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.29
     },
     "primitive.typography.decoration.offset.150": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.315
     },
     "primitive.typography.decoration.offset.200": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.34
     },
     "primitive.typography.code.padding.50": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.06
     },
     "primitive.typography.code.padding.200": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.08
     },
     "primitive.typography.code.padding.250": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.25
     },
     "primitive.typography.font-family.mono": {
       "layer": "primitive",
+      "$type": "fontFamily",
       "$value": [
         "Recursive",
         "ui-monospace",
@@ -1172,6 +1272,7 @@
     },
     "primitive.typography.font-size.25": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 10,
         "unit": "px"
@@ -1179,6 +1280,7 @@
     },
     "primitive.typography.font-size.50": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 12,
         "unit": "px"
@@ -1186,6 +1288,7 @@
     },
     "primitive.typography.font-size.100": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 14,
         "unit": "px"
@@ -1193,6 +1296,7 @@
     },
     "primitive.typography.font-size.200": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 16,
         "unit": "px"
@@ -1200,6 +1304,7 @@
     },
     "primitive.typography.font-size.300": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 18,
         "unit": "px"
@@ -1207,6 +1312,7 @@
     },
     "primitive.typography.font-size.400": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 20,
         "unit": "px"
@@ -1214,6 +1320,7 @@
     },
     "primitive.typography.font-size.500": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 24,
         "unit": "px"
@@ -1221,6 +1328,7 @@
     },
     "primitive.typography.font-size.600": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 28,
         "unit": "px"
@@ -1228,6 +1336,7 @@
     },
     "primitive.typography.font-size.700": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 32,
         "unit": "px"
@@ -1235,6 +1344,7 @@
     },
     "primitive.typography.font-size.800": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 36,
         "unit": "px"
@@ -1242,6 +1352,7 @@
     },
     "primitive.typography.font-size.900": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 42,
         "unit": "px"
@@ -1249,6 +1360,7 @@
     },
     "primitive.typography.font-size.1000": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 48,
         "unit": "px"
@@ -1256,6 +1368,7 @@
     },
     "primitive.typography.font-size.1100": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 62,
         "unit": "px"
@@ -1263,6 +1376,7 @@
     },
     "primitive.typography.font-size.1200": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 84,
         "unit": "px"
@@ -1270,6 +1384,7 @@
     },
     "primitive.typography.font-size.1300": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 120,
         "unit": "px"
@@ -1277,6 +1392,7 @@
     },
     "primitive.typography.font-size.1400": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 180,
         "unit": "px"
@@ -1284,6 +1400,7 @@
     },
     "primitive.typography.font-size.1500": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 240,
         "unit": "px"
@@ -1291,6 +1408,7 @@
     },
     "primitive.typography.font-size.1600": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 360,
         "unit": "px"
@@ -1298,58 +1416,72 @@
     },
     "primitive.typography.font-stretch.100": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 100
     },
     "primitive.typography.font-stretch.200": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 100
     },
     "primitive.typography.font-stretch.225": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 100
     },
     "primitive.typography.font-stretch.250": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 100
     },
     "primitive.typography.font-stretch.275": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 100
     },
     "primitive.typography.font-stretch.300": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 100
     },
     "primitive.typography.font-stretch.320": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 100
     },
     "primitive.typography.font-stretch.340": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 100
     },
     "primitive.typography.font-stretch.350": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 100
     },
     "primitive.typography.font-stretch.360": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 100
     },
     "primitive.typography.font-stretch.370": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 100
     },
     "primitive.typography.font-stretch.380": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 100
     },
     "primitive.typography.font-stretch.390": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 100
     },
     "primitive.typography.font-stretch.400": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 100
     },
     "primitive.typography.font-variation-settings.default": {
@@ -1362,58 +1494,72 @@
     },
     "primitive.typography.font-weight.100": {
       "layer": "primitive",
+      "$type": "fontWeight",
       "$value": 300
     },
     "primitive.typography.font-weight.125": {
       "layer": "primitive",
+      "$type": "fontWeight",
       "$value": 300
     },
     "primitive.typography.font-weight.150": {
       "layer": "primitive",
+      "$type": "fontWeight",
       "$value": 300
     },
     "primitive.typography.font-weight.200": {
       "layer": "primitive",
+      "$type": "fontWeight",
       "$value": 300
     },
     "primitive.typography.font-weight.250": {
       "layer": "primitive",
+      "$type": "fontWeight",
       "$value": 300
     },
     "primitive.typography.font-weight.300": {
       "layer": "primitive",
+      "$type": "fontWeight",
       "$value": 300
     },
     "primitive.typography.font-weight.350": {
       "layer": "primitive",
+      "$type": "fontWeight",
       "$value": 366
     },
     "primitive.typography.font-weight.400": {
       "layer": "primitive",
+      "$type": "fontWeight",
       "$value": 400
     },
     "primitive.typography.font-weight.450": {
       "layer": "primitive",
+      "$type": "fontWeight",
       "$value": 433
     },
     "primitive.typography.font-weight.500": {
       "layer": "primitive",
+      "$type": "fontWeight",
       "$value": 466
     },
     "primitive.typography.font-weight.600": {
       "layer": "primitive",
+      "$type": "fontWeight",
       "$value": 500
     },
     "primitive.typography.font-weight.650": {
       "layer": "primitive",
+      "$type": "fontWeight",
       "$value": 533
     },
     "primitive.typography.font-weight.700": {
       "layer": "primitive",
+      "$type": "fontWeight",
       "$value": 566
     },
     "primitive.typography.leading.100": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 24,
         "unit": "px"
@@ -1421,6 +1567,7 @@
     },
     "primitive.typography.leading.133": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 27,
         "unit": "px"
@@ -1428,6 +1575,7 @@
     },
     "primitive.typography.leading.150": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 28,
         "unit": "px"
@@ -1435,6 +1583,7 @@
     },
     "primitive.typography.leading.166": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 30,
         "unit": "px"
@@ -1442,6 +1591,7 @@
     },
     "primitive.typography.leading.175": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 32,
         "unit": "px"
@@ -1449,6 +1599,7 @@
     },
     "primitive.typography.leading.200": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 36,
         "unit": "px"
@@ -1456,6 +1607,7 @@
     },
     "primitive.typography.leading.250": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 42,
         "unit": "px"
@@ -1463,6 +1615,7 @@
     },
     "primitive.typography.leading.300": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 48,
         "unit": "px"
@@ -1470,6 +1623,7 @@
     },
     "primitive.typography.leading.350": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 54,
         "unit": "px"
@@ -1477,6 +1631,7 @@
     },
     "primitive.typography.leading.400": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 60,
         "unit": "px"
@@ -1484,6 +1639,7 @@
     },
     "primitive.typography.leading.500": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 72,
         "unit": "px"
@@ -1491,6 +1647,7 @@
     },
     "primitive.typography.leading.600": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 96,
         "unit": "px"
@@ -1498,6 +1655,7 @@
     },
     "primitive.typography.leading.700": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 120,
         "unit": "px"
@@ -1505,6 +1663,7 @@
     },
     "primitive.typography.letter-spacing.0": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 0,
         "unit": "px"
@@ -1512,90 +1671,112 @@
     },
     "primitive.typography.line-height.100": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 1
     },
     "primitive.typography.line-height.200": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 1.142857
     },
     "primitive.typography.line-height.300": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 1.16129
     },
     "primitive.typography.line-height.400": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 1.25
     },
     "primitive.typography.line-height.500": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 1.285714
     },
     "primitive.typography.line-height.600": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 1.333333
     },
     "primitive.typography.line-height.700": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 1.354839
     },
     "primitive.typography.line-height.800": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 1.5
     },
     "primitive.typography.line-height.900": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 1.714286
     },
     "primitive.typography.line-height.1000": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 1.8
     },
     "primitive.typography.measure.default": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 35.25
     },
     "primitive.typography.measure.sm": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 31.75
     },
     "primitive.typography.metric.mono.ascent": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.95
     },
     "primitive.typography.metric.mono.cap-balance": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0
     },
     "primitive.typography.metric.mono.cap-height": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.7
     },
     "primitive.typography.metric.mono.cell.height": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 1.2
     },
     "primitive.typography.metric.mono.cell.width": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.6
     },
     "primitive.typography.metric.mono.cell.width-condensed": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.6
     },
     "primitive.typography.metric.mono.descender": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.2
     },
     "primitive.typography.metric.mono.overshoot": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.02
     },
     "primitive.typography.metric.mono.side-bearing.pair": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.131
     },
     "primitive.typography.metric.mono.side-bearing.single": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.066
     },
     "primitive.typography.type-step.50.font-size": {
@@ -1942,14 +2123,17 @@
     },
     "primitive.typography.word-spacing.default": {
       "layer": "primitive",
+      "$type": "number",
       "$value": -0.131
     },
     "primitive.typography.word-spacing.monospaced": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0
     },
     "motion.duration.0": {
       "layer": "semantic",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -1957,6 +2141,7 @@
     },
     "motion.duration.50": {
       "layer": "semantic",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -1964,6 +2149,7 @@
     },
     "motion.duration.100": {
       "layer": "semantic",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -1971,6 +2157,7 @@
     },
     "motion.duration.150": {
       "layer": "semantic",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -1978,6 +2165,7 @@
     },
     "motion.duration.200": {
       "layer": "semantic",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -1985,6 +2173,7 @@
     },
     "motion.duration.250": {
       "layer": "semantic",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -1992,6 +2181,7 @@
     },
     "motion.duration.300": {
       "layer": "semantic",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -1999,6 +2189,7 @@
     },
     "motion.duration.600": {
       "layer": "semantic",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -2006,6 +2197,7 @@
     },
     "motion.duration.1300": {
       "layer": "semantic",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -2013,6 +2205,7 @@
     },
     "motion.duration.3000": {
       "layer": "semantic",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -2020,6 +2213,7 @@
     },
     "motion.duration.5000": {
       "layer": "semantic",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -2027,6 +2221,7 @@
     },
     "motion.frame.fast": {
       "layer": "semantic",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -2034,6 +2229,7 @@
     },
     "motion.frame.default": {
       "layer": "semantic",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -2041,6 +2237,7 @@
     },
     "motion.frame.slow": {
       "layer": "semantic",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -2048,6 +2245,7 @@
     },
     "motion.frame.tick": {
       "layer": "semantic",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -2055,6 +2253,7 @@
     },
     "motion.easing.ease-in": {
       "layer": "semantic",
+      "$type": "cubicBezier",
       "$value": [
         0.32,
         0,
@@ -2064,6 +2263,7 @@
     },
     "motion.easing.ease-in-out": {
       "layer": "semantic",
+      "$type": "cubicBezier",
       "$value": [
         0.25,
         0,
@@ -2073,6 +2273,7 @@
     },
     "motion.easing.ease-out": {
       "layer": "semantic",
+      "$type": "cubicBezier",
       "$value": [
         0,
         0,
@@ -2082,6 +2283,7 @@
     },
     "motion.easing.emphasized": {
       "layer": "semantic",
+      "$type": "cubicBezier",
       "$value": [
         0.956,
         0.044,
@@ -2107,6 +2309,7 @@
     },
     "radius.2xs": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 0,
         "unit": "px"
@@ -2114,6 +2317,7 @@
     },
     "radius.xs": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 0,
         "unit": "px"
@@ -2121,6 +2325,7 @@
     },
     "radius.sm": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 0,
         "unit": "px"
@@ -2128,6 +2333,7 @@
     },
     "radius.md": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 0,
         "unit": "px"
@@ -2135,6 +2341,7 @@
     },
     "radius.lg": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 0,
         "unit": "px"
@@ -2472,6 +2679,7 @@
     },
     "shape.dither.cell.sm": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 2,
         "unit": "px"
@@ -2479,6 +2687,7 @@
     },
     "shape.dither.cell.md": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 3,
         "unit": "px"
@@ -2486,6 +2695,7 @@
     },
     "shape.dither.cell.lg": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 6,
         "unit": "px"
@@ -2493,6 +2703,7 @@
     },
     "shape.dither.cell.xl": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 12,
         "unit": "px"
@@ -2500,6 +2711,7 @@
     },
     "shape.dither.tile.sm": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 8,
         "unit": "px"
@@ -2507,6 +2719,7 @@
     },
     "shape.dither.tile.md": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 12,
         "unit": "px"
@@ -2514,6 +2727,7 @@
     },
     "shape.dither.tile.lg": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 24,
         "unit": "px"
@@ -2521,6 +2735,7 @@
     },
     "shape.dither.tile.xl": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 48,
         "unit": "px"
@@ -2528,6 +2743,7 @@
     },
     "typography.font-family.default": {
       "layer": "semantic",
+      "$type": "fontFamily",
       "$value": [
         "Recursive",
         "ui-monospace",
@@ -2536,18 +2752,22 @@
     },
     "typography.font-stretch.normal": {
       "layer": "semantic",
+      "$type": "number",
       "$value": 100
     },
     "typography.font-stretch.semi-condensed": {
       "layer": "semantic",
+      "$type": "number",
       "$value": 100
     },
     "typography.font-stretch.condensed": {
       "layer": "semantic",
+      "$type": "number",
       "$value": 100
     },
     "typography.font-stretch.ultra-condensed": {
       "layer": "semantic",
+      "$type": "number",
       "$value": 100
     },
     "typography.font-variation-settings.default": {
@@ -2560,30 +2780,37 @@
     },
     "typography.font-weight.thin": {
       "layer": "semantic",
+      "$type": "fontWeight",
       "$value": 300
     },
     "typography.font-weight.light": {
       "layer": "semantic",
+      "$type": "fontWeight",
       "$value": 300
     },
     "typography.font-weight.regular": {
       "layer": "semantic",
+      "$type": "fontWeight",
       "$value": 400
     },
     "typography.font-weight.regular-plus": {
       "layer": "semantic",
+      "$type": "fontWeight",
       "$value": 433
     },
     "typography.font-weight.medium": {
       "layer": "semantic",
+      "$type": "fontWeight",
       "$value": 466
     },
     "typography.font-weight.bold": {
       "layer": "semantic",
+      "$type": "fontWeight",
       "$value": 566
     },
     "typography.text.body.xs.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$value": {
         "fontFamily": [
           "Recursive",
@@ -2609,6 +2836,7 @@
     },
     "typography.text.body.sm.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$value": {
         "fontFamily": [
           "Recursive",
@@ -2634,6 +2862,7 @@
     },
     "typography.text.body.md.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$value": {
         "fontFamily": [
           "Recursive",
@@ -2659,6 +2888,7 @@
     },
     "typography.text.body.lg.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$value": {
         "fontFamily": [
           "Recursive",
@@ -2684,6 +2914,7 @@
     },
     "typography.text.body.responsive.xs.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$value": {
         "fontFamily": [
           "Recursive",
@@ -2790,6 +3021,7 @@
     },
     "typography.text.body.responsive.sm.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$value": {
         "fontFamily": [
           "Recursive",
@@ -2896,6 +3128,7 @@
     },
     "typography.text.body.responsive.md.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$value": {
         "fontFamily": [
           "Recursive",
@@ -3002,6 +3235,7 @@
     },
     "typography.text.body.responsive.lg.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$value": {
         "fontFamily": [
           "Recursive",
@@ -3108,6 +3342,7 @@
     },
     "typography.text.heading.xs.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$value": {
         "fontFamily": [
           "Recursive",
@@ -3133,6 +3368,7 @@
     },
     "typography.text.heading.sm.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$value": {
         "fontFamily": [
           "Recursive",
@@ -3158,6 +3394,7 @@
     },
     "typography.text.heading.md.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$value": {
         "fontFamily": [
           "Recursive",
@@ -3183,6 +3420,7 @@
     },
     "typography.text.heading.lg.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$value": {
         "fontFamily": [
           "Recursive",
@@ -3208,6 +3446,7 @@
     },
     "typography.text.heading.xl.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$value": {
         "fontFamily": [
           "Recursive",
@@ -3233,6 +3472,7 @@
     },
     "typography.text.heading.2xl.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$value": {
         "fontFamily": [
           "Recursive",
@@ -3258,6 +3498,7 @@
     },
     "typography.text.heading.3xl.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$value": {
         "fontFamily": [
           "Recursive",
@@ -3283,6 +3524,7 @@
     },
     "typography.text.heading.4xl.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$value": {
         "fontFamily": [
           "Recursive",
@@ -3308,6 +3550,7 @@
     },
     "typography.text.heading.responsive.xs.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$value": {
         "fontFamily": [
           "Recursive",
@@ -3414,6 +3657,7 @@
     },
     "typography.text.heading.responsive.sm.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$value": {
         "fontFamily": [
           "Recursive",
@@ -3520,6 +3764,7 @@
     },
     "typography.text.heading.responsive.md.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$value": {
         "fontFamily": [
           "Recursive",
@@ -3626,6 +3871,7 @@
     },
     "typography.text.heading.responsive.lg.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$value": {
         "fontFamily": [
           "Recursive",
@@ -3732,6 +3978,7 @@
     },
     "typography.text.heading.responsive.xl.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$value": {
         "fontFamily": [
           "Recursive",
@@ -3838,6 +4085,7 @@
     },
     "typography.text.heading.responsive.2xl.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$value": {
         "fontFamily": [
           "Recursive",
@@ -3944,6 +4192,7 @@
     },
     "typography.text.heading.responsive.3xl.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$value": {
         "fontFamily": [
           "Recursive",
@@ -4050,6 +4299,7 @@
     },
     "typography.text.heading.responsive.4xl.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$value": {
         "fontFamily": [
           "Recursive",
@@ -4156,6 +4406,7 @@
     },
     "typography.text.heading.responsive.display-sm.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$value": {
         "fontFamily": [
           "Recursive",
@@ -4205,6 +4456,7 @@
     },
     "typography.text.heading.responsive.display-md.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$value": {
         "fontFamily": [
           "Recursive",
@@ -4254,6 +4506,7 @@
     },
     "typography.text.heading.responsive.display-lg.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$value": {
         "fontFamily": [
           "Recursive",
@@ -4303,6 +4556,7 @@
     },
     "typography.text.heading.responsive.display-xl.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$value": {
         "fontFamily": [
           "Recursive",
@@ -4352,6 +4606,7 @@
     },
     "typography.paragraph.spacing.sm": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 12,
         "unit": "px"
@@ -4359,6 +4614,7 @@
     },
     "typography.paragraph.spacing.default": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 24,
         "unit": "px"
@@ -4366,6 +4622,7 @@
     },
     "typography.paragraph.spacing.lg": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 36,
         "unit": "px"
@@ -4373,6 +4630,7 @@
     },
     "typography.leading.700": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 24,
         "unit": "px"
@@ -4380,6 +4638,7 @@
     },
     "typography.leading.750": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 27,
         "unit": "px"
@@ -4387,6 +4646,7 @@
     },
     "typography.leading.775": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 30,
         "unit": "px"
@@ -4394,6 +4654,7 @@
     },
     "typography.leading.800": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 36,
         "unit": "px"
@@ -4401,6 +4662,7 @@
     },
     "typography.leading.850": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 42,
         "unit": "px"
@@ -4408,6 +4670,7 @@
     },
     "typography.leading.900": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 48,
         "unit": "px"
@@ -4415,6 +4678,7 @@
     },
     "typography.leading.925": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 54,
         "unit": "px"
@@ -4422,6 +4686,7 @@
     },
     "typography.leading.950": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 60,
         "unit": "px"
@@ -4429,6 +4694,7 @@
     },
     "typography.leading.1000": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 72,
         "unit": "px"
@@ -4436,6 +4702,7 @@
     },
     "typography.leading.1200": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 96,
         "unit": "px"
@@ -4443,6 +4710,7 @@
     },
     "typography.leading.1300": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 120,
         "unit": "px"
@@ -4450,6 +4718,7 @@
     },
     "typography.leading.default": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 24,
         "unit": "px"
@@ -4457,10 +4726,12 @@
     },
     "typography.measure.tight": {
       "layer": "semantic",
+      "$type": "number",
       "$value": 31.75
     },
     "typography.measure.default": {
       "layer": "semantic",
+      "$type": "number",
       "$value": 35.25
     },
     "typography.metric.default.ascent": {
@@ -4889,14 +5160,17 @@
     },
     "typography.word-spacing.current": {
       "layer": "semantic",
+      "$type": "number",
       "$value": -0.131
     },
     "typography.word-spacing.default": {
       "layer": "semantic",
+      "$type": "number",
       "$value": -0.131
     },
     "typography.word-spacing.monospaced": {
       "layer": "semantic",
+      "$type": "number",
       "$value": 0
     },
     "effect.blend.overprint": {
@@ -5018,6 +5292,7 @@
     },
     "effect.opacity.disabled": {
       "layer": "semantic",
+      "$type": "number",
       "$value": 0.4,
       "varyingModifiers": [
         "theme"
@@ -5057,6 +5332,7 @@
     },
     "effect.opacity.demoted": {
       "layer": "semantic",
+      "$type": "number",
       "$value": 0.4
     },
     "effect.prose-link.default.decoration.line": {
@@ -5069,6 +5345,7 @@
     },
     "effect.shadow.default": {
       "layer": "semantic",
+      "$type": "shadow",
       "$value": {
         "color": {
           "colorSpace": "srgb",
@@ -5405,6 +5682,7 @@
     },
     "effect.stroke.inset": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": -1,
         "unit": "px"
@@ -5412,6 +5690,7 @@
     },
     "effect.stroke.outset": {
       "layer": "semantic",
+      "$type": "dimension",
       "$value": {
         "value": 0,
         "unit": "px"
@@ -5419,10 +5698,12 @@
     },
     "effect.filter.image": {
       "layer": "semantic",
+      "$type": "number",
       "$value": 1
     },
     "color.brand.primary": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -5550,6 +5831,7 @@
     },
     "color.brand.secondary": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -5677,6 +5959,7 @@
     },
     "color.brand.tertiary": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -5804,6 +6087,7 @@
     },
     "color.brand.support": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -5931,6 +6215,7 @@
     },
     "color.brand.support-secondary": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -6058,6 +6343,7 @@
     },
     "color.brand.support-tertiary": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -6185,6 +6471,7 @@
     },
     "color.logo.default": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -6328,6 +6615,7 @@
     },
     "color.logo.neutral": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -6471,6 +6759,7 @@
     },
     "color.background.default": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -6664,6 +6953,7 @@
     },
     "color.background.panel": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -6791,6 +7081,7 @@
     },
     "color.background.subtle": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -7020,6 +7311,7 @@
     },
     "color.background.scrim": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -7033,6 +7325,7 @@
     },
     "color.foreground.default": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -7160,6 +7453,7 @@
     },
     "color.foreground.prose": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -7287,6 +7581,7 @@
     },
     "color.foreground.muted.text": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -7492,6 +7787,7 @@
     },
     "color.foreground.muted.non-text": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -7697,6 +7993,7 @@
     },
     "color.foreground.contrast": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -7824,6 +8121,7 @@
     },
     "color.border.default": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -8029,6 +8327,7 @@
     },
     "color.border.brand": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -8156,6 +8455,7 @@
     },
     "color.border.subtle": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -8361,6 +8661,7 @@
     },
     "color.border.strong": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -8566,6 +8867,7 @@
     },
     "color.interactive.default": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -8693,6 +8995,7 @@
     },
     "color.interactive.visited": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -8820,6 +9123,7 @@
     },
     "color.interactive.hover": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -8947,6 +9251,7 @@
     },
     "color.interactive.focus": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -9140,6 +9445,7 @@
     },
     "color.interactive.active": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -9333,6 +9639,7 @@
     },
     "color.interactive.neutral.default": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -9460,6 +9767,7 @@
     },
     "color.interactive.neutral.visited": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -9587,6 +9895,7 @@
     },
     "color.interactive.neutral.hover": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -9714,6 +10023,7 @@
     },
     "color.interactive.neutral.focus": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -9907,6 +10217,7 @@
     },
     "color.interactive.neutral.active": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -10100,6 +10411,7 @@
     },
     "color.interactive.prose.default": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -10227,6 +10539,7 @@
     },
     "color.interactive.prose.decoration": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Underline color for prose links in their default state. A no-op on surfaces where the default decoration line is none.",
       "$value": {
         "colorSpace": "srgb",
@@ -10421,6 +10734,7 @@
     },
     "color.interactive.prose.visited": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -10548,6 +10862,7 @@
     },
     "color.interactive.prose.hover": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -10675,6 +10990,7 @@
     },
     "color.interactive.prose.hover-decoration": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -10802,6 +11118,7 @@
     },
     "color.interactive.prose.focus": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -10995,6 +11312,7 @@
     },
     "color.interactive.prose.active": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -11122,6 +11440,7 @@
     },
     "color.interactive.prose.active-decoration": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -11249,6 +11568,7 @@
     },
     "color.intent.info.default": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -11376,6 +11696,7 @@
     },
     "color.intent.info.subtle": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -11605,6 +11926,7 @@
     },
     "color.intent.success.default": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -11732,6 +12054,7 @@
     },
     "color.intent.success.subtle": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -11961,6 +12284,7 @@
     },
     "color.intent.warning.default": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -12088,6 +12412,7 @@
     },
     "color.intent.warning.subtle": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -12317,6 +12642,7 @@
     },
     "color.intent.danger.default": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -12444,6 +12770,7 @@
     },
     "color.intent.danger.subtle": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -12673,6 +13000,7 @@
     },
     "color.base16.00": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -12800,6 +13128,7 @@
     },
     "color.base16.01": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -12927,6 +13256,7 @@
     },
     "color.base16.02": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -13054,6 +13384,7 @@
     },
     "color.base16.03": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -13181,6 +13512,7 @@
     },
     "color.base16.04": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -13308,6 +13640,7 @@
     },
     "color.base16.05": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -13435,6 +13768,7 @@
     },
     "color.base16.06": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -13562,6 +13896,7 @@
     },
     "color.base16.07": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -13689,6 +14024,7 @@
     },
     "color.base16.08": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -13816,6 +14152,7 @@
     },
     "color.base16.09": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -13943,6 +14280,7 @@
     },
     "color.base16.0a": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -14070,6 +14408,7 @@
     },
     "color.base16.0b": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -14197,6 +14536,7 @@
     },
     "color.base16.0c": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -14324,6 +14664,7 @@
     },
     "color.base16.0d": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -14451,6 +14792,7 @@
     },
     "color.base16.0e": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -14578,6 +14920,7 @@
     },
     "color.base16.0f": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -14705,6 +15048,7 @@
     },
     "color.avatar.default": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -14832,6 +15176,7 @@
     },
     "color.avatar.01": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -14959,6 +15304,7 @@
     },
     "color.avatar.02": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -15086,6 +15432,7 @@
     },
     "color.avatar.03": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -15213,6 +15560,7 @@
     },
     "color.avatar.04": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -15340,6 +15688,7 @@
     },
     "color.avatar.05": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -15467,6 +15816,7 @@
     },
     "color.avatar.06": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -15594,6 +15944,7 @@
     },
     "color.avatar.07": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -15721,6 +16072,7 @@
     },
     "color.avatar.08": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -15848,6 +16200,7 @@
     },
     "color.avatar.09": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -15975,6 +16328,7 @@
     },
     "color.data.00": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -16102,6 +16456,7 @@
     },
     "color.data.01": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -16229,6 +16584,7 @@
     },
     "color.data.02": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -16356,6 +16712,7 @@
     },
     "color.data.03": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -16483,6 +16840,7 @@
     },
     "color.data.04": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -16610,6 +16968,7 @@
     },
     "color.data.05": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -16737,6 +17096,7 @@
     },
     "color.data.06": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -16864,6 +17224,7 @@
     },
     "color.data.07": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -16991,6 +17352,7 @@
     },
     "color.data.08": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -17118,6 +17480,7 @@
     },
     "color.data.09": {
       "layer": "semantic",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [

@@ -15,6 +15,7 @@
   "tokens": {
     "primitive.spacing.100": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 1,
         "unit": "px"
@@ -22,6 +23,7 @@
     },
     "primitive.spacing.200": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 2,
         "unit": "px"
@@ -29,6 +31,7 @@
     },
     "primitive.spacing.250": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 3,
         "unit": "px"
@@ -36,6 +39,7 @@
     },
     "primitive.spacing.300": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 4,
         "unit": "px"
@@ -43,6 +47,7 @@
     },
     "primitive.spacing.400": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 6,
         "unit": "px"
@@ -50,6 +55,7 @@
     },
     "primitive.spacing.500": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 8,
         "unit": "px"
@@ -57,6 +63,7 @@
     },
     "primitive.spacing.600": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 12,
         "unit": "px"
@@ -64,6 +71,7 @@
     },
     "primitive.spacing.700": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 16,
         "unit": "px"
@@ -71,6 +79,7 @@
     },
     "primitive.spacing.800": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 18,
         "unit": "px"
@@ -78,6 +87,7 @@
     },
     "primitive.spacing.900": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 24,
         "unit": "px"
@@ -85,6 +95,7 @@
     },
     "primitive.spacing.966": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 30,
         "unit": "px"
@@ -92,6 +103,7 @@
     },
     "primitive.spacing.1000": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 32,
         "unit": "px"
@@ -99,6 +111,7 @@
     },
     "primitive.spacing.1100": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 36,
         "unit": "px"
@@ -106,6 +119,7 @@
     },
     "primitive.spacing.1200": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 48,
         "unit": "px"
@@ -113,6 +127,7 @@
     },
     "primitive.spacing.1300": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 60,
         "unit": "px"
@@ -120,6 +135,7 @@
     },
     "primitive.spacing.1400": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 72,
         "unit": "px"
@@ -127,6 +143,7 @@
     },
     "primitive.spacing.1500": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 84,
         "unit": "px"
@@ -134,6 +151,7 @@
     },
     "primitive.spacing.1600": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 96,
         "unit": "px"
@@ -141,6 +159,7 @@
     },
     "primitive.spacing.1700": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 108,
         "unit": "px"
@@ -148,6 +167,7 @@
     },
     "primitive.spacing.1800": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 120,
         "unit": "px"
@@ -155,6 +175,7 @@
     },
     "primitive.spacing.1900": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 144,
         "unit": "px"
@@ -162,6 +183,7 @@
     },
     "primitive.spacing.2000": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 168,
         "unit": "px"
@@ -169,6 +191,7 @@
     },
     "primitive.spacing.2100": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 192,
         "unit": "px"
@@ -176,6 +199,7 @@
     },
     "primitive.color.white": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -188,6 +212,7 @@
     },
     "primitive.color.neutral.100": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -200,6 +225,7 @@
     },
     "primitive.color.neutral.200": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -212,6 +238,7 @@
     },
     "primitive.color.neutral.300": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -224,6 +251,7 @@
     },
     "primitive.color.neutral.400": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -236,6 +264,7 @@
     },
     "primitive.color.neutral.500": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -248,6 +277,7 @@
     },
     "primitive.color.neutral.600": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -260,6 +290,7 @@
     },
     "primitive.color.neutral.700": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -272,6 +303,7 @@
     },
     "primitive.color.neutral.800": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -284,6 +316,7 @@
     },
     "primitive.color.neutral.900": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -296,6 +329,7 @@
     },
     "primitive.color.neutral.1000": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -308,6 +342,7 @@
     },
     "primitive.color.neutral.1100": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -320,6 +355,7 @@
     },
     "primitive.color.neutral.1200": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -332,6 +368,7 @@
     },
     "primitive.color.red.100": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -344,6 +381,7 @@
     },
     "primitive.color.red.200": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -356,6 +394,7 @@
     },
     "primitive.color.red.300": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -368,6 +407,7 @@
     },
     "primitive.color.red.400": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -380,6 +420,7 @@
     },
     "primitive.color.red.500": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -392,6 +433,7 @@
     },
     "primitive.color.red.600": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -404,6 +446,7 @@
     },
     "primitive.color.red.700": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -416,6 +459,7 @@
     },
     "primitive.color.red.800": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -428,6 +472,7 @@
     },
     "primitive.color.red.900": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -440,6 +485,7 @@
     },
     "primitive.color.red.1000": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -452,6 +498,7 @@
     },
     "primitive.color.red.1100": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -464,6 +511,7 @@
     },
     "primitive.color.red.1200": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -476,6 +524,7 @@
     },
     "primitive.color.orange.100": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -488,6 +537,7 @@
     },
     "primitive.color.orange.200": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -500,6 +550,7 @@
     },
     "primitive.color.orange.300": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -512,6 +563,7 @@
     },
     "primitive.color.orange.400": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -524,6 +576,7 @@
     },
     "primitive.color.orange.500": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -536,6 +589,7 @@
     },
     "primitive.color.orange.600": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -548,6 +602,7 @@
     },
     "primitive.color.orange.700": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -560,6 +615,7 @@
     },
     "primitive.color.orange.800": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -572,6 +628,7 @@
     },
     "primitive.color.orange.900": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -584,6 +641,7 @@
     },
     "primitive.color.orange.1000": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -596,6 +654,7 @@
     },
     "primitive.color.orange.1100": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -608,6 +667,7 @@
     },
     "primitive.color.orange.1200": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -620,6 +680,7 @@
     },
     "primitive.color.yellow.100": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -632,6 +693,7 @@
     },
     "primitive.color.yellow.200": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -644,6 +706,7 @@
     },
     "primitive.color.yellow.300": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -656,6 +719,7 @@
     },
     "primitive.color.yellow.400": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -668,6 +732,7 @@
     },
     "primitive.color.yellow.500": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -680,6 +745,7 @@
     },
     "primitive.color.yellow.600": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -692,6 +758,7 @@
     },
     "primitive.color.yellow.700": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -704,6 +771,7 @@
     },
     "primitive.color.yellow.800": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -716,6 +784,7 @@
     },
     "primitive.color.yellow.900": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -728,6 +797,7 @@
     },
     "primitive.color.yellow.1000": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -740,6 +810,7 @@
     },
     "primitive.color.yellow.1100": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -752,6 +823,7 @@
     },
     "primitive.color.yellow.1200": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -764,6 +836,7 @@
     },
     "primitive.color.chartreuse.100": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -776,6 +849,7 @@
     },
     "primitive.color.chartreuse.200": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -788,6 +862,7 @@
     },
     "primitive.color.chartreuse.300": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -800,6 +875,7 @@
     },
     "primitive.color.chartreuse.400": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -812,6 +888,7 @@
     },
     "primitive.color.chartreuse.500": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -824,6 +901,7 @@
     },
     "primitive.color.chartreuse.600": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -836,6 +914,7 @@
     },
     "primitive.color.chartreuse.700": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -848,6 +927,7 @@
     },
     "primitive.color.chartreuse.800": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -860,6 +940,7 @@
     },
     "primitive.color.chartreuse.900": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -872,6 +953,7 @@
     },
     "primitive.color.chartreuse.1000": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -884,6 +966,7 @@
     },
     "primitive.color.chartreuse.1100": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -896,6 +979,7 @@
     },
     "primitive.color.chartreuse.1200": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -908,6 +992,7 @@
     },
     "primitive.color.green.100": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -920,6 +1005,7 @@
     },
     "primitive.color.green.200": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -932,6 +1018,7 @@
     },
     "primitive.color.green.300": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -944,6 +1031,7 @@
     },
     "primitive.color.green.400": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -956,6 +1044,7 @@
     },
     "primitive.color.green.500": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -968,6 +1057,7 @@
     },
     "primitive.color.green.600": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -980,6 +1070,7 @@
     },
     "primitive.color.green.700": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -992,6 +1083,7 @@
     },
     "primitive.color.green.800": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1004,6 +1096,7 @@
     },
     "primitive.color.green.900": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1016,6 +1109,7 @@
     },
     "primitive.color.green.1000": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1028,6 +1122,7 @@
     },
     "primitive.color.green.1100": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1040,6 +1135,7 @@
     },
     "primitive.color.green.1200": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1052,6 +1148,7 @@
     },
     "primitive.color.spring.100": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1064,6 +1161,7 @@
     },
     "primitive.color.spring.200": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1076,6 +1174,7 @@
     },
     "primitive.color.spring.300": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1088,6 +1187,7 @@
     },
     "primitive.color.spring.400": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1100,6 +1200,7 @@
     },
     "primitive.color.spring.500": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1112,6 +1213,7 @@
     },
     "primitive.color.spring.600": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1124,6 +1226,7 @@
     },
     "primitive.color.spring.700": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1136,6 +1239,7 @@
     },
     "primitive.color.spring.800": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1148,6 +1252,7 @@
     },
     "primitive.color.spring.900": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1160,6 +1265,7 @@
     },
     "primitive.color.spring.1000": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1172,6 +1278,7 @@
     },
     "primitive.color.spring.1100": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1184,6 +1291,7 @@
     },
     "primitive.color.spring.1200": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1196,6 +1304,7 @@
     },
     "primitive.color.cyan.100": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1208,6 +1317,7 @@
     },
     "primitive.color.cyan.200": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1220,6 +1330,7 @@
     },
     "primitive.color.cyan.300": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1232,6 +1343,7 @@
     },
     "primitive.color.cyan.400": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1244,6 +1356,7 @@
     },
     "primitive.color.cyan.500": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1256,6 +1369,7 @@
     },
     "primitive.color.cyan.600": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1268,6 +1382,7 @@
     },
     "primitive.color.cyan.700": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1280,6 +1395,7 @@
     },
     "primitive.color.cyan.800": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1292,6 +1408,7 @@
     },
     "primitive.color.cyan.900": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1304,6 +1421,7 @@
     },
     "primitive.color.cyan.1000": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1316,6 +1434,7 @@
     },
     "primitive.color.cyan.1100": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1328,6 +1447,7 @@
     },
     "primitive.color.cyan.1200": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1340,6 +1460,7 @@
     },
     "primitive.color.azure.100": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1352,6 +1473,7 @@
     },
     "primitive.color.azure.200": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1364,6 +1486,7 @@
     },
     "primitive.color.azure.300": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1376,6 +1499,7 @@
     },
     "primitive.color.azure.400": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1388,6 +1512,7 @@
     },
     "primitive.color.azure.500": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1400,6 +1525,7 @@
     },
     "primitive.color.azure.600": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1412,6 +1538,7 @@
     },
     "primitive.color.azure.700": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1424,6 +1551,7 @@
     },
     "primitive.color.azure.800": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1436,6 +1564,7 @@
     },
     "primitive.color.azure.900": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1448,6 +1577,7 @@
     },
     "primitive.color.azure.1000": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1460,6 +1590,7 @@
     },
     "primitive.color.azure.1100": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1472,6 +1603,7 @@
     },
     "primitive.color.azure.1200": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1484,6 +1616,7 @@
     },
     "primitive.color.blue.100": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1496,6 +1629,7 @@
     },
     "primitive.color.blue.200": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1508,6 +1642,7 @@
     },
     "primitive.color.blue.300": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1520,6 +1655,7 @@
     },
     "primitive.color.blue.400": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1532,6 +1668,7 @@
     },
     "primitive.color.blue.500": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1544,6 +1681,7 @@
     },
     "primitive.color.blue.600": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1556,6 +1694,7 @@
     },
     "primitive.color.blue.700": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1568,6 +1707,7 @@
     },
     "primitive.color.blue.800": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1580,6 +1720,7 @@
     },
     "primitive.color.blue.900": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1592,6 +1733,7 @@
     },
     "primitive.color.blue.1000": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1604,6 +1746,7 @@
     },
     "primitive.color.blue.1100": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1616,6 +1759,7 @@
     },
     "primitive.color.blue.1200": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1628,6 +1772,7 @@
     },
     "primitive.color.violet.100": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1640,6 +1785,7 @@
     },
     "primitive.color.violet.200": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1652,6 +1798,7 @@
     },
     "primitive.color.violet.300": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1664,6 +1811,7 @@
     },
     "primitive.color.violet.400": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1676,6 +1824,7 @@
     },
     "primitive.color.violet.500": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1688,6 +1837,7 @@
     },
     "primitive.color.violet.600": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1700,6 +1850,7 @@
     },
     "primitive.color.violet.700": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1712,6 +1863,7 @@
     },
     "primitive.color.violet.800": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1724,6 +1876,7 @@
     },
     "primitive.color.violet.900": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1736,6 +1889,7 @@
     },
     "primitive.color.violet.1000": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1748,6 +1902,7 @@
     },
     "primitive.color.violet.1100": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1760,6 +1915,7 @@
     },
     "primitive.color.violet.1200": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1772,6 +1928,7 @@
     },
     "primitive.color.magenta.100": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1784,6 +1941,7 @@
     },
     "primitive.color.magenta.200": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1796,6 +1954,7 @@
     },
     "primitive.color.magenta.300": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1808,6 +1967,7 @@
     },
     "primitive.color.magenta.400": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1820,6 +1980,7 @@
     },
     "primitive.color.magenta.500": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1832,6 +1993,7 @@
     },
     "primitive.color.magenta.600": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1844,6 +2006,7 @@
     },
     "primitive.color.magenta.700": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1856,6 +2019,7 @@
     },
     "primitive.color.magenta.800": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1868,6 +2032,7 @@
     },
     "primitive.color.magenta.900": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1880,6 +2045,7 @@
     },
     "primitive.color.magenta.1000": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1892,6 +2058,7 @@
     },
     "primitive.color.magenta.1100": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1904,6 +2071,7 @@
     },
     "primitive.color.magenta.1200": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1916,6 +2084,7 @@
     },
     "primitive.color.rose.100": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1928,6 +2097,7 @@
     },
     "primitive.color.rose.200": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1940,6 +2110,7 @@
     },
     "primitive.color.rose.300": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1952,6 +2123,7 @@
     },
     "primitive.color.rose.400": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1964,6 +2136,7 @@
     },
     "primitive.color.rose.500": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1976,6 +2149,7 @@
     },
     "primitive.color.rose.600": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -1988,6 +2162,7 @@
     },
     "primitive.color.rose.700": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2000,6 +2175,7 @@
     },
     "primitive.color.rose.800": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2012,6 +2188,7 @@
     },
     "primitive.color.rose.900": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2024,6 +2201,7 @@
     },
     "primitive.color.rose.1000": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2036,6 +2214,7 @@
     },
     "primitive.color.rose.1100": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2048,6 +2227,7 @@
     },
     "primitive.color.rose.1200": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2060,6 +2240,7 @@
     },
     "primitive.color.black": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2072,6 +2253,7 @@
     },
     "primitive.color.alpha.brand.20": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2085,6 +2267,7 @@
     },
     "primitive.color.alpha.brand.08": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2098,6 +2281,7 @@
     },
     "primitive.color.alpha.black.20": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2111,6 +2295,7 @@
     },
     "primitive.color.alpha.black.40": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2124,6 +2309,7 @@
     },
     "primitive.color.alpha.black.48": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2137,6 +2323,7 @@
     },
     "primitive.color.alpha.black.56": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2150,6 +2337,7 @@
     },
     "primitive.color.alpha.black.64": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2163,6 +2351,7 @@
     },
     "primitive.color.alpha.black.92": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2176,6 +2365,7 @@
     },
     "primitive.color.alpha.black.08": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2189,6 +2379,7 @@
     },
     "primitive.color.alpha.black.03": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2202,6 +2393,7 @@
     },
     "primitive.color.alpha.black.02": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2215,6 +2407,7 @@
     },
     "primitive.color.alpha.white.16": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2228,6 +2421,7 @@
     },
     "primitive.color.alpha.white.24": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2241,6 +2435,7 @@
     },
     "primitive.color.alpha.white.40": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2254,6 +2449,7 @@
     },
     "primitive.color.alpha.white.48": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2267,6 +2463,7 @@
     },
     "primitive.color.alpha.white.56": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2280,6 +2477,7 @@
     },
     "primitive.color.alpha.white.68": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2293,6 +2491,7 @@
     },
     "primitive.color.alpha.white.80": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2306,6 +2505,7 @@
     },
     "primitive.color.alpha.white.88": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2319,6 +2519,7 @@
     },
     "primitive.color.alpha.white.94": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2332,6 +2533,7 @@
     },
     "primitive.color.alpha.white.04": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2345,6 +2547,7 @@
     },
     "primitive.color.alpha.white.08": {
       "layer": "primitive",
+      "$type": "color",
       "$value": {
         "colorSpace": "srgb",
         "components": [
@@ -2374,30 +2577,37 @@
     },
     "primitive.effect.filter.grayscale.0": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0
     },
     "primitive.effect.filter.grayscale.100": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 1
     },
     "primitive.effect.opacity.40": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.4
     },
     "primitive.effect.opacity.64": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.64
     },
     "primitive.effect.opacity.84": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.84
     },
     "primitive.effect.opacity.08": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.08
     },
     "primitive.effect.shadow.blur.100": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 4,
         "unit": "px"
@@ -2405,6 +2615,7 @@
     },
     "primitive.effect.shadow.offset-x.100": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 2,
         "unit": "px"
@@ -2412,6 +2623,7 @@
     },
     "primitive.effect.shadow.offset-y.100": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 2,
         "unit": "px"
@@ -2419,6 +2631,7 @@
     },
     "primitive.effect.shadow.spread.0": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 0,
         "unit": "px"
@@ -2426,6 +2639,7 @@
     },
     "primitive.effect.stroke.inset": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 4,
         "unit": "px"
@@ -2433,6 +2647,7 @@
     },
     "primitive.effect.stroke.outset": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": -4,
         "unit": "px"
@@ -2440,6 +2655,7 @@
     },
     "primitive.motion.duration.0": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 0,
         "unit": "ms"
@@ -2447,6 +2663,7 @@
     },
     "primitive.motion.duration.50": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 50,
         "unit": "ms"
@@ -2454,6 +2671,7 @@
     },
     "primitive.motion.duration.83": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 83.333,
         "unit": "ms"
@@ -2461,6 +2679,7 @@
     },
     "primitive.motion.duration.100": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 100,
         "unit": "ms"
@@ -2468,6 +2687,7 @@
     },
     "primitive.motion.duration.125": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 125,
         "unit": "ms"
@@ -2475,6 +2695,7 @@
     },
     "primitive.motion.duration.150": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 150,
         "unit": "ms"
@@ -2482,6 +2703,7 @@
     },
     "primitive.motion.duration.167": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 166.667,
         "unit": "ms"
@@ -2489,6 +2711,7 @@
     },
     "primitive.motion.duration.200": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 200,
         "unit": "ms"
@@ -2496,6 +2719,7 @@
     },
     "primitive.motion.duration.250": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 250,
         "unit": "ms"
@@ -2503,6 +2727,7 @@
     },
     "primitive.motion.duration.300": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 300,
         "unit": "ms"
@@ -2510,6 +2735,7 @@
     },
     "primitive.motion.duration.333": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 333.333,
         "unit": "ms"
@@ -2517,6 +2743,7 @@
     },
     "primitive.motion.duration.600": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 640,
         "unit": "ms"
@@ -2524,6 +2751,7 @@
     },
     "primitive.motion.duration.1300": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 1333,
         "unit": "ms"
@@ -2531,6 +2759,7 @@
     },
     "primitive.motion.duration.3000": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 3000,
         "unit": "ms"
@@ -2538,6 +2767,7 @@
     },
     "primitive.motion.duration.5000": {
       "layer": "primitive",
+      "$type": "duration",
       "$value": {
         "value": 5000,
         "unit": "ms"
@@ -2545,6 +2775,7 @@
     },
     "primitive.motion.easing.ease-out": {
       "layer": "primitive",
+      "$type": "cubicBezier",
       "$value": [
         0,
         0,
@@ -2554,6 +2785,7 @@
     },
     "primitive.motion.easing.ease-in": {
       "layer": "primitive",
+      "$type": "cubicBezier",
       "$value": [
         0.32,
         0,
@@ -2563,6 +2795,7 @@
     },
     "primitive.motion.easing.ease-in-out": {
       "layer": "primitive",
+      "$type": "cubicBezier",
       "$value": [
         0.25,
         0,
@@ -2572,6 +2805,7 @@
     },
     "primitive.motion.easing.emphasized": {
       "layer": "primitive",
+      "$type": "cubicBezier",
       "$value": [
         0.518,
         0,
@@ -2581,6 +2815,7 @@
     },
     "primitive.radius.100": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 1,
         "unit": "px"
@@ -2588,6 +2823,7 @@
     },
     "primitive.radius.200": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 2,
         "unit": "px"
@@ -2595,6 +2831,7 @@
     },
     "primitive.radius.300": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 3,
         "unit": "px"
@@ -2602,6 +2839,7 @@
     },
     "primitive.radius.400": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 4,
         "unit": "px"
@@ -2609,6 +2847,7 @@
     },
     "primitive.radius.500": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 6,
         "unit": "px"
@@ -2894,18 +3133,22 @@
     },
     "primitive.typography.decoration.offset.100": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.24
     },
     "primitive.typography.decoration.offset.150": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.29
     },
     "primitive.typography.decoration.offset.200": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.34
     },
     "primitive.typography.font-family.mono": {
       "layer": "primitive",
+      "$type": "fontFamily",
       "$value": [
         "Berkeley Mono",
         "ui-monospace",
@@ -2914,6 +3157,7 @@
     },
     "primitive.typography.font-size.25": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 10,
         "unit": "px"
@@ -2921,6 +3165,7 @@
     },
     "primitive.typography.font-size.50": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 12,
         "unit": "px"
@@ -2928,6 +3173,7 @@
     },
     "primitive.typography.font-size.100": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 14,
         "unit": "px"
@@ -2935,6 +3181,7 @@
     },
     "primitive.typography.font-size.200": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 16,
         "unit": "px"
@@ -2942,6 +3189,7 @@
     },
     "primitive.typography.font-size.300": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 18,
         "unit": "px"
@@ -2949,6 +3197,7 @@
     },
     "primitive.typography.font-size.400": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 20,
         "unit": "px"
@@ -2956,6 +3205,7 @@
     },
     "primitive.typography.font-size.500": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 24,
         "unit": "px"
@@ -2963,6 +3213,7 @@
     },
     "primitive.typography.font-size.600": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 28,
         "unit": "px"
@@ -2970,6 +3221,7 @@
     },
     "primitive.typography.font-size.700": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 32,
         "unit": "px"
@@ -2977,6 +3229,7 @@
     },
     "primitive.typography.font-size.800": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 36,
         "unit": "px"
@@ -2984,6 +3237,7 @@
     },
     "primitive.typography.font-size.900": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 42,
         "unit": "px"
@@ -2991,6 +3245,7 @@
     },
     "primitive.typography.font-size.1000": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 48,
         "unit": "px"
@@ -2998,6 +3253,7 @@
     },
     "primitive.typography.font-size.1100": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 62,
         "unit": "px"
@@ -3005,6 +3261,7 @@
     },
     "primitive.typography.font-size.1200": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 84,
         "unit": "px"
@@ -3012,6 +3269,7 @@
     },
     "primitive.typography.font-size.1300": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 120,
         "unit": "px"
@@ -3019,6 +3277,7 @@
     },
     "primitive.typography.font-size.1400": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 180,
         "unit": "px"
@@ -3026,6 +3285,7 @@
     },
     "primitive.typography.font-size.1500": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 240,
         "unit": "px"
@@ -3033,6 +3293,7 @@
     },
     "primitive.typography.font-size.1600": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 360,
         "unit": "px"
@@ -3040,58 +3301,72 @@
     },
     "primitive.typography.font-stretch.100": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 60
     },
     "primitive.typography.font-stretch.200": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 80
     },
     "primitive.typography.font-stretch.225": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 82.5
     },
     "primitive.typography.font-stretch.250": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 85
     },
     "primitive.typography.font-stretch.275": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 87.5
     },
     "primitive.typography.font-stretch.300": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 90
     },
     "primitive.typography.font-stretch.320": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 92.5
     },
     "primitive.typography.font-stretch.340": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 94
     },
     "primitive.typography.font-stretch.350": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 95
     },
     "primitive.typography.font-stretch.360": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 96.25
     },
     "primitive.typography.font-stretch.370": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 97.5
     },
     "primitive.typography.font-stretch.380": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 98.25
     },
     "primitive.typography.font-stretch.390": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 99.25
     },
     "primitive.typography.font-stretch.400": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 100
     },
     "primitive.typography.font-variation-settings.default": {
@@ -3104,58 +3379,72 @@
     },
     "primitive.typography.font-weight.100": {
       "layer": "primitive",
+      "$type": "fontWeight",
       "$value": 100
     },
     "primitive.typography.font-weight.125": {
       "layer": "primitive",
+      "$type": "fontWeight",
       "$value": 116
     },
     "primitive.typography.font-weight.150": {
       "layer": "primitive",
+      "$type": "fontWeight",
       "$value": 150
     },
     "primitive.typography.font-weight.200": {
       "layer": "primitive",
+      "$type": "fontWeight",
       "$value": 200
     },
     "primitive.typography.font-weight.250": {
       "layer": "primitive",
+      "$type": "fontWeight",
       "$value": 250
     },
     "primitive.typography.font-weight.300": {
       "layer": "primitive",
+      "$type": "fontWeight",
       "$value": 300
     },
     "primitive.typography.font-weight.350": {
       "layer": "primitive",
+      "$type": "fontWeight",
       "$value": 366
     },
     "primitive.typography.font-weight.400": {
       "layer": "primitive",
+      "$type": "fontWeight",
       "$value": 400
     },
     "primitive.typography.font-weight.450": {
       "layer": "primitive",
+      "$type": "fontWeight",
       "$value": 433
     },
     "primitive.typography.font-weight.500": {
       "layer": "primitive",
+      "$type": "fontWeight",
       "$value": 466
     },
     "primitive.typography.font-weight.600": {
       "layer": "primitive",
+      "$type": "fontWeight",
       "$value": 500
     },
     "primitive.typography.font-weight.650": {
       "layer": "primitive",
+      "$type": "fontWeight",
       "$value": 533
     },
     "primitive.typography.font-weight.700": {
       "layer": "primitive",
+      "$type": "fontWeight",
       "$value": 566
     },
     "primitive.typography.leading.100": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 24,
         "unit": "px"
@@ -3163,6 +3452,7 @@
     },
     "primitive.typography.leading.133": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 27,
         "unit": "px"
@@ -3170,6 +3460,7 @@
     },
     "primitive.typography.leading.150": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 28,
         "unit": "px"
@@ -3177,6 +3468,7 @@
     },
     "primitive.typography.leading.166": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 30,
         "unit": "px"
@@ -3184,6 +3476,7 @@
     },
     "primitive.typography.leading.175": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 32,
         "unit": "px"
@@ -3191,6 +3484,7 @@
     },
     "primitive.typography.leading.200": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 36,
         "unit": "px"
@@ -3198,6 +3492,7 @@
     },
     "primitive.typography.leading.250": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 42,
         "unit": "px"
@@ -3205,6 +3500,7 @@
     },
     "primitive.typography.leading.300": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 48,
         "unit": "px"
@@ -3212,6 +3508,7 @@
     },
     "primitive.typography.leading.350": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 54,
         "unit": "px"
@@ -3219,6 +3516,7 @@
     },
     "primitive.typography.leading.400": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 60,
         "unit": "px"
@@ -3226,6 +3524,7 @@
     },
     "primitive.typography.leading.500": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 72,
         "unit": "px"
@@ -3233,6 +3532,7 @@
     },
     "primitive.typography.leading.600": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 96,
         "unit": "px"
@@ -3240,6 +3540,7 @@
     },
     "primitive.typography.leading.700": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 120,
         "unit": "px"
@@ -3247,6 +3548,7 @@
     },
     "primitive.typography.letter-spacing.0": {
       "layer": "primitive",
+      "$type": "dimension",
       "$value": {
         "value": 0,
         "unit": "px"
@@ -3254,90 +3556,112 @@
     },
     "primitive.typography.line-height.100": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 1
     },
     "primitive.typography.line-height.200": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 1.142857
     },
     "primitive.typography.line-height.300": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 1.16129
     },
     "primitive.typography.line-height.400": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 1.25
     },
     "primitive.typography.line-height.500": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 1.285714
     },
     "primitive.typography.line-height.600": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 1.333333
     },
     "primitive.typography.line-height.700": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 1.354839
     },
     "primitive.typography.line-height.800": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 1.5
     },
     "primitive.typography.line-height.900": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 1.714286
     },
     "primitive.typography.line-height.1000": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 1.8
     },
     "primitive.typography.measure.default": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 35.25
     },
     "primitive.typography.measure.sm": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 31.75
     },
     "primitive.typography.metric.mono.ascent": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.956
     },
     "primitive.typography.metric.mono.cap-balance": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.031
     },
     "primitive.typography.metric.mono.cap-height": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.68
     },
     "primitive.typography.metric.mono.cell.height": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 1.2
     },
     "primitive.typography.metric.mono.cell.width": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.6
     },
     "primitive.typography.metric.mono.cell.width-condensed": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.45
     },
     "primitive.typography.metric.mono.descender": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.215
     },
     "primitive.typography.metric.mono.overshoot": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.01
     },
     "primitive.typography.metric.mono.side-bearing.pair": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.17
     },
     "primitive.typography.metric.mono.side-bearing.single": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0.085
     },
     "primitive.typography.type-step.50.font-size": {
@@ -3684,14 +4008,17 @@
     },
     "primitive.typography.word-spacing.default": {
       "layer": "primitive",
+      "$type": "number",
       "$value": -0.17
     },
     "primitive.typography.word-spacing.monospaced": {
       "layer": "primitive",
+      "$type": "number",
       "$value": 0
     },
     "motion.duration.0": {
       "layer": "semantic",
+      "$type": "duration",
       "$description": "Instantaneous duration.",
       "$value": {
         "value": 0,
@@ -3700,6 +4027,7 @@
     },
     "motion.duration.50": {
       "layer": "semantic",
+      "$type": "duration",
       "$description": "Micro duration step.",
       "$value": {
         "value": 50,
@@ -3708,6 +4036,7 @@
     },
     "motion.duration.100": {
       "layer": "semantic",
+      "$type": "duration",
       "$description": "Default duration. Pick the step that matches the size and emphasis of the motion.",
       "$value": {
         "value": 100,
@@ -3716,6 +4045,7 @@
     },
     "motion.duration.150": {
       "layer": "semantic",
+      "$type": "duration",
       "$description": "Quick duration step.",
       "$value": {
         "value": 150,
@@ -3724,6 +4054,7 @@
     },
     "motion.duration.200": {
       "layer": "semantic",
+      "$type": "duration",
       "$description": "Moderate duration step.",
       "$value": {
         "value": 200,
@@ -3732,6 +4063,7 @@
     },
     "motion.duration.250": {
       "layer": "semantic",
+      "$type": "duration",
       "$description": "Comfortable duration step.",
       "$value": {
         "value": 250,
@@ -3740,6 +4072,7 @@
     },
     "motion.duration.300": {
       "layer": "semantic",
+      "$type": "duration",
       "$description": "Extended duration step.",
       "$value": {
         "value": 300,
@@ -3748,6 +4081,7 @@
     },
     "motion.duration.600": {
       "layer": "semantic",
+      "$type": "duration",
       "$description": "Long duration step.",
       "$value": {
         "value": 640,
@@ -3756,6 +4090,7 @@
     },
     "motion.duration.1300": {
       "layer": "semantic",
+      "$type": "duration",
       "$description": "Longer duration step. Use for one-shot sequences (e.g. the animated logo boot).",
       "$value": {
         "value": 1333,
@@ -3764,6 +4099,7 @@
     },
     "motion.duration.3000": {
       "layer": "semantic",
+      "$type": "duration",
       "$description": "Ambient duration step.",
       "$value": {
         "value": 3000,
@@ -3772,6 +4108,7 @@
     },
     "motion.duration.5000": {
       "layer": "semantic",
+      "$type": "duration",
       "$description": "Long ambient duration step.",
       "$value": {
         "value": 5000,
@@ -3780,6 +4117,7 @@
     },
     "motion.frame.fast": {
       "layer": "semantic",
+      "$type": "duration",
       "$description": "Frame period for stepped graphic motion, 12fps (on twos). Use for redraws that follow the pointer; not for UI transitions.",
       "$value": {
         "value": 83.333,
@@ -3788,6 +4126,7 @@
     },
     "motion.frame.default": {
       "layer": "semantic",
+      "$type": "duration",
       "$description": "Default frame period for stepped graphic motion, 8fps (on threes). Use for dissolves, scans and lighting changes; not for UI transitions.",
       "$value": {
         "value": 125,
@@ -3796,6 +4135,7 @@
     },
     "motion.frame.slow": {
       "layer": "semantic",
+      "$type": "duration",
       "$description": "Frame period for stepped graphic motion, 6fps (on fours). Use for ambient drift; not for UI transitions.",
       "$value": {
         "value": 166.667,
@@ -3804,6 +4144,7 @@
     },
     "motion.frame.tick": {
       "layer": "semantic",
+      "$type": "duration",
       "$description": "Frame period for stepped graphic motion, 3fps (on eights). Use for palette cycles and slow ramps; not for UI transitions.",
       "$value": {
         "value": 333.333,
@@ -3812,6 +4153,7 @@
     },
     "motion.easing.ease-in": {
       "layer": "semantic",
+      "$type": "cubicBezier",
       "$description": "Ease-in curve. Use for elements leaving the viewport — slow start, accelerating exit.",
       "$value": [
         0.32,
@@ -3822,6 +4164,7 @@
     },
     "motion.easing.ease-in-out": {
       "layer": "semantic",
+      "$type": "cubicBezier",
       "$description": "Ease-in-out curve. Use for movements that both originate and settle on screen (e.g. expansions in place).",
       "$value": [
         0.25,
@@ -3832,6 +4175,7 @@
     },
     "motion.easing.ease-out": {
       "layer": "semantic",
+      "$type": "cubicBezier",
       "$description": "Ease-out curve. Use for elements entering the viewport — fast start, gentle settle.",
       "$value": [
         0,
@@ -3842,6 +4186,7 @@
     },
     "motion.easing.emphasized": {
       "layer": "semantic",
+      "$type": "cubicBezier",
       "$description": "Emphasised easing curve. Use for transitions that should feel more expressive.",
       "$value": [
         0.518,
@@ -3882,6 +4227,7 @@
     },
     "radius.2xs": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Radius 2xs. Minimal rounding for very small elements (default focus rings, small boxes).",
       "$value": {
         "value": 1,
@@ -3890,6 +4236,7 @@
     },
     "radius.xs": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Radius xs. Small rounding for compact UI elements (menu items, code spans), or for elements where relative size shouldn't be assumed (images).",
       "$value": {
         "value": 2,
@@ -3898,6 +4245,7 @@
     },
     "radius.sm": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Radius sm. Moderate rounding for medium-scale UI surfaces.",
       "$value": {
         "value": 3,
@@ -3906,6 +4254,7 @@
     },
     "radius.md": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Radius md. Default rounding for standard UI surfaces (alerts, code blocks). Pick t-shirt sizes when the element's shortest side is unknown — match the size to the component's relative scale.",
       "$value": {
         "value": 4,
@@ -3914,6 +4263,7 @@
     },
     "radius.lg": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Radius lg. Pronounced rounding for large surfaces (cards, panels).",
       "$value": {
         "value": 6,
@@ -4297,6 +4647,7 @@
     },
     "shape.dither.cell.sm": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Dither cell width, sm (2px). Four cells make a tile.",
       "$value": {
         "value": 2,
@@ -4305,6 +4656,7 @@
     },
     "shape.dither.cell.md": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Dither cell width, md (3px). Four cells make a tile.",
       "$value": {
         "value": 3,
@@ -4313,6 +4665,7 @@
     },
     "shape.dither.cell.lg": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Dither cell width, lg (6px). Four cells make a tile.",
       "$value": {
         "value": 6,
@@ -4321,6 +4674,7 @@
     },
     "shape.dither.cell.xl": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Dither cell width, xl (12px). Four cells make a tile.",
       "$value": {
         "value": 12,
@@ -4329,6 +4683,7 @@
     },
     "shape.dither.tile.sm": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Dither tile size, sm (8px): four 2px cells. Use as the mask size.",
       "$value": {
         "value": 8,
@@ -4337,6 +4692,7 @@
     },
     "shape.dither.tile.md": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Dither tile size, md (12px): four 3px cells. Use as the mask size.",
       "$value": {
         "value": 12,
@@ -4345,6 +4701,7 @@
     },
     "shape.dither.tile.lg": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Dither tile size, lg (24px): four 6px cells. Use as the mask size.",
       "$value": {
         "value": 24,
@@ -4353,6 +4710,7 @@
     },
     "shape.dither.tile.xl": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Dither tile size, xl (48px): four 12px cells. Use as the mask size.",
       "$value": {
         "value": 48,
@@ -4361,6 +4719,7 @@
     },
     "typography.font-family.default": {
       "layer": "semantic",
+      "$type": "fontFamily",
       "$description": "Default font family. Use as the system's standard typeface.",
       "$value": [
         "Berkeley Mono",
@@ -4370,21 +4729,25 @@
     },
     "typography.font-stretch.normal": {
       "layer": "semantic",
+      "$type": "number",
       "$description": "Normal font width. Use as the system's standard type width.",
       "$value": 100
     },
     "typography.font-stretch.semi-condensed": {
       "layer": "semantic",
+      "$type": "number",
       "$description": "Semi-condensed font width. A subtly narrower alternative to normal.",
       "$value": 90
     },
     "typography.font-stretch.condensed": {
       "layer": "semantic",
+      "$type": "number",
       "$description": "Condensed font width. Use where horizontal space is tight (e.g. badges, avatars).",
       "$value": 80
     },
     "typography.font-stretch.ultra-condensed": {
       "layer": "semantic",
+      "$type": "number",
       "$description": "Ultra-condensed font width. The narrowest width; use sparingly for dense numeric/marker contexts.",
       "$value": 60
     },
@@ -4400,31 +4763,37 @@
     },
     "typography.font-weight.thin": {
       "layer": "semantic",
+      "$type": "fontWeight",
       "$description": "Thin font weight. The lightest display weight.",
       "$value": 100
     },
     "typography.font-weight.light": {
       "layer": "semantic",
+      "$type": "fontWeight",
       "$description": "Light font weight. Use for display headings.",
       "$value": 300
     },
     "typography.font-weight.regular": {
       "layer": "semantic",
+      "$type": "fontWeight",
       "$description": "Regular font weight. Use as the system's standard text weight.",
       "$value": 400
     },
     "typography.font-weight.regular-plus": {
       "layer": "semantic",
+      "$type": "fontWeight",
       "$description": "Slightly heavier regular font weight. Use for subtly emphasised text where bold would be too strong.",
       "$value": 433
     },
     "typography.font-weight.medium": {
       "layer": "semantic",
+      "$type": "fontWeight",
       "$description": "Medium font weight. Use for medium text emphasis (e.g. medium headings).",
       "$value": 466
     },
     "typography.font-weight.bold": {
       "layer": "semantic",
+      "$type": "fontWeight",
       "$description": "Bold font weight. Use for strong text emphasis (semantic `strong`/`b` elements, small headings).",
       "$value": 566
     },
@@ -4457,6 +4826,7 @@
     },
     "typography.text.body.xs.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$description": "Extra small body text. Use for the smallest body copy (microtext).",
       "$value": {
         "fontFamily": [
@@ -4484,6 +4854,7 @@
     },
     "typography.text.body.sm.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$description": "Small body text. Use for secondary copy (labels, captions, helper text) where default body would be too prominent.",
       "$value": {
         "fontFamily": [
@@ -4511,6 +4882,7 @@
     },
     "typography.text.body.md.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$description": "Default body text size.",
       "$value": {
         "fontFamily": [
@@ -4538,6 +4910,7 @@
     },
     "typography.text.body.lg.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$description": "Large body text. Use for emphasised copy (intro paragraphs, lede text).",
       "$value": {
         "fontFamily": [
@@ -4565,6 +4938,7 @@
     },
     "typography.text.body.responsive.xs.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$description": "Extra small body text. Use for the smallest body copy (microtext).",
       "$value": {
         "fontFamily": [
@@ -4673,6 +5047,7 @@
     },
     "typography.text.body.responsive.sm.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$description": "Small body text. Use for secondary copy (labels, captions, helper text) where default body would be too prominent.",
       "$value": {
         "fontFamily": [
@@ -4781,6 +5156,7 @@
     },
     "typography.text.body.responsive.md.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$description": "Default body text size.",
       "$value": {
         "fontFamily": [
@@ -4889,6 +5265,7 @@
     },
     "typography.text.body.responsive.lg.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$description": "Large body text. Use for emphasised copy (intro paragraphs, lede text).",
       "$value": {
         "fontFamily": [
@@ -4997,6 +5374,7 @@
     },
     "typography.text.heading.xs.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$description": "Extra small heading (`h6`-equivalent). Use for subsection headings.",
       "$value": {
         "fontFamily": [
@@ -5024,6 +5402,7 @@
     },
     "typography.text.heading.sm.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$description": "Small heading (`h5`-equivalent). Use for subsection headings.",
       "$value": {
         "fontFamily": [
@@ -5051,6 +5430,7 @@
     },
     "typography.text.heading.md.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$description": "Medium heading (`h4`-equivalent). Use for subsection headings.",
       "$value": {
         "fontFamily": [
@@ -5078,6 +5458,7 @@
     },
     "typography.text.heading.lg.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$description": "Large heading (`h3`-equivalent). Use for subsection headings and component-level titles (cards, panels).",
       "$value": {
         "fontFamily": [
@@ -5105,6 +5486,7 @@
     },
     "typography.text.heading.xl.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$description": "Extra large heading (`h2`-equivalent). Use for section headings.",
       "$value": {
         "fontFamily": [
@@ -5132,6 +5514,7 @@
     },
     "typography.text.heading.2xl.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$description": "2xl heading (`h1`-equivalent). Use for page titles.",
       "$value": {
         "fontFamily": [
@@ -5159,6 +5542,7 @@
     },
     "typography.text.heading.3xl.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$description": "Display heading (3xl). Use for hero/marketing headings.",
       "$value": {
         "fontFamily": [
@@ -5186,6 +5570,7 @@
     },
     "typography.text.heading.4xl.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$description": "Display heading (4xl). Matches 3xl; with responsive on it steps up to a larger hero/marketing heading on wide screens.",
       "$value": {
         "fontFamily": [
@@ -5213,6 +5598,7 @@
     },
     "typography.text.heading.responsive.xs.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$description": "Extra small heading (`h6`-equivalent). Use for subsection headings.",
       "$value": {
         "fontFamily": [
@@ -5321,6 +5707,7 @@
     },
     "typography.text.heading.responsive.sm.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$description": "Small heading (`h5`-equivalent). Use for subsection headings.",
       "$value": {
         "fontFamily": [
@@ -5429,6 +5816,7 @@
     },
     "typography.text.heading.responsive.md.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$description": "Medium heading (`h4`-equivalent). Use for subsection headings.",
       "$value": {
         "fontFamily": [
@@ -5537,6 +5925,7 @@
     },
     "typography.text.heading.responsive.lg.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$description": "Large heading (`h3`-equivalent). Use for subsection headings and component-level titles (cards, panels).",
       "$value": {
         "fontFamily": [
@@ -5662,6 +6051,7 @@
     },
     "typography.text.heading.responsive.xl.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$description": "Extra large heading (`h2`-equivalent). Use for section headings.",
       "$value": {
         "fontFamily": [
@@ -5787,6 +6177,7 @@
     },
     "typography.text.heading.responsive.2xl.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$description": "2xl heading (`h1`-equivalent). Use for page titles.",
       "$value": {
         "fontFamily": [
@@ -5912,6 +6303,7 @@
     },
     "typography.text.heading.responsive.3xl.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$description": "Display heading (3xl). Use for hero/marketing headings.",
       "$value": {
         "fontFamily": [
@@ -6037,6 +6429,7 @@
     },
     "typography.text.heading.responsive.4xl.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$description": "Display heading (4xl). Use for larger hero/marketing headings.",
       "$value": {
         "fontFamily": [
@@ -6162,6 +6555,7 @@
     },
     "typography.text.heading.responsive.display-sm.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$description": "Display heading (display-sm). Use for fluid hero/marketing headings.",
       "$value": {
         "fontFamily": [
@@ -6221,6 +6615,7 @@
     },
     "typography.text.heading.responsive.display-md.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$description": "Display heading (display-md). Use for larger fluid hero/marketing headings.",
       "$value": {
         "fontFamily": [
@@ -6280,6 +6675,7 @@
     },
     "typography.text.heading.responsive.display-lg.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$description": "Display heading (display-lg). Use for the largest fluid hero/marketing headings.",
       "$value": {
         "fontFamily": [
@@ -6339,6 +6735,7 @@
     },
     "typography.text.heading.responsive.display-xl.font": {
       "layer": "semantic",
+      "$type": "typography",
       "$description": "Display heading (display-xl). Use for voice type beyond the heading scale.",
       "$value": {
         "fontFamily": [
@@ -6398,21 +6795,25 @@
     },
     "typography.word-spacing.current": {
       "layer": "semantic",
+      "$type": "number",
       "$description": "The word spacing in effect, applied to every element; defaults to `wordSpacing.default`. Set it on a container to switch a subtree, e.g. to `wordSpacing.monospaced`; `[data-monospaced]`, `code`, `pre`, `kbd`, `samp` and `table` do so by default.",
       "$value": -0.17
     },
     "typography.word-spacing.default": {
       "layer": "semantic",
+      "$type": "number",
       "$description": "Default word spacing (in em). Tightens the space between words to suit the system's typeface.",
       "$value": -0.17
     },
     "typography.word-spacing.monospaced": {
       "layer": "semantic",
+      "$type": "number",
       "$description": "Word spacing for monospaced text (0em). Monospace glyphs carry their own even advance, so tightening word spacing would break the grid — apply to `code`, tabular data, and other mono contexts.",
       "$value": 0
     },
     "typography.leading.700": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Default leading dimension. A block size representing the line-height. An escape hatch for aligning line-heights across elements with different font sizes (e.g. a small counter beside a large heading) — reach for text composites or typeStep pairs first.",
       "$value": {
         "value": 24,
@@ -6421,6 +6822,7 @@
     },
     "typography.leading.750": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Leading step 750.",
       "$value": {
         "value": 27,
@@ -6429,6 +6831,7 @@
     },
     "typography.leading.775": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Leading step 775.",
       "$value": {
         "value": 30,
@@ -6437,6 +6840,7 @@
     },
     "typography.leading.800": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Leading step 800.",
       "$value": {
         "value": 36,
@@ -6445,6 +6849,7 @@
     },
     "typography.leading.850": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Leading step 850.",
       "$value": {
         "value": 42,
@@ -6453,6 +6858,7 @@
     },
     "typography.leading.900": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Leading step 900.",
       "$value": {
         "value": 48,
@@ -6461,6 +6867,7 @@
     },
     "typography.leading.925": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Leading step 925.",
       "$value": {
         "value": 54,
@@ -6469,6 +6876,7 @@
     },
     "typography.leading.950": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Leading step 950.",
       "$value": {
         "value": 60,
@@ -6477,6 +6885,7 @@
     },
     "typography.leading.1000": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Leading step 1000.",
       "$value": {
         "value": 72,
@@ -6485,6 +6894,7 @@
     },
     "typography.leading.1200": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Leading step 1200.",
       "$value": {
         "value": 96,
@@ -6493,6 +6903,7 @@
     },
     "typography.leading.1300": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Leading step 1300.",
       "$value": {
         "value": 120,
@@ -6501,6 +6912,7 @@
     },
     "typography.paragraph.spacing.sm": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Tighter paragraph spacing. Use in dense layouts or compact prose.",
       "$value": {
         "value": 12,
@@ -6509,6 +6921,7 @@
     },
     "typography.paragraph.spacing.default": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Default vertical spacing between paragraphs.",
       "$value": {
         "value": 24,
@@ -6517,6 +6930,7 @@
     },
     "typography.paragraph.spacing.lg": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Looser paragraph spacing. Use in editorial layouts where extra breathing room aids reading.",
       "$value": {
         "value": 36,
@@ -6585,11 +6999,13 @@
     },
     "typography.measure.tight": {
       "layer": "semantic",
+      "$type": "number",
       "$description": "Tighter measure (line length, in em). A more constrained alternative to the default.",
       "$value": 31.75
     },
     "typography.measure.default": {
       "layer": "semantic",
+      "$type": "number",
       "$description": "Default measure (line length, in em). Use as the comfortable maximum width to keep line lengths readable.",
       "$value": 35.25
     },
@@ -7114,6 +7530,7 @@
     },
     "effect.opacity.disabled": {
       "layer": "semantic",
+      "$type": "number",
       "$description": "Opacity for disabled controls. A fallback for when color treatments (e.g. muted foreground, subtle background) can't fully convey the state.",
       "$value": 0.4,
       "varyingModifiers": [
@@ -7154,6 +7571,7 @@
     },
     "effect.opacity.demoted": {
       "layer": "semantic",
+      "$type": "number",
       "$description": "Opacity for de-emphasised content. Use for elements pushed visually into the background but still perceivable (e.g. dimming surrounding content to draw attention to a focused element).",
       "$value": 0.4
     },
@@ -7198,6 +7616,7 @@
     },
     "effect.shadow.default": {
       "layer": "semantic",
+      "$type": "shadow",
       "$description": "Default elevation shadow. Use on any element that should appear lifted above the page (cards, popovers, controls).",
       "$value": {
         "color": {
@@ -7535,6 +7954,7 @@
     },
     "effect.stroke.inset": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Inset stroke. Use with outset to create a decorative offset stroke effect (e.g. on cards). Applied at the block-end and inline-end edges.",
       "$value": {
         "value": 4,
@@ -7543,6 +7963,7 @@
     },
     "effect.stroke.outset": {
       "layer": "semantic",
+      "$type": "dimension",
       "$description": "Outset stroke. Use with inset to create a decorative offset stroke effect (e.g. on cards). Applied at the block-start and inline-start edges.",
       "$value": {
         "value": -4,
@@ -7551,11 +7972,13 @@
     },
     "effect.filter.image": {
       "layer": "semantic",
+      "$type": "number",
       "$description": "Image filter. Use on imagery (photos, illustrations) to apply a styled image treatment.",
       "$value": 0
     },
     "color.brand.primary": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Primary brand color. Use for prominent brand expressions. Contrast-safe as a foreground color, but large text or non-text only on the brand, brandSecondary and brandTertiary surfaces.",
       "$value": {
         "colorSpace": "srgb",
@@ -7684,6 +8107,7 @@
     },
     "color.brand.secondary": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Secondary brand color. Use sparingly, to interrupt the primary. Contrast-safe as a foreground color, but large text or non-text only on the brand, brandSecondary and brandTertiary surfaces.",
       "$value": {
         "colorSpace": "srgb",
@@ -7812,6 +8236,7 @@
     },
     "color.brand.tertiary": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Tertiary brand color. Use rarely, for a single highlight in a view. Contrast-safe as a foreground color, but large text or non-text only on the brand, brandSecondary and brandTertiary surfaces.",
       "$value": {
         "colorSpace": "srgb",
@@ -7940,6 +8365,7 @@
     },
     "color.brand.support": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Supporting brand color. A decorative accent (e.g. strokes, patterns). Not contrast-safe; don't use for text, icons, or interactive elements.",
       "$value": {
         "colorSpace": "srgb",
@@ -8134,6 +8560,7 @@
     },
     "color.brand.support-secondary": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Secondary supporting brand color. A decorative accent (e.g. strokes, patterns). Use sparingly. Not contrast-safe; don't use for text, icons, or interactive elements.",
       "$value": {
         "colorSpace": "srgb",
@@ -8328,6 +8755,7 @@
     },
     "color.brand.support-tertiary": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Tertiary supporting brand color. A decorative accent (e.g. strokes, patterns). Use rarely. Not contrast-safe; don't use for text, icons, or interactive elements.",
       "$value": {
         "colorSpace": "srgb",
@@ -8522,6 +8950,7 @@
     },
     "color.logo.default": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Logo color. Use as the fill for the brand mark.",
       "$value": {
         "colorSpace": "srgb",
@@ -8666,6 +9095,7 @@
     },
     "color.logo.neutral": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Neutral logo color. Use when the branded logo color would clash with surrounding content (e.g. over imagery, in monochrome contexts).",
       "$value": {
         "colorSpace": "srgb",
@@ -8810,6 +9240,7 @@
     },
     "color.background.default": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Default page background. Use for the main canvas behind content.",
       "$value": {
         "colorSpace": "srgb",
@@ -9026,6 +9457,7 @@
     },
     "color.background.panel": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Elevated surface background. Use for cards, modals, and other contained surfaces that sit above the page.",
       "$value": {
         "colorSpace": "srgb",
@@ -9176,6 +9608,7 @@
     },
     "color.background.subtle": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Low-contrast surface background. Use for small discrete surfaces (inline code, zebra stripes, disabled inputs) that need light differentiation.",
       "$value": {
         "colorSpace": "srgb",
@@ -9408,6 +9841,7 @@
     },
     "color.background.scrim": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Translucent overlay. Use as a backdrop behind overlay surfaces (e.g. modals, drawers) to dim underlying content while keeping it partially visible.",
       "$value": {
         "colorSpace": "srgb",
@@ -9422,6 +9856,7 @@
     },
     "color.foreground.default": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Default foreground color. Use as the system's standard color for text and icons.",
       "$value": {
         "colorSpace": "srgb",
@@ -9552,6 +9987,7 @@
     },
     "color.foreground.prose": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Body copy color.  Slightly softer than the default foreground for visual comfort.",
       "$value": {
         "colorSpace": "srgb",
@@ -9682,6 +10118,7 @@
     },
     "color.foreground.muted.text": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Muted text color. Use for secondary text (helper copy, metadata, disabled labels) where lower emphasis is appropriate.",
       "$value": {
         "colorSpace": "srgb",
@@ -9890,6 +10327,7 @@
     },
     "color.foreground.muted.non-text": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Muted foreground for non-text shapes that should recede (e.g. inactive icons and control surfaces, slider tracks). Reduced contrast, but still perceivable.",
       "$value": {
         "colorSpace": "srgb",
@@ -10098,6 +10536,7 @@
     },
     "color.foreground.contrast": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Contrast foreground. Use for text and icons placed over saturated colored fills (brand, interactive, status, avatar) where the default foreground would lack sufficient contrast.",
       "$value": {
         "colorSpace": "srgb",
@@ -10226,6 +10665,7 @@
     },
     "color.border.default": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Default border color. Use for standard borders and dividers.",
       "$value": {
         "colorSpace": "srgb",
@@ -10434,6 +10874,7 @@
     },
     "color.border.brand": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Brand-tinted border. A decorative brand flourish (e.g. interactive cards, code blocks).",
       "$value": {
         "colorSpace": "srgb",
@@ -10628,6 +11069,7 @@
     },
     "color.border.subtle": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Low-contrast border. Use where the border should recede visually.",
       "$value": {
         "colorSpace": "srgb",
@@ -10836,6 +11278,7 @@
     },
     "color.border.strong": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "High-contrast border. Use where the border should assert visually (e.g. brand-patterned dividers).",
       "$value": {
         "colorSpace": "srgb",
@@ -11044,6 +11487,7 @@
     },
     "color.interactive.default": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Default interactive color. Use for links and primary actionable elements in their resting state.",
       "$value": {
         "colorSpace": "srgb",
@@ -11238,6 +11682,7 @@
     },
     "color.interactive.visited": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Visited interactive color for links the user has already followed. Inherits the default interactive color.",
       "$value": {
         "colorSpace": "srgb",
@@ -11432,6 +11877,7 @@
     },
     "color.interactive.hover": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Hover state color for interactive elements.",
       "$value": {
         "colorSpace": "srgb",
@@ -11626,6 +12072,7 @@
     },
     "color.interactive.focus": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Focus indicator color. Use for focus rings and keyboard-focus outlines on any interactive element.",
       "$value": {
         "colorSpace": "srgb",
@@ -11776,6 +12223,7 @@
     },
     "color.interactive.active": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Active (pressed) state color for interactive elements.",
       "$value": {
         "colorSpace": "srgb",
@@ -11970,6 +12418,7 @@
     },
     "color.interactive.neutral.default": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Neutral interactive color. Use for links and actions that shouldn't compete with brand-colored interactive elements (control labels, secondary controls, navigation).",
       "$value": {
         "colorSpace": "srgb",
@@ -12100,6 +12549,7 @@
     },
     "color.interactive.neutral.visited": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Visited state color for neutral interactive elements. Inherits the default neutral interactive color.",
       "$value": {
         "colorSpace": "srgb",
@@ -12230,6 +12680,7 @@
     },
     "color.interactive.neutral.hover": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Hover state color for neutral interactive elements.",
       "$value": {
         "colorSpace": "srgb",
@@ -12432,6 +12883,7 @@
     },
     "color.interactive.neutral.focus": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Focus state for neutral interactive elements. Inherits the standard interactive focus color for consistency across element types.",
       "$value": {
         "colorSpace": "srgb",
@@ -12582,6 +13034,7 @@
     },
     "color.interactive.neutral.active": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Active (pressed) state color for neutral interactive elements.",
       "$value": {
         "colorSpace": "srgb",
@@ -12784,6 +13237,7 @@
     },
     "color.interactive.prose.default": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Inline link color for prose. Pairs with `foreground.prose`. Tuned for sufficient contrast against the softer prose text color.",
       "$value": {
         "colorSpace": "srgb",
@@ -12978,6 +13432,7 @@
     },
     "color.interactive.prose.decoration": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Underline color for prose links in their default state. A no-op on surfaces where the default decoration line is none.",
       "$value": {
         "colorSpace": "srgb",
@@ -13150,6 +13605,7 @@
     },
     "color.interactive.prose.visited": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Visited inline prose link color.",
       "$value": {
         "colorSpace": "srgb",
@@ -13344,6 +13800,7 @@
     },
     "color.interactive.prose.hover": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Hover state color for prose links.",
       "$value": {
         "colorSpace": "srgb",
@@ -13538,6 +13995,7 @@
     },
     "color.interactive.prose.hover-decoration": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Underline color for prose links on hover.",
       "$value": {
         "colorSpace": "srgb",
@@ -13732,6 +14190,7 @@
     },
     "color.interactive.prose.focus": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Focus state color for prose links.",
       "$value": {
         "colorSpace": "srgb",
@@ -13882,6 +14341,7 @@
     },
     "color.interactive.prose.active": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Active (pressed) state color for prose links.",
       "$value": {
         "colorSpace": "srgb",
@@ -14076,6 +14536,7 @@
     },
     "color.interactive.prose.active-decoration": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Underline color for prose links during active (pressed) state.",
       "$value": {
         "colorSpace": "srgb",
@@ -14270,6 +14731,7 @@
     },
     "color.intent.info.default": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Informational status color. Use for foreground content (text, icons) and borders conveying information or neutral notices.",
       "$value": {
         "colorSpace": "srgb",
@@ -14464,6 +14926,7 @@
     },
     "color.intent.info.subtle": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Subtle info background. Use as a fill behind info messages.",
       "$value": {
         "colorSpace": "srgb",
@@ -14592,6 +15055,7 @@
     },
     "color.intent.success.default": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Success status color. Use for foreground content (text, icons) and borders conveying positive outcomes, including live or on-air state.",
       "$value": {
         "colorSpace": "srgb",
@@ -14786,6 +15250,7 @@
     },
     "color.intent.success.subtle": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Subtle success background. Use as a fill behind success messages.",
       "$value": {
         "colorSpace": "srgb",
@@ -14914,6 +15379,7 @@
     },
     "color.intent.warning.default": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Warning status color. Use for foreground content (text, icons) and borders conveying caution, including pending or unresolved state.",
       "$value": {
         "colorSpace": "srgb",
@@ -15108,6 +15574,7 @@
     },
     "color.intent.warning.subtle": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Subtle warning background. Use as a fill behind warning messages.",
       "$value": {
         "colorSpace": "srgb",
@@ -15236,6 +15703,7 @@
     },
     "color.intent.danger.default": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Danger status color. Use for foreground content (text, icons) and borders conveying failure, destructive action, or high-salience attention.",
       "$value": {
         "colorSpace": "srgb",
@@ -15430,6 +15898,7 @@
     },
     "color.intent.danger.subtle": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Subtle danger background. Use as a fill behind error messages and notification indicators.",
       "$value": {
         "colorSpace": "srgb",
@@ -15558,6 +16027,7 @@
     },
     "color.base16.00": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Base16 palette slot 00. Default background for code blocks and syntax-highlighted regions.",
       "$value": {
         "colorSpace": "srgb",
@@ -15708,6 +16178,7 @@
     },
     "color.base16.01": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Base16 palette slot 01. Lighter background variant (panels, gutters in code views).",
       "$value": {
         "colorSpace": "srgb",
@@ -15858,6 +16329,7 @@
     },
     "color.base16.02": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Base16 palette slot 02. Selection background.",
       "$value": {
         "colorSpace": "srgb",
@@ -15986,6 +16458,7 @@
     },
     "color.base16.03": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Base16 palette slot 03. Comments, invisibles, and line highlights.",
       "$value": {
         "colorSpace": "srgb",
@@ -16114,6 +16587,7 @@
     },
     "color.base16.04": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Base16 palette slot 04. Dark foreground for status bars and chrome around code blocks.",
       "$value": {
         "colorSpace": "srgb",
@@ -16242,6 +16716,7 @@
     },
     "color.base16.05": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Base16 palette slot 05. Default foreground color for code text.",
       "$value": {
         "colorSpace": "srgb",
@@ -16370,6 +16845,7 @@
     },
     "color.base16.06": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Base16 palette slot 06. Light foreground variant for emphasised tokens.",
       "$value": {
         "colorSpace": "srgb",
@@ -16498,6 +16974,7 @@
     },
     "color.base16.07": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Base16 palette slot 07. Light background variant.",
       "$value": {
         "colorSpace": "srgb",
@@ -16626,6 +17103,7 @@
     },
     "color.base16.08": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Base16 palette slot 08. Variables, errors, and deletions.",
       "$value": {
         "colorSpace": "srgb",
@@ -16754,6 +17232,7 @@
     },
     "color.base16.09": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Base16 palette slot 09. Integers, booleans, constants, and numeric literals.",
       "$value": {
         "colorSpace": "srgb",
@@ -16882,6 +17361,7 @@
     },
     "color.base16.0a": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Base16 palette slot 0a. Classes, search highlight backgrounds.",
       "$value": {
         "colorSpace": "srgb",
@@ -17010,6 +17490,7 @@
     },
     "color.base16.0b": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Base16 palette slot 0b. Strings, additions, and inherited colors.",
       "$value": {
         "colorSpace": "srgb",
@@ -17138,6 +17619,7 @@
     },
     "color.base16.0c": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Base16 palette slot 0c. Regular expressions and escape characters.",
       "$value": {
         "colorSpace": "srgb",
@@ -17266,6 +17748,7 @@
     },
     "color.base16.0d": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Base16 palette slot 0d. Functions, methods, and headings.",
       "$value": {
         "colorSpace": "srgb",
@@ -17394,6 +17877,7 @@
     },
     "color.base16.0e": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Base16 palette slot 0e. Keywords, storage, and language directives.",
       "$value": {
         "colorSpace": "srgb",
@@ -17522,6 +18006,7 @@
     },
     "color.base16.0f": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Base16 palette slot 0f. Deprecated, opening/closing tags, and embedded language markers.",
       "$value": {
         "colorSpace": "srgb",
@@ -17650,6 +18135,7 @@
     },
     "color.avatar.default": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Default avatar background. Use as a fallback when no palette slot has been assigned. Slots 01–09 provide a palette for distinguishable per-user backgrounds when no uploaded image is available.",
       "$value": {
         "colorSpace": "srgb",
@@ -17778,6 +18264,7 @@
     },
     "color.avatar.01": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Avatar palette slot 01.",
       "$value": {
         "colorSpace": "srgb",
@@ -17906,6 +18393,7 @@
     },
     "color.avatar.02": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Avatar palette slot 02.",
       "$value": {
         "colorSpace": "srgb",
@@ -18034,6 +18522,7 @@
     },
     "color.avatar.03": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Avatar palette slot 03.",
       "$value": {
         "colorSpace": "srgb",
@@ -18162,6 +18651,7 @@
     },
     "color.avatar.04": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Avatar palette slot 04.",
       "$value": {
         "colorSpace": "srgb",
@@ -18290,6 +18780,7 @@
     },
     "color.avatar.05": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Avatar palette slot 05.",
       "$value": {
         "colorSpace": "srgb",
@@ -18418,6 +18909,7 @@
     },
     "color.avatar.06": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Avatar palette slot 06.",
       "$value": {
         "colorSpace": "srgb",
@@ -18546,6 +19038,7 @@
     },
     "color.avatar.07": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Avatar palette slot 07.",
       "$value": {
         "colorSpace": "srgb",
@@ -18674,6 +19167,7 @@
     },
     "color.avatar.08": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Avatar palette slot 08.",
       "$value": {
         "colorSpace": "srgb",
@@ -18802,6 +19296,7 @@
     },
     "color.avatar.09": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Avatar palette slot 09.",
       "$value": {
         "colorSpace": "srgb",
@@ -18930,6 +19425,7 @@
     },
     "color.data.00": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Data palette slot 00. The first categorical series color for charts and data visualisation. Slots 00–09 provide an ordered palette of distinguishable series colors, assigned in sequence.",
       "$value": {
         "colorSpace": "srgb",
@@ -19058,6 +19554,7 @@
     },
     "color.data.01": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Data palette slot 01.",
       "$value": {
         "colorSpace": "srgb",
@@ -19186,6 +19683,7 @@
     },
     "color.data.02": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Data palette slot 02.",
       "$value": {
         "colorSpace": "srgb",
@@ -19314,6 +19812,7 @@
     },
     "color.data.03": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Data palette slot 03.",
       "$value": {
         "colorSpace": "srgb",
@@ -19442,6 +19941,7 @@
     },
     "color.data.04": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Data palette slot 04.",
       "$value": {
         "colorSpace": "srgb",
@@ -19614,6 +20114,7 @@
     },
     "color.data.05": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Data palette slot 05.",
       "$value": {
         "colorSpace": "srgb",
@@ -19742,6 +20243,7 @@
     },
     "color.data.06": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Data palette slot 06.",
       "$value": {
         "colorSpace": "srgb",
@@ -19936,6 +20438,7 @@
     },
     "color.data.07": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Data palette slot 07.",
       "$value": {
         "colorSpace": "srgb",
@@ -20064,6 +20567,7 @@
     },
     "color.data.08": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Data palette slot 08.",
       "$value": {
         "colorSpace": "srgb",
@@ -20236,6 +20740,7 @@
     },
     "color.data.09": {
       "layer": "semantic",
+      "$type": "color",
       "$description": "Data palette slot 09.",
       "$value": {
         "colorSpace": "srgb",

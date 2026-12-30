@@ -64,6 +64,7 @@
   "filter": {
     "image": {
       "$value": "{primitive.effect.filter.grayscale.100}"
-    }
+    },
+    "$type": "number"
   }
 }

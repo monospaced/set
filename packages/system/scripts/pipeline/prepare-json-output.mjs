@@ -300,9 +300,20 @@ function toKebab(segment) {
  *  publicLayer: string
  * }} layerConfig
  * @param {string[]} pathStack
+ * @param {string | undefined} groupType `$type` inherited from the nearest
+ *   parent group, which the flat output would otherwise lose.
  */
-function walkTokens(node, ctxKey, accumulator, layerConfig, pathStack = []) {
+function walkTokens(
+  node,
+  ctxKey,
+  accumulator,
+  layerConfig,
+  pathStack = [],
+  groupType = undefined,
+) {
   if (!isObject(node)) return;
+
+  const type = node.$type ?? groupType;
 
   if (isTokenObject(node)) {
     const dottedPath = pathStack.map(toKebab).join(".");
@@ -320,8 +331,8 @@ function walkTokens(node, ctxKey, accumulator, layerConfig, pathStack = []) {
     const entry = accumulator.get(dottedPath);
     const stripped = stripInternalExtensions(node);
 
-    if (entry.$type === undefined && stripped.$type !== undefined) {
-      entry.$type = stripped.$type;
+    if (entry.$type === undefined && type !== undefined) {
+      entry.$type = type;
     }
     if (
       entry.$description === undefined &&
@@ -342,7 +353,14 @@ function walkTokens(node, ctxKey, accumulator, layerConfig, pathStack = []) {
 
   for (const [key, value] of Object.entries(node)) {
     if (key.startsWith("$")) continue;
-    walkTokens(value, ctxKey, accumulator, layerConfig, pathStack.concat(key));
+    walkTokens(
+      value,
+      ctxKey,
+      accumulator,
+      layerConfig,
+      pathStack.concat(key),
+      type,
+    );
   }
 }
 

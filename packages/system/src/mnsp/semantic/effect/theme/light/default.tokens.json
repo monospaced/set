@@ -75,6 +75,7 @@
     "image": {
       "$description": "Image filter. Use on imagery (photos, illustrations) to apply a styled image treatment.",
       "$value": "{primitive.effect.filter.grayscale.0}"
-    }
+    },
+    "$type": "number"
   }
 }
