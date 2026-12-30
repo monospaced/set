@@ -16,7 +16,8 @@ export type DetailsProps = Omit<SetDetailsProps, "children"> & {
 } & NativeAttrsFor<HTMLDetailsElement>;
 
 export function Details(props: DetailsProps): ReturnType<typeof reactify> {
-  const { activity, children, id, inlineSize, open, summary, ...rest } = props;
+  const { activity, children, id, inlineSize, name, open, summary, ...rest } =
+    props;
   const hasChildren = children != null && children !== false;
   const node = buildSetDetails({
     activity,
@@ -25,6 +26,7 @@ export function Details(props: DetailsProps): ReturnType<typeof reactify> {
       : undefined,
     id,
     inlineSize,
+    name,
     open,
     summary,
   });

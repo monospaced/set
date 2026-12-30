@@ -18,10 +18,6 @@ Everything we could attempt given sufficient time and resources.
 
 Add the Bayer thresholds to core's dither helpers as a GLSL function.
 
-### Sibling surface deltas
-
-Let `brandSecondary` and `brandTertiary` emit only what differs from `brand` instead of a full token set: widen the brand selectors in the resolver to match all three, and add a per-context opt-out of full emission in the pipeline. Roughly 60% of the generated CSS growth from the surface family.
-
 ### Contrast audit
 
 A `system:audit` script that checks every surface's foreground tokens against its page, panel and subtle backgrounds at the bands the default surface establishes, so tuning a primitive can't silently break a surface.
@@ -30,37 +26,25 @@ A `system:audit` script that checks every surface's foreground tokens against it
 
 Test every theme, surface and brand. Add stories to cover component-level gaps, mostly small sizes, accessible names and colour variants
 
-### Icon weight
-
-Consider 80% icon opacity when paired with text.
-
-### Semantic color evolution
-
-- rose = favorite
-- blue = ai
-- chartreuse = highlight
-
 ### Component evolution
 
 #### Factory
 
 - `Control/Listbox` (JS required, selection semantics)
+- `Control/Segmented` (exclusive choice as joined buttons, with radio semantics)
 - `Control/Select` (native select with thin styling)
-- `Control/Form` (if it becomes a real stateful runtime abstraction)
 - `Control/Tag` (delete, remove, select)
 - `Status/Meter` (a static value in a known range, using native <meter>)
 - `Status/Progress` (updating)
 - `Status/Tasks` (read-only list of steps, each marked pending, active, done or failed, e.g. an agent's to-do list)
-- `Control/Segmented` (exclusive choice as joined buttons, with radio semantics)
 - `Status/Toast` (dismissible, timer)
-- `Structure/Accordion` (JS for exclusive)
 - `Structure/Breadcrumb` (JS responsive)
-- `Structure/Tabs` (JS required, a11y)
 - `Structure/Table` (data table with numeric alignment and monospaced spacing)
+- `Structure/Tabs` (JS required, a11y)
 
 #### Size gaps
 
-- Missing lg: Alert, Badge, Checkbox, Input, Menu, Nav, Radios, Range, Textarea, Sidebar
+- Missing lg: Alert, Badge, Checkbox, Input, Menu, Nav, Radios, Range, Textarea
 - Missing sm: Blockquote
 - No size prop: Card, Details, Fieldset, Prose
 - Button, Link with size lg are the same as size md if 1. appearance text and label visible or 2. appearance outline or solid, and label hidden.
@@ -86,10 +70,6 @@ Waiting on upstream.
 - Revisit resolver bridge scope once Style Dictionary lands native DTCG resolver support:
   - reduce/remove custom resolver->SD source adaptation where SD can natively consume resolver semantics
   - consider extracting `resolveAllContextPermutations` into a single module-level call shared by `prepare-sd-contexts.mjs` and `prepare-json-output.mjs` — eliminates duplicate resolution and stage drift risk. May be obsolete if SD's native consumption removes the per-stage iteration entirely.
-
-### Vue framework adapter
-
-Validate that the `packages/adapter` SPEC walker and emitter generalises by authoring a second emitter alongside `src/react`. A small archetype floor (Button, Banner, Page, Menu — pass-through + slotted + CE + events).
 
 ### iOS / Android token emit targets
 

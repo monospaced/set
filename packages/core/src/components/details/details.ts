@@ -16,6 +16,8 @@ export interface SetDetailsProps {
   id?: string;
   /** Inline-size behavior. @default "full" */
   inlineSize?: SetInlineSize;
+  /** Group name shared by details that open one at a time. */
+  name?: string;
   /** Whether the details is initially open. @default false */
   open?: boolean;
   /** Summary text. */
@@ -32,6 +34,7 @@ export function buildSetDetails({
   activity,
   children,
   id,
+  name,
   open,
   summary,
   inlineSize = "full",
@@ -43,6 +46,7 @@ export function buildSetDetails({
     tag: "details",
     attrs: {
       class: "set-details",
+      name: name?.trim() || undefined,
       open,
       "data-activity": activity || undefined,
       "data-inline-size": inlineSize === "fit" ? "fit" : undefined,
@@ -141,6 +145,11 @@ export const SET_DETAILS_SPEC: SetComponentSpec = {
       description: "Whether the details fills its container or shrinks to fit.",
       type: { kind: "enum", values: ["full", "fit"] },
     },
+    name: {
+      description:
+        "Groups details into an accordion: give several the same `name` and opening one closes the others. Where the browser doesn't support it, they open independently.",
+      type: { kind: "string" },
+    },
     open: {
       default: false,
       description: "Opens the details by default.",
@@ -166,6 +175,12 @@ export const SET_DETAILS_SPEC: SetComponentSpec = {
         attribute: "data-inline-size",
         condition: { kind: "when-equals", prop: "inlineSize", to: "fit" },
         value: { kind: "literal", text: "fit" },
+      },
+      {
+        target: { on: "host" },
+        attribute: "name",
+        condition: { kind: "when-non-empty", prop: "name" },
+        value: { kind: "prop", prop: "name" },
       },
       {
         target: { on: "host" },
