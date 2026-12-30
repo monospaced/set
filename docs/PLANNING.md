@@ -65,8 +65,7 @@ Waiting on upstream.
 
 [Support for DTCG v2025.10](https://github.com/style-dictionary/style-dictionary/issues/1590)
 
-- Revisit resolver bridge scope once Style Dictionary lands native DTCG resolver support:
-  - reduce/remove custom resolver->SD source adaptation where SD can natively consume resolver semantics
+Once Style Dictionary supports DTCG resolvers natively, reduce or remove our custom resolver bridge.
 
 ### iOS / Android token emit targets
 
