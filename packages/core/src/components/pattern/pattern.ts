@@ -103,8 +103,7 @@ export const SET_PATTERN_SPEC: SetComponentSpec = {
   props: {
     animated: {
       default: false,
-      description:
-        "Animates the pattern, for example while content is being generated. Not announced to assistive tech, so pair it with a text status.",
+      description: "Animates the pattern.",
       type: { kind: "boolean" },
     },
     aspectRatio: {
