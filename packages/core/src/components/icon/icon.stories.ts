@@ -18,7 +18,9 @@ const meta = {
     },
   },
   parameters: {
+    controls: { sort: "requiredFirst" },
     docs: {
+      controls: { sort: "requiredFirst" },
       description: {
         component: `${specToComponentDescription(SET_ICON_SPEC)}\n\nIcons come from \`@monospaced/set-icons\`: add a [TDesign](https://tdesign.tencent.com/icons) name to its \`icons-tdesign.ts\` (or a custom icon to \`icons-custom.ts\`) and run \`icons:generate\`.`,
       },
