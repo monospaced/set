@@ -8,8 +8,6 @@ This project uses DTCG resolver files as the source of truth, plus a small adapt
   - build entrypoint used by `pnpm run system:build`
 - `packages/system/scripts/validate.mjs`
   - validation entrypoint used by `pnpm run system:validate`
-- `packages/system/scripts/audit.mjs`
-  - contrast audit entrypoint used by `pnpm run system:audit`
 - `packages/system/scripts/verify.mjs`
   - verification entrypoint used by `pnpm run system:verify`
 - `packages/system/scripts/pipeline/resolve-contexts.mjs`
@@ -163,10 +161,8 @@ Run:
 - `pnpm run format:check`
 - `pnpm run system:validate`
 - `pnpm run system:verify`
-- `pnpm run system:audit`
 
 - `lint` enforces script/config quality via ESLint.
 - `format:check` enforces deterministic formatting via Prettier.
 - `system:validate` checks authored token/resolver JSON validity, local `$schema` wiring, resolver sanity, and resolver context preparation.
 - `system:verify` rebuilds tokens and fails if `packages/system/dist/**` changes.
-- `system:audit` checks the built tokens for WCAG AA contrast across every brand, theme and surface. Run `system:build` first after editing tokens. Active (pressed) colors are not checked.

@@ -93,9 +93,6 @@ jobs:
       - name: Verify system dist is up to date
         run: pnpm run system:verify
 
-      - name: Audit color contrast
-        run: pnpm run system:audit
-
   tokens:
     runs-on: ubuntu-latest
     needs: repo

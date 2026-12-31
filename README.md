@@ -47,7 +47,7 @@ Common scripts (root, delegating via workspace filters):
 - `pnpm react:build` / `pnpm react:test` / `pnpm react:typecheck` / `pnpm react:generate`
 - `pnpm storybook` / `pnpm storybook:build` / `pnpm storybook:test`
 - `pnpm stylelint` / `pnpm stylelint:fix`
-- `pnpm system:build` / `pnpm system:validate` / `pnpm system:audit` / `pnpm system:verify`
+- `pnpm system:build` / `pnpm system:validate` / `pnpm system:verify`
 - `pnpm tokens:validate` / `pnpm tokens:verify`
 
 ## Contribution conventions

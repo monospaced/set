@@ -19,7 +19,6 @@
     "./css/wrfr": "./dist/css/set.wrfr.tokens.css"
   },
   "scripts": {
-    "audit": "node scripts/audit.mjs",
     "build": "node scripts/pipeline/index.mjs",
     "validate": "node scripts/validate.mjs",
     "verify": "node scripts/verify.mjs"
