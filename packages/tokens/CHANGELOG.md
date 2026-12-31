@@ -1,5 +1,23 @@
 # @monospaced/set-tokens
 
+## 0.30.0
+
+### Minor Changes
+
+- 21e06c2: Dimensions and durations are published as DTCG 2025.10 objects, on their own and inside composite values such as typography and shadow.
+
+  Breaking: a `$value` such as `"16px"` is now `{ "value": 16, "unit": "px" }`, and `"100ms"` is `{ "value": 100, "unit": "ms" }`. Join `value` and `unit` where you need a CSS string.
+
+  Tokens also carry the `$type` their source group declares, which the flat output dropped.
+
+### Patch Changes
+
+- cc7beac: More contrast on the monospaced brand's `brandSubtle` surface. The subtle background is fainter and tinted with the brand color. In dark, panels are neutral instead of teal, prose text is slightly lighter, and links and buttons are lighter on hover and when pressed.
+
+  In that brand's tokens JSON, `primitive.color.alpha.white.88` is now `primitive.color.alpha.white.89`.
+
+- 155a8f0: Prose links are underlined on the monospaced brand's light `brandSecondary` and `brandTertiary` surfaces, as they already were on `brand` and in dark. Without the underline, they were hard to tell from the text around them.
+
 ## 0.29.0
 
 No changes in this release.

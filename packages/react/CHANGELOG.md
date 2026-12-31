@@ -1,5 +1,49 @@
 # @monospaced/set-react
 
+## 0.30.0
+
+### Minor Changes
+
+- c9d13d2: `Image`, `Pattern` and `Dither` take two wider aspect ratios: set `aspectRatio` to `3:1` or `4:1`.
+- 11c323e: New `Code` component: a code block with a copy button.
+- 35d6700: `Details` can show that its content is in progress. Set `activity: "busy"` to swap the marker for a spinner; the details can still be opened and closed. Render with `activity: "idle"` to switch state at runtime by setting `data-activity`.
+- f57f68e: `Details` can work as an accordion. Give several the same `name` and opening one closes the others; browsers without support open them independently.
+- 52c1e57: `Image` can show a pattern while it loads. Set `placeholder` to fill the space reserved by the image's size until the image covers it. Use it for opaque images, as the pattern shows through transparent areas.
+- 52c1e57: `Pattern` can be animated. Set `animated` to make scattered tiles come and go. Under reduced motion, or with motion off, the whole pattern slowly fades instead.
+- 35d6700: `Prose` has a `tone` prop, `"default"` or `"muted"`, matching `Text`.
+- b51d035: `Prose` can show that its text is still arriving. Set `streaming` to put a blinking caret after the last line of text, and unset it when the text is complete. Footnotes stay hidden until then. Your app parses any Markdown, appends the content, and announces it to assistive technology.
+- 8833635: `Spinner` can show its label. Set `labelVisibility: "visible"` to put the label beside the spinner, for states such as "Thinking…" in a chat. The default is still `"hidden"`.
+- 937c1a5: `Textarea` can grow with its content. Set `autoGrow` to size its height to the text, starting from `rows`. `inlineSize` is ignored, so the textarea is always full width. Browsers without `field-sizing` support keep the fixed height and the resize handle.
+- 84c108c: New icons: `attach`, `ellipsis`, `stop`, `thumb-down` and `thumb-up`.
+
+### Patch Changes
+
+- 937c1a5: `Image` with `width` or `height`, and `Dither` and `Pattern` with `blockSize` or `inlineSize`, no longer throw in React. Their inline styles were passed as a string, which React rejects.
+- Updated dependencies [cc7beac]
+- Updated dependencies [155a8f0]
+- Updated dependencies [c9d13d2]
+- Updated dependencies [e7572dc]
+- Updated dependencies [dbc7227]
+- Updated dependencies [11c323e]
+- Updated dependencies [35d6700]
+- Updated dependencies [f57f68e]
+- Updated dependencies [52c1e57]
+- Updated dependencies [e7572dc]
+- Updated dependencies [52c1e57]
+- Updated dependencies [eaf4c56]
+- Updated dependencies [78de848]
+- Updated dependencies [ea16e70]
+- Updated dependencies [35d6700]
+- Updated dependencies [b51d035]
+- Updated dependencies [b51d035]
+- Updated dependencies [be0ba7d]
+- Updated dependencies [95731ac]
+- Updated dependencies [3d11abb]
+- Updated dependencies [8833635]
+- Updated dependencies [937c1a5]
+- Updated dependencies [84c108c]
+  - @monospaced/set-core@0.30.0
+
 ## 0.29.0
 
 ### Minor Changes
