@@ -414,7 +414,7 @@
         ],
         "lightBrandSecondary": [
           {
-            "$ref": "../src/mnsp/semantic/effect/theme/light/default.tokens.json"
+            "$ref": "../src/mnsp/semantic/effect/theme/light/brand.tokens.json"
           },
           {
             "$ref": "../src/mnsp/semantic/color/theme/light/brandSecondary.tokens.json"
@@ -422,7 +422,7 @@
         ],
         "lightBrandTertiary": [
           {
-            "$ref": "../src/mnsp/semantic/effect/theme/light/default.tokens.json"
+            "$ref": "../src/mnsp/semantic/effect/theme/light/brand.tokens.json"
           },
           {
             "$ref": "../src/mnsp/semantic/color/theme/light/brandTertiary.tokens.json"
@@ -460,7 +460,7 @@
             "$ref": "../src/mnsp/semantic/color/theme/light/brand.tokens.json"
           },
           {
-            "$ref": "../src/mnsp/semantic/effect/theme/light/default.tokens.json"
+            "$ref": "../src/mnsp/semantic/effect/theme/light/brand.tokens.json"
           },
           {
             "$ref": "../src/mnsp/semantic/color/theme/light/brandSecondary.tokens.json"
@@ -474,7 +474,7 @@
             "$ref": "../src/mnsp/semantic/color/theme/light/brand.tokens.json"
           },
           {
-            "$ref": "../src/mnsp/semantic/effect/theme/light/default.tokens.json"
+            "$ref": "../src/mnsp/semantic/effect/theme/light/brand.tokens.json"
           },
           {
             "$ref": "../src/mnsp/semantic/color/theme/light/brandTertiary.tokens.json"

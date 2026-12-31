@@ -44,6 +44,7 @@
     "storybook:test": "pnpm --filter @monospaced/set-storybook run storybook:test",
     "stylelint": "stylelint \"**/*.css\" \"**/.storybook/**/*.css\"",
     "stylelint:fix": "stylelint \"**/*.css\" \"**/.storybook/**/*.css\" --fix",
+    "system:audit": "pnpm --filter @monospaced/set-system run audit",
     "system:build": "pnpm --filter @monospaced/set-system run build",
     "system:validate": "pnpm --filter @monospaced/set-system run validate",
     "system:verify": "pnpm --filter @monospaced/set-system run verify",

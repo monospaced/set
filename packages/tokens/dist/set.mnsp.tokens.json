@@ -7623,6 +7623,12 @@
         "contentLightBrand": {
           "$value": "underline"
         },
+        "contentLightBrandSecondary": {
+          "$value": "underline"
+        },
+        "contentLightBrandTertiary": {
+          "$value": "underline"
+        },
         "darkBrand": {
           "$value": "underline"
         },
@@ -7633,6 +7639,12 @@
           "$value": "underline"
         },
         "lightBrand": {
+          "$value": "underline"
+        },
+        "lightBrandSecondary": {
+          "$value": "underline"
+        },
+        "lightBrandTertiary": {
           "$value": "underline"
         }
       }
