@@ -1151,6 +1151,22 @@
           "alpha": 0.08,
           "hex": "#007c7c"
         }
+      },
+      "05": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0, 0.486275, 0.486275],
+          "alpha": 0.05,
+          "hex": "#007c7c"
+        }
+      },
+      "02": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0, 0.486275, 0.486275],
+          "alpha": 0.02,
+          "hex": "#007c7c"
+        }
       }
     },
     "black": {
@@ -1300,11 +1316,11 @@
           "hex": "#ffffff"
         }
       },
-      "88": {
+      "89": {
         "$value": {
           "colorSpace": "srgb",
           "components": [1, 1, 1],
-          "alpha": 0.88,
+          "alpha": 0.89,
           "hex": "#ffffff"
         }
       },

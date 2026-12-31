@@ -9,7 +9,7 @@
       "$value": "{primitive.color.cyan.200}"
     },
     "subtle": {
-      "$value": "{primitive.color.alpha.black.02}"
+      "$value": "{primitive.color.alpha.brand.02}"
     }
   },
   "base16": {

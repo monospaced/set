@@ -352,7 +352,7 @@
     --set-color-background-default: #f4fbfb; /** Default page background. Use for the main canvas behind content. */
     --set-color-background-panel: #e9f9f9; /** Elevated surface background. Use for cards, modals, and other contained surfaces that sit above the page. */
     --set-color-background-scrim: rgba(0, 0, 0, 0.56); /** Translucent overlay. Use as a backdrop behind overlay surfaces (e.g. modals, drawers) to dim underlying content while keeping it partially visible. */
-    --set-color-background-subtle: rgba(0, 0, 0, 0.025); /** Low-contrast surface background. Use for small discrete surfaces (inline code, zebra stripes, disabled inputs) that need light differentiation. */
+    --set-color-background-subtle: rgba(0, 124, 124, 0.02); /** Low-contrast surface background. Use for small discrete surfaces (inline code, zebra stripes, disabled inputs) that need light differentiation. */
     --set-color-base16-00: #e9f9f9; /** Base16 palette slot 00. Default background for code blocks and syntax-highlighted regions. */
     --set-color-base16-01: #bfebea; /** Base16 palette slot 01. Lighter background variant (panels, gutters in code views). */
     --set-color-base16-02: #009191; /** Base16 palette slot 02. Selection background. */
@@ -842,7 +842,7 @@
     --set-color-background-default: #f4fbfb; /** Default page background. Use for the main canvas behind content. */
     --set-color-background-panel: #e9f9f9; /** Elevated surface background. Use for cards, modals, and other contained surfaces that sit above the page. */
     --set-color-background-scrim: rgba(0, 0, 0, 0.56); /** Translucent overlay. Use as a backdrop behind overlay surfaces (e.g. modals, drawers) to dim underlying content while keeping it partially visible. */
-    --set-color-background-subtle: rgba(0, 0, 0, 0.025); /** Low-contrast surface background. Use for small discrete surfaces (inline code, zebra stripes, disabled inputs) that need light differentiation. */
+    --set-color-background-subtle: rgba(0, 124, 124, 0.02); /** Low-contrast surface background. Use for small discrete surfaces (inline code, zebra stripes, disabled inputs) that need light differentiation. */
     --set-color-base16-00: #e9f9f9; /** Base16 palette slot 00. Default background for code blocks and syntax-highlighted regions. */
     --set-color-base16-01: #bfebea; /** Base16 palette slot 01. Lighter background variant (panels, gutters in code views). */
     --set-color-base16-02: #009191; /** Base16 palette slot 02. Selection background. */
@@ -1333,9 +1333,9 @@
       --set-color-avatar-09: #efc8a2; /** Avatar palette slot 09. */
       --set-color-avatar-default: #c7c9c9; /** Default avatar background. Use as a fallback when no palette slot has been assigned. Slots 01–09 provide a palette for distinguishable per-user backgrounds when no uploaded image is available. */
       --set-color-background-default: #001919; /** Default page background. Use for the main canvas behind content. */
-      --set-color-background-panel: #003030; /** Elevated surface background. Use for cards, modals, and other contained surfaces that sit above the page. */
+      --set-color-background-panel: #0e0f0f; /** Elevated surface background. Use for cards, modals, and other contained surfaces that sit above the page. */
       --set-color-background-scrim: rgba(0, 0, 0, 0.56); /** Translucent overlay. Use as a backdrop behind overlay surfaces (e.g. modals, drawers) to dim underlying content while keeping it partially visible. */
-      --set-color-background-subtle: rgba(255, 255, 255, 0.08); /** Low-contrast surface background. Use for small discrete surfaces (inline code, zebra stripes, disabled inputs) that need light differentiation. */
+      --set-color-background-subtle: rgba(0, 124, 124, 0.05); /** Low-contrast surface background. Use for small discrete surfaces (inline code, zebra stripes, disabled inputs) that need light differentiation. */
       --set-color-base16-00: #003030; /** Base16 palette slot 00. Default background for code blocks and syntax-highlighted regions. */
       --set-color-base16-01: #004848; /** Base16 palette slot 01. Lighter background variant (panels, gutters in code views). */
       --set-color-base16-02: #007c7c; /** Base16 palette slot 02. Selection background. */
@@ -1376,7 +1376,7 @@
       --set-color-foreground-default: rgba(255, 255, 255, 0.94); /** Default foreground color. Use as the system's standard color for text and icons. */
       --set-color-foreground-muted-non-text: rgba(255, 255, 255, 0.4); /** Muted foreground for non-text shapes that should recede (e.g. inactive icons and control surfaces, slider tracks). Reduced contrast, but still perceivable. */
       --set-color-foreground-muted-text: rgba(255, 255, 255, 0.56); /** Muted text color. Use for secondary text (helper copy, metadata, disabled labels) where lower emphasis is appropriate. */
-      --set-color-foreground-prose: rgba(255, 255, 255, 0.88); /** Body copy color.  Slightly softer than the default foreground for visual comfort. */
+      --set-color-foreground-prose: rgba(255, 255, 255, 0.89); /** Body copy color.  Slightly softer than the default foreground for visual comfort. */
       --set-color-intent-danger-default: #dc8080; /** Danger status color. Use for foreground content (text, icons) and borders conveying failure, destructive action, or high-salience attention. */
       --set-color-intent-danger-subtle: #5d0000; /** Subtle danger background. Use as a fill behind error messages and notification indicators. */
       --set-color-intent-info-default: #6c9ecf; /** Informational status color. Use for foreground content (text, icons) and borders conveying information or neutral notices. */
@@ -1385,10 +1385,10 @@
       --set-color-intent-success-subtle: #003200; /** Subtle success background. Use as a fill behind success messages. */
       --set-color-intent-warning-default: #c3915f; /** Warning status color. Use for foreground content (text, icons) and borders conveying caution, including pending or unresolved state. */
       --set-color-intent-warning-subtle: #432200; /** Subtle warning background. Use as a fill behind warning messages. */
-      --set-color-interactive-active: #007c7c; /** Active (pressed) state color for interactive elements. */
+      --set-color-interactive-active: #009191; /** Active (pressed) state color for interactive elements. */
       --set-color-interactive-default: #3ba9a9; /** Default interactive color. Use for links and primary actionable elements in their resting state. */
       --set-color-interactive-focus: #b95fb9; /** Focus indicator color. Use for focus rings and keyboard-focus outlines on any interactive element. */
-      --set-color-interactive-hover: #009191; /** Hover state color for interactive elements. */
+      --set-color-interactive-hover: #5ec2c2; /** Hover state color for interactive elements. */
       --set-color-interactive-neutral-active: rgba(255, 255, 255, 0.68); /** Active (pressed) state color for neutral interactive elements. */
       --set-color-interactive-neutral-default: rgba(255, 255, 255, 0.94); /** Neutral interactive color. Use for links and actions that shouldn't compete with brand-colored interactive elements (control labels, secondary controls, navigation). */
       --set-color-interactive-neutral-focus: #b95fb9; /** Focus state for neutral interactive elements. Inherits the standard interactive focus color for consistency across element types. */
@@ -1830,9 +1830,9 @@
     --set-color-avatar-09: #efc8a2; /** Avatar palette slot 09. */
     --set-color-avatar-default: #c7c9c9; /** Default avatar background. Use as a fallback when no palette slot has been assigned. Slots 01–09 provide a palette for distinguishable per-user backgrounds when no uploaded image is available. */
     --set-color-background-default: #001919; /** Default page background. Use for the main canvas behind content. */
-    --set-color-background-panel: #003030; /** Elevated surface background. Use for cards, modals, and other contained surfaces that sit above the page. */
+    --set-color-background-panel: #0e0f0f; /** Elevated surface background. Use for cards, modals, and other contained surfaces that sit above the page. */
     --set-color-background-scrim: rgba(0, 0, 0, 0.56); /** Translucent overlay. Use as a backdrop behind overlay surfaces (e.g. modals, drawers) to dim underlying content while keeping it partially visible. */
-    --set-color-background-subtle: rgba(255, 255, 255, 0.08); /** Low-contrast surface background. Use for small discrete surfaces (inline code, zebra stripes, disabled inputs) that need light differentiation. */
+    --set-color-background-subtle: rgba(0, 124, 124, 0.05); /** Low-contrast surface background. Use for small discrete surfaces (inline code, zebra stripes, disabled inputs) that need light differentiation. */
     --set-color-base16-00: #003030; /** Base16 palette slot 00. Default background for code blocks and syntax-highlighted regions. */
     --set-color-base16-01: #004848; /** Base16 palette slot 01. Lighter background variant (panels, gutters in code views). */
     --set-color-base16-02: #007c7c; /** Base16 palette slot 02. Selection background. */
@@ -1873,7 +1873,7 @@
     --set-color-foreground-default: rgba(255, 255, 255, 0.94); /** Default foreground color. Use as the system's standard color for text and icons. */
     --set-color-foreground-muted-non-text: rgba(255, 255, 255, 0.4); /** Muted foreground for non-text shapes that should recede (e.g. inactive icons and control surfaces, slider tracks). Reduced contrast, but still perceivable. */
     --set-color-foreground-muted-text: rgba(255, 255, 255, 0.56); /** Muted text color. Use for secondary text (helper copy, metadata, disabled labels) where lower emphasis is appropriate. */
-    --set-color-foreground-prose: rgba(255, 255, 255, 0.88); /** Body copy color.  Slightly softer than the default foreground for visual comfort. */
+    --set-color-foreground-prose: rgba(255, 255, 255, 0.89); /** Body copy color.  Slightly softer than the default foreground for visual comfort. */
     --set-color-intent-danger-default: #dc8080; /** Danger status color. Use for foreground content (text, icons) and borders conveying failure, destructive action, or high-salience attention. */
     --set-color-intent-danger-subtle: #5d0000; /** Subtle danger background. Use as a fill behind error messages and notification indicators. */
     --set-color-intent-info-default: #6c9ecf; /** Informational status color. Use for foreground content (text, icons) and borders conveying information or neutral notices. */
@@ -1882,10 +1882,10 @@
     --set-color-intent-success-subtle: #003200; /** Subtle success background. Use as a fill behind success messages. */
     --set-color-intent-warning-default: #c3915f; /** Warning status color. Use for foreground content (text, icons) and borders conveying caution, including pending or unresolved state. */
     --set-color-intent-warning-subtle: #432200; /** Subtle warning background. Use as a fill behind warning messages. */
-    --set-color-interactive-active: #007c7c; /** Active (pressed) state color for interactive elements. */
+    --set-color-interactive-active: #009191; /** Active (pressed) state color for interactive elements. */
     --set-color-interactive-default: #3ba9a9; /** Default interactive color. Use for links and primary actionable elements in their resting state. */
     --set-color-interactive-focus: #b95fb9; /** Focus indicator color. Use for focus rings and keyboard-focus outlines on any interactive element. */
-    --set-color-interactive-hover: #009191; /** Hover state color for interactive elements. */
+    --set-color-interactive-hover: #5ec2c2; /** Hover state color for interactive elements. */
     --set-color-interactive-neutral-active: rgba(255, 255, 255, 0.68); /** Active (pressed) state color for neutral interactive elements. */
     --set-color-interactive-neutral-default: rgba(255, 255, 255, 0.94); /** Neutral interactive color. Use for links and actions that shouldn't compete with brand-colored interactive elements (control labels, secondary controls, navigation). */
     --set-color-interactive-neutral-focus: #b95fb9; /** Focus state for neutral interactive elements. Inherits the standard interactive focus color for consistency across element types. */
@@ -2314,7 +2314,7 @@
       --set-color-avatar-default: #424444; /** Default avatar background. Use as a fallback when no palette slot has been assigned. Slots 01–09 provide a palette for distinguishable per-user backgrounds when no uploaded image is available. */
       --set-color-background-default: #f4fbfb; /** Default page background. Use for the main canvas behind content. */
       --set-color-background-panel: #e9f9f9; /** Elevated surface background. Use for cards, modals, and other contained surfaces that sit above the page. */
-      --set-color-background-subtle: rgba(0, 0, 0, 0.025); /** Low-contrast surface background. Use for small discrete surfaces (inline code, zebra stripes, disabled inputs) that need light differentiation. */
+      --set-color-background-subtle: rgba(0, 124, 124, 0.02); /** Low-contrast surface background. Use for small discrete surfaces (inline code, zebra stripes, disabled inputs) that need light differentiation. */
       --set-color-base16-00: #e9f9f9; /** Base16 palette slot 00. Default background for code blocks and syntax-highlighted regions. */
       --set-color-base16-01: #bfebea; /** Base16 palette slot 01. Lighter background variant (panels, gutters in code views). */
       --set-color-base16-02: #009191; /** Base16 palette slot 02. Selection background. */
@@ -2768,8 +2768,8 @@
     --set-color-avatar-09: #efc8a2; /** Avatar palette slot 09. */
     --set-color-avatar-default: #c7c9c9; /** Default avatar background. Use as a fallback when no palette slot has been assigned. Slots 01–09 provide a palette for distinguishable per-user backgrounds when no uploaded image is available. */
     --set-color-background-default: #001919; /** Default page background. Use for the main canvas behind content. */
-    --set-color-background-panel: #003030; /** Elevated surface background. Use for cards, modals, and other contained surfaces that sit above the page. */
-    --set-color-background-subtle: rgba(255, 255, 255, 0.08); /** Low-contrast surface background. Use for small discrete surfaces (inline code, zebra stripes, disabled inputs) that need light differentiation. */
+    --set-color-background-panel: #0e0f0f; /** Elevated surface background. Use for cards, modals, and other contained surfaces that sit above the page. */
+    --set-color-background-subtle: rgba(0, 124, 124, 0.05); /** Low-contrast surface background. Use for small discrete surfaces (inline code, zebra stripes, disabled inputs) that need light differentiation. */
     --set-color-base16-00: #003030; /** Base16 palette slot 00. Default background for code blocks and syntax-highlighted regions. */
     --set-color-base16-01: #004848; /** Base16 palette slot 01. Lighter background variant (panels, gutters in code views). */
     --set-color-base16-02: #007c7c; /** Base16 palette slot 02. Selection background. */
@@ -2808,7 +2808,7 @@
     --set-color-foreground-default: rgba(255, 255, 255, 0.94); /** Default foreground color. Use as the system's standard color for text and icons. */
     --set-color-foreground-muted-non-text: rgba(255, 255, 255, 0.4); /** Muted foreground for non-text shapes that should recede (e.g. inactive icons and control surfaces, slider tracks). Reduced contrast, but still perceivable. */
     --set-color-foreground-muted-text: rgba(255, 255, 255, 0.56); /** Muted text color. Use for secondary text (helper copy, metadata, disabled labels) where lower emphasis is appropriate. */
-    --set-color-foreground-prose: rgba(255, 255, 255, 0.88); /** Body copy color.  Slightly softer than the default foreground for visual comfort. */
+    --set-color-foreground-prose: rgba(255, 255, 255, 0.89); /** Body copy color.  Slightly softer than the default foreground for visual comfort. */
     --set-color-intent-danger-default: #dc8080; /** Danger status color. Use for foreground content (text, icons) and borders conveying failure, destructive action, or high-salience attention. */
     --set-color-intent-danger-subtle: #5d0000; /** Subtle danger background. Use as a fill behind error messages and notification indicators. */
     --set-color-intent-info-default: #6c9ecf; /** Informational status color. Use for foreground content (text, icons) and borders conveying information or neutral notices. */
@@ -2817,9 +2817,9 @@
     --set-color-intent-success-subtle: #003200; /** Subtle success background. Use as a fill behind success messages. */
     --set-color-intent-warning-default: #c3915f; /** Warning status color. Use for foreground content (text, icons) and borders conveying caution, including pending or unresolved state. */
     --set-color-intent-warning-subtle: #432200; /** Subtle warning background. Use as a fill behind warning messages. */
-    --set-color-interactive-active: #007c7c; /** Active (pressed) state color for interactive elements. */
+    --set-color-interactive-active: #009191; /** Active (pressed) state color for interactive elements. */
     --set-color-interactive-default: #3ba9a9; /** Default interactive color. Use for links and primary actionable elements in their resting state. */
-    --set-color-interactive-hover: #009191; /** Hover state color for interactive elements. */
+    --set-color-interactive-hover: #5ec2c2; /** Hover state color for interactive elements. */
     --set-color-interactive-neutral-active: rgba(255, 255, 255, 0.68); /** Active (pressed) state color for neutral interactive elements. */
     --set-color-interactive-neutral-default: rgba(255, 255, 255, 0.94); /** Neutral interactive color. Use for links and actions that shouldn't compete with brand-colored interactive elements (control labels, secondary controls, navigation). */
     --set-color-interactive-neutral-hover: rgba(255, 255, 255, 0.8); /** Hover state color for neutral interactive elements. */
