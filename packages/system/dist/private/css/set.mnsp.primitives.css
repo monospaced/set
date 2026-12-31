@@ -17,6 +17,8 @@
     --set-primitive-color-alpha-black-56: rgba(0, 0, 0, 0.56);
     --set-primitive-color-alpha-black-64: rgba(0, 0, 0, 0.64);
     --set-primitive-color-alpha-black-92: rgba(0, 0, 0, 0.92);
+    --set-primitive-color-alpha-brand-02: rgba(0, 124, 124, 0.02);
+    --set-primitive-color-alpha-brand-05: rgba(0, 124, 124, 0.05);
     --set-primitive-color-alpha-brand-08: rgba(0, 124, 124, 0.08);
     --set-primitive-color-alpha-brand-20: rgba(0, 124, 124, 0.2);
     --set-primitive-color-alpha-white-04: rgba(255, 255, 255, 0.04);
@@ -28,7 +30,7 @@
     --set-primitive-color-alpha-white-56: rgba(255, 255, 255, 0.56);
     --set-primitive-color-alpha-white-68: rgba(255, 255, 255, 0.68);
     --set-primitive-color-alpha-white-80: rgba(255, 255, 255, 0.8);
-    --set-primitive-color-alpha-white-88: rgba(255, 255, 255, 0.88);
+    --set-primitive-color-alpha-white-89: rgba(255, 255, 255, 0.89);
     --set-primitive-color-alpha-white-94: rgba(255, 255, 255, 0.94);
     --set-primitive-color-azure-100: #f6fafe;
     --set-primitive-color-azure-1000: #05407a;
