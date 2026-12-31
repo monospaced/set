@@ -14,11 +14,7 @@ What we could be working on next.
 
 Everything we could attempt given sufficient time and resources.
 
-### Contrast audit
-
-A `system:audit` script that checks every surface's foreground tokens against its page, panel and subtle backgrounds at the bands the default surface establishes, so tuning a primitive can't silently break a surface.
-
-### Expand Storybook a11y testing
+### Expand Storybook a11y testing
 
 Test every theme, surface and brand. Add stories to cover component-level gaps, mostly small sizes, accessible names and colour variants
 
