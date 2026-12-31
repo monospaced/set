@@ -1,5 +1,41 @@
 # @monospaced/set-core
 
+## 0.30.0
+
+### Minor Changes
+
+- c9d13d2: `Image`, `Pattern` and `Dither` take two wider aspect ratios: set `aspectRatio` to `3:1` or `4:1`.
+- 11c323e: New `Code` component: a code block with a copy button.
+- 35d6700: `Details` can show that its content is in progress. Set `activity: "busy"` to swap the marker for a spinner; the details can still be opened and closed. Render with `activity: "idle"` to switch state at runtime by setting `data-activity`.
+- f57f68e: `Details` can work as an accordion. Give several the same `name` and opening one closes the others; browsers without support open them independently.
+- 52c1e57: `Image` can show a pattern while it loads. Set `placeholder` to fill the space reserved by the image's size until the image covers it. Use it for opaque images, as the pattern shows through transparent areas.
+- 52c1e57: `Pattern` can be animated. Set `animated` to make scattered tiles come and go. Under reduced motion, or with motion off, the whole pattern slowly fades instead.
+- 78de848: `Prose` marks the added and removed lines of a `diff` code block with a full-width background and an edge bar.
+- 35d6700: `Prose` has a `tone` prop, `"default"` or `"muted"`, matching `Text`.
+- b51d035: `Prose` can show that its text is still arriving. Set `streaming` to put a blinking caret after the last line of text, and unset it when the text is complete. Footnotes stay hidden until then. Your app parses any Markdown, appends the content, and announces it to assistive technology.
+- 8833635: `Spinner` can show its label. Set `labelVisibility: "visible"` to put the label beside the spinner, for states such as "Thinking…" in a chat. The default is still `"hidden"`.
+- 937c1a5: `Textarea` can grow with its content. Set `autoGrow` to size its height to the text, starting from `rows`. `inlineSize` is ignored, so the textarea is always full width. Browsers without `field-sizing` support keep the fixed height and the resize handle.
+- 84c108c: New icons: `attach`, `ellipsis`, `stop`, `thumb-down` and `thumb-up`.
+
+### Patch Changes
+
+- cc7beac: More contrast on the monospaced brand's `brandSubtle` surface. The subtle background is fainter and tinted with the brand color. In dark, panels are neutral instead of teal, prose text is slightly lighter, and links and buttons are lighter on hover and when pressed.
+
+  In that brand's tokens JSON, `primitive.color.alpha.white.88` is now `primitive.color.alpha.white.89`.
+
+- 155a8f0: Prose links are underlined on the monospaced brand's light `brandSecondary` and `brandTertiary` surfaces, as they already were on `brand` and in dark. Without the underline, they were hard to tell from the text around them.
+- e7572dc: `Box` draws its outline only when `border` is set. Without a border, it drew a transparent outline, which forced colors mode showed as a border.
+- dbc7227: `sizeSetCanvas` always calls `onResize` when it starts, even when the canvas's buffer is already the right size, such as a cloned canvas or one sized in markup. It skipped the call, so such a canvas was never drawn and showed black.
+- e7572dc: `Page`'s header border shows in forced colors mode. It was drawn as a background, which forced colors mode removes, and is now drawn as a border.
+- eaf4c56: Prop documentation is clearer. Editor hints are one short sentence each, and the component specs, which Storybook shows, now hold the details some hints had to themselves, such as `Input` turning spellcheck off for `type="numeric"`.
+- ea16e70: `Prose` footnotes with a single paragraph no longer have a paragraph margin below them.
+- b51d035: `Prose` no longer adds space below a nested list when the items around it are closely spaced.
+- be0ba7d: `Sidebar` no longer covers the start of a `Page` header when a banner pushes the header down. With `headerSticky="always"`, a `persistent` or `collapsible` sidebar now follows the header.
+- 95731ac: `Sidebar` with `aboveNotebook="persistent"` shows above the notebook breakpoint before its script runs, or if it never does.
+- 3d11abb: `Spinner` at `size: "fill"` no longer disappears when its parent has no set height. It falls back to the `md` size.
+- Updated dependencies [84c108c]
+  - @monospaced/set-icons@0.30.0
+
 ## 0.29.0
 
 ### Minor Changes

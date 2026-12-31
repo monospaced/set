@@ -1,5 +1,11 @@
 # @monospaced/set-icons
 
+## 0.30.0
+
+### Minor Changes
+
+- 84c108c: New icons: `attach`, `ellipsis`, `stop`, `thumb-down` and `thumb-up`.
+
 ## 0.29.0
 
 No changes in this release.

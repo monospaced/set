@@ -1,5 +1,11 @@
 # @monospaced/set-markdown
 
+## 0.30.0
+
+### Minor Changes
+
+- b51d035: `processMarkdown` can render text that is still arriving. Pass `{ streaming: true }` to show unfinished bold, emphasis and code as if they were complete, instead of as raw syntax. Unfinished links show as plain text.
+
 ## 0.29.0
 
 No changes in this release.
