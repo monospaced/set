@@ -14,10 +14,6 @@ What we could be working on next.
 
 Everything we could attempt given sufficient time and resources.
 
-### GLSL dither
-
-Add the Bayer thresholds to core's dither helpers as a GLSL function.
-
 ### Contrast audit
 
 A `system:audit` script that checks every surface's foreground tokens against its page, panel and subtle backgrounds at the bands the default surface establishes, so tuning a primitive can't silently break a surface.
