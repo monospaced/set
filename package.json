@@ -31,6 +31,7 @@
     "playground": "pnpm --filter @monospaced/set-playground run dev",
     "playground:build": "pnpm --filter @monospaced/set-playground run build",
     "playground:typecheck": "pnpm --filter @monospaced/set-playground run typecheck",
+    "playwright:install": "pnpm --filter @monospaced/set-core exec playwright install --only-shell chromium",
     "prepare": "husky",
     "react:build": "pnpm --filter @monospaced/set-react run build",
     "react:generate": "pnpm --filter @monospaced/set-adapter run generate:react",

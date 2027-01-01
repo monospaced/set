@@ -32,7 +32,10 @@ This is a pnpm monorepo with lockstep versioning across publishable and private 
 
 ```sh
 pnpm install
+pnpm playwright:install
 ```
+
+`core:test` and `storybook:test` run in the headless Chromium that `playwright:install` downloads. Run it again when Playwright is updated.
 
 Common scripts (root, delegating via workspace filters):
 
@@ -44,6 +47,7 @@ Common scripts (root, delegating via workspace filters):
 - `pnpm lint` / `pnpm lint:fix`
 - `pnpm markdown:build` / `pnpm markdown:test` / `pnpm markdown:typecheck`
 - `pnpm playground` / `pnpm playground:build` / `pnpm playground:typecheck`
+- `pnpm playwright:install`
 - `pnpm react:build` / `pnpm react:test` / `pnpm react:typecheck` / `pnpm react:generate`
 - `pnpm storybook` / `pnpm storybook:build` / `pnpm storybook:test`
 - `pnpm stylelint` / `pnpm stylelint:fix`
