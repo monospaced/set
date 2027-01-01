@@ -16,7 +16,7 @@ Everything we could attempt given sufficient time and resources.
 
 ### Expand Storybook a11y testing
 
-Test every theme, surface and brand. Add stories to cover component-level gaps, mostly small sizes, accessible names and colour variants
+Add stories to cover component-level gaps, mostly small sizes, accessible names and colour variants
 
 ### Component evolution
 
